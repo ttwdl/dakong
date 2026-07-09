@@ -116,6 +116,78 @@ def save_phi_svg(filename, codes, wavelengths, phi, title):
         f.write("\n".join(lines))
 
 
+def load_resume_if_possible(filename, mode, codes, wavelengths, order, grid_n, p):
+    """
+    尝试读取 full 模式的断点文件。
+
+    为什么只给 full 做断点续跑：
+        quick/preview 很快，重跑成本低；
+        full 是 1024 个 code × 61 个波长，锥形孔又有多层，重跑成本很高。
+
+    只有当关键参数完全一致时才续跑：
+        code 顺序一致；
+        波长一致；
+        锥形孔上口/底部直径一致；
+        锥形孔分层数一致；
+        RCWA 阶数和网格一致。
+    """
+    if mode != "full":
+        return None
+    if not filename.exists():
+        return None
+
+    data = np.load(filename)
+    try:
+        required_keys = [
+            "codes",
+            "wavelengths_nm",
+            "T00_s_into_substrate",
+            "T00_p_into_substrate",
+            "T00_into_substrate",
+            "T00_after_back",
+            "Phi",
+            "completed_code_count",
+            "geometry_model",
+            "hole_top_diameter_nm",
+            "hole_bottom_diameter_nm",
+            "taper_slice_count",
+            "rcwa_order",
+            "geometry_grid",
+        ]
+        if not all(key in data.files for key in required_keys):
+            print("已有 full npz 缺少新版本元数据，不续跑，重新计算。")
+            return None
+
+        same_codes = np.array_equal(data["codes"], np.array(codes, dtype=int))
+        same_wavelengths = np.allclose(data["wavelengths_nm"], np.array(wavelengths, dtype=float))
+        same_model = str(data["geometry_model"]) == p["GEOMETRY_MODEL"]
+        same_top = abs(float(data["hole_top_diameter_nm"]) - p["HOLE_TOP_DIAMETER_NM"]) < 1e-9
+        same_bottom = abs(float(data["hole_bottom_diameter_nm"]) - p["HOLE_BOTTOM_DIAMETER_NM"]) < 1e-9
+        same_slice = int(data["taper_slice_count"]) == int(p["TAPER_SLICE_COUNT"])
+        same_order = np.array_equal(data["rcwa_order"], np.array(order, dtype=int))
+        same_grid = int(data["geometry_grid"]) == int(grid_n)
+
+        if not all([same_codes, same_wavelengths, same_model, same_top, same_bottom, same_slice, same_order, same_grid]):
+            print("已有 full npz 的参数和当前参数不一致，不续跑，重新计算。")
+            return None
+
+        completed = int(data["completed_code_count"])
+        completed = max(0, min(completed, len(codes)))
+        if completed <= 0:
+            return None
+
+        return {
+            "completed": completed,
+            "T00_s_into_substrate": data["T00_s_into_substrate"].copy(),
+            "T00_p_into_substrate": data["T00_p_into_substrate"].copy(),
+            "T00_into_substrate": data["T00_into_substrate"].copy(),
+            "T00_after_back": data["T00_after_back"].copy(),
+            "Phi": data["Phi"].copy(),
+        }
+    finally:
+        data.close()
+
+
 def main():
     p = load_params()
     make_output_dirs()
@@ -167,6 +239,16 @@ def main():
     taper_slice_diameters_nm = p["HOLE_TOP_DIAMETER_NM"] + (
         p["HOLE_BOTTOM_DIAMETER_NM"] - p["HOLE_TOP_DIAMETER_NM"]
     ) * z_fraction
+    resume_from = 0
+
+    resume_data = load_resume_if_possible(ROOT / npz_name, mode, codes, wavelengths, order, grid_n, p)
+    if resume_data is not None:
+        resume_from = int(resume_data["completed"])
+        t_s = resume_data["T00_s_into_substrate"]
+        t_p = resume_data["T00_p_into_substrate"]
+        t00 = resume_data["T00_into_substrate"]
+        t_back = resume_data["T00_after_back"]
+        phi = resume_data["Phi"]
 
     print("=== 05 ToRCWA 建立 0 级 Phi 库 ===")
     print(f"模式 = {mode}")
@@ -176,8 +258,11 @@ def main():
     print("透过率口径：0 级透射，算到半无限衬底侧。")
     print(f"几何模型：{p['GEOMETRY_MODEL']}")
     print(f"D_top={p['HOLE_TOP_DIAMETER_NM']:.1f} nm, D_bottom={p['HOLE_BOTTOM_DIAMETER_NM']:.1f} nm, 分层数={p['TAPER_SLICE_COUNT']}")
+    if resume_from > 0:
+        print(f"检测到同参数断点文件，已完成 {resume_from}/{code_count}，从下一个 code 继续。")
 
-    for i, code in enumerate(codes):
+    for i in range(resume_from, code_count):
+        code = codes[i]
         code_int = int(code)
         positions = geometry["hole_positions_nm"][code_int]
         hole_count = int(geometry["hole_counts"][code_int])
