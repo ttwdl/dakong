@@ -32,6 +32,7 @@ def make_output_dirs():
         "SELECTION_DIR",
         "RECON_DIR",
         "REPORT_DIR",
+        "LOG_DIR",
     ]:
         (ROOT / p[key]).mkdir(parents=True, exist_ok=True)
 

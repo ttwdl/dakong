@@ -56,6 +56,7 @@ Run-ScriptByPrefix "04_"
 
 if ($Mode -eq "quick") {
     Run-ScriptByPrefix "05_" @("quick")
+    Run-ScriptByPrefix "09_" @("quick")
     Run-ScriptByPrefix "08_"
     Write-Host "Quick flow finished. Run this command for the complete 1024-code library:" -ForegroundColor Green
     Write-Host ".\run_full_flow.ps1 full" -ForegroundColor Green
@@ -64,6 +65,7 @@ if ($Mode -eq "quick") {
 
 if ($Mode -eq "preview") {
     Run-ScriptByPrefix "05_" @("preview")
+    Run-ScriptByPrefix "09_" @("preview")
     Run-ScriptByPrefix "08_"
     Write-Host "Preview flow finished. Open this file to inspect spectra:" -ForegroundColor Green
     Write-Host "results/03_rcwa/spectra_phi_preview.svg" -ForegroundColor Green
@@ -71,7 +73,9 @@ if ($Mode -eq "preview") {
 }
 
 Run-ScriptByPrefix "05_" @("full")
+Run-ScriptByPrefix "09_" @("full")
 Run-ScriptByPrefix "06_"
+Run-ScriptByPrefix "09_" @("selected")
 Run-ScriptByPrefix "07_"
 Run-ScriptByPrefix "08_"
 

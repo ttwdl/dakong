@@ -90,6 +90,7 @@ RCWA_DIR = "results/03_rcwa"
 SELECTION_DIR = "results/04_selection"
 RECON_DIR = "results/05_reconstruction"
 REPORT_DIR = "results/06_reports"
+LOG_DIR = "results/07_logs"
 
 GEOMETRY_NPZ = "results/01_geometry/library_geometry_1024.npz"
 GEOMETRY_CSV = "results/01_geometry/library_geometry_1024.csv"
@@ -110,6 +111,11 @@ SELECTED_SVG = "results/04_selection/selected_25_phi.svg"
 RECON_CSV = "results/05_reconstruction/single_point_reconstruction.csv"
 RECON_SVG = "results/05_reconstruction/single_point_reconstruction.svg"
 REPORT_MD = "results/06_reports/最终流程报告.md"
+
+INDIVIDUAL_QUICK_DIR = "results/03_rcwa/spectra_individual_quick"
+INDIVIDUAL_PREVIEW_DIR = "results/03_rcwa/spectra_individual_preview"
+INDIVIDUAL_FULL_DIR = "results/03_rcwa/spectra_individual_full"
+INDIVIDUAL_SELECTED_DIR = "results/04_selection/spectra_individual_selected"
 
 
 def nm_to_um(value_nm):
