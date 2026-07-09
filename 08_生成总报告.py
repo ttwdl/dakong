@@ -51,6 +51,7 @@ def main():
     phi_exists = (ROOT / p["PHI_NPZ"]).exists()
     geometry_exists = (ROOT / p["GEOMETRY_NPZ"]).exists()
     smoke_exists = (ROOT / p["SMOKE_CSV"]).exists()
+    convergence_exists = (ROOT / p["CONVERGENCE_CSV"]).exists()
 
     lines = []
     lines.append("# 最终流程报告")
@@ -71,6 +72,10 @@ def main():
     lines.append(f"- P = {d['period_nm']} nm")
     lines.append(f"- NA = {p['OBJECTIVE_NA']}")
     lines.append(f"- backside_factor = {p['BACKSIDE_FACTOR']}")
+    lines.append(f"- RCWA 采样波段 = {p['WAVELENGTH_START_NM']}–{p['WAVELENGTH_STOP_NM']} nm, step = {p['WAVELENGTH_STEP_NM']} nm")
+    lines.append("- 说明：设计约束仍按 700 nm 检查；RCWA 采样从 705 nm 开始，是为了避开 P=2100 nm 时 700 nm = P/3 的精确 Rayleigh/Wood 掠射奇点。")
+    lines.append(f"- quick RCWA = order {p['RCWA_ORDER_QUICK']}, grid {p['GEOMETRY_GRID_QUICK']}×{p['GEOMETRY_GRID_QUICK']}")
+    lines.append(f"- full RCWA = order {p['RCWA_ORDER_FULL']}, grid {p['GEOMETRY_GRID_FULL']}×{p['GEOMETRY_GRID_FULL']}")
     lines.append("")
     lines.append("## G0")
     lines.append("")
@@ -82,6 +87,7 @@ def main():
     lines.append("")
     lines.append(f"- 几何库：{'存在' if geometry_exists else '缺失'}")
     lines.append(f"- RCWA 冒烟测试：{'存在' if smoke_exists else '缺失'}")
+    lines.append(f"- RCWA 收敛测试：{'存在' if convergence_exists else '缺失'}")
     lines.append(f"- Phi 完整库：{'存在' if phi_exists else '缺失'}")
     lines.append("")
 

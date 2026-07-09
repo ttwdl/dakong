@@ -37,21 +37,38 @@ LAMBDA_MIN_NM = 700.0
 BACKSIDE_FACTOR = 0.96
 
 # ===== 波长 =====
-WAVELENGTH_START_NM = 700.0
+# 设计约束仍用 LAMBDA_MIN_NM = 700 nm。
+# 但当前 P = 2100 nm，700 nm 正好等于 P/3，高阶 RCWA 会碰到三阶衍射掠射的
+# Rayleigh/Wood 奇点，矩阵容易奇异。为了稳定建库，RCWA 采样从 705 nm 开始。
+WAVELENGTH_START_NM = 705.0
 WAVELENGTH_STOP_NM = 950.0
 WAVELENGTH_STEP_NM = 5.0
 WAVELENGTHS_NM = np.arange(WAVELENGTH_START_NM, WAVELENGTH_STOP_NM + 0.1, WAVELENGTH_STEP_NM)
 
 # 冒烟测试只跑少量波长，先确认 RCWA 调用没有错。
-SMOKE_WAVELENGTHS_NM = np.array([700.0, 825.0, 950.0])
+SMOKE_WAVELENGTHS_NM = np.array([705.0, 825.0, 950.0])
 SMOKE_CODES = np.array([0, 1, 681, 1023], dtype=int)
 
 # ===== RCWA 数值参数 =====
-# quick 用来快速检查；full 用来正式跑库。
-RCWA_ORDER_QUICK = [2, 2]
-RCWA_ORDER_FULL = [5, 5]
-GEOMETRY_GRID_QUICK = 64
-GEOMETRY_GRID_FULL = 128
+# quick 用来快速看谱线；full 用来正式跑库。
+# order=[9,9] 表示 x/y 方向各保留 -9...+9，一共 19×19 个傅里叶级。
+RCWA_ORDER_QUICK = [7, 7]
+RCWA_ORDER_FULL = [9, 9]
+GEOMETRY_GRID_QUICK = 160
+GEOMETRY_GRID_FULL = 192
+
+# 单图案测试用更高精度，因为它只跑少量点，没必要太粗。
+RCWA_ORDER_SMOKE = [9, 9]
+GEOMETRY_GRID_SMOKE = 192
+
+# 收敛测试只对一个代表性图案/波长做。
+CONVERGENCE_CODE = 681
+CONVERGENCE_WAVELENGTH_NM = 825.0
+CONVERGENCE_LEVELS = [
+    ("order7_grid160", [7, 7], 160),
+    ("order9_grid192", [9, 9], 192),
+    ("order11_grid224", [11, 11], 224),
+]
 EDGE_SHARPNESS = 200.0
 
 # auto 表示 torch 能用 GPU 就用 GPU，否则用 CPU。
@@ -72,6 +89,7 @@ GEOMETRY_NPZ = "results/01_geometry/library_geometry_1024.npz"
 GEOMETRY_CSV = "results/01_geometry/library_geometry_1024.csv"
 MATERIAL_CSV = "results/02_materials/material_qe_assumed.csv"
 SMOKE_CSV = "results/03_rcwa/rcwa_smoke_test.csv"
+CONVERGENCE_CSV = "results/03_rcwa/rcwa_convergence_test.csv"
 PHI_NPZ = "results/03_rcwa/library_phi_0级.npz"
 PHI_CSV = "results/03_rcwa/library_phi_0级.csv"
 PHI_QUICK_NPZ = "results/03_rcwa/library_phi_0级_quick.npz"
