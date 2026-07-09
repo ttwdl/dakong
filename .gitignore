@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Office temporary files
+~$*
+
+# Generated run results.
+# Keep the folder structure via .gitkeep files, but do not version generated data.
+results/**
+!results/**/
+!results/**/.gitkeep
+
+# Large/generated numerical outputs if they are created outside results by mistake
+*.npz
+*.npy
+*.csv
+*.svg
+

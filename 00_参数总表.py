@@ -1,0 +1,110 @@
+# -*- coding: utf-8 -*-
+"""
+00_参数总表.py
+
+这个文件是完整流程的“总开关”。
+
+后面的脚本都从这里读取参数，避免每个脚本里各写一套数字。
+
+单位约定：
+    给人看的尺寸用 nm。
+    RCWA 计算内部用 um。
+
+当前假设：
+    孔直径 D = 200 nm
+    孔深 h = 300 nm
+    网格中心距 a = 300 nm
+    膜总厚 d = 600 nm
+    物镜 NA = 0.25
+
+注意：
+    这里的材料和 QE 第一版是 ASSUMED，不是最终实测数据。
+"""
+
+import numpy as np
+
+
+# ===== 几何参数 =====
+HOLE_DIAMETER_NM = 200.0
+HOLE_DEPTH_NM = 300.0
+CENTER_DISTANCE_NM = 300.0
+GRID_SIZE = 7
+FILM_THICKNESS_NM = 600.0
+
+# ===== 光学口径 =====
+OBJECTIVE_NA = 0.25
+LAMBDA_MIN_NM = 700.0
+BACKSIDE_FACTOR = 0.96
+
+# ===== 波长 =====
+WAVELENGTH_START_NM = 700.0
+WAVELENGTH_STOP_NM = 950.0
+WAVELENGTH_STEP_NM = 5.0
+WAVELENGTHS_NM = np.arange(WAVELENGTH_START_NM, WAVELENGTH_STOP_NM + 0.1, WAVELENGTH_STEP_NM)
+
+# 冒烟测试只跑少量波长，先确认 RCWA 调用没有错。
+SMOKE_WAVELENGTHS_NM = np.array([700.0, 825.0, 950.0])
+SMOKE_CODES = np.array([0, 1, 681, 1023], dtype=int)
+
+# ===== RCWA 数值参数 =====
+# quick 用来快速检查；full 用来正式跑库。
+RCWA_ORDER_QUICK = [2, 2]
+RCWA_ORDER_FULL = [5, 5]
+GEOMETRY_GRID_QUICK = 64
+GEOMETRY_GRID_FULL = 128
+EDGE_SHARPNESS = 200.0
+
+# auto 表示 torch 能用 GPU 就用 GPU，否则用 CPU。
+RCWA_DEVICE = "auto"
+
+# ===== 输出目录和文件名 =====
+# 所有运行结果都放到 results 下面，不再混在代码根目录。
+# 这样 Git 里主要放代码，实验输出按类型分区保存。
+RESULTS_DIR = "results"
+GEOMETRY_DIR = "results/01_geometry"
+MATERIAL_DIR = "results/02_materials"
+RCWA_DIR = "results/03_rcwa"
+SELECTION_DIR = "results/04_selection"
+RECON_DIR = "results/05_reconstruction"
+REPORT_DIR = "results/06_reports"
+
+GEOMETRY_NPZ = "results/01_geometry/library_geometry_1024.npz"
+GEOMETRY_CSV = "results/01_geometry/library_geometry_1024.csv"
+MATERIAL_CSV = "results/02_materials/material_qe_assumed.csv"
+SMOKE_CSV = "results/03_rcwa/rcwa_smoke_test.csv"
+PHI_NPZ = "results/03_rcwa/library_phi_0级.npz"
+PHI_CSV = "results/03_rcwa/library_phi_0级.csv"
+PHI_QUICK_NPZ = "results/03_rcwa/library_phi_0级_quick.npz"
+PHI_QUICK_CSV = "results/03_rcwa/library_phi_0级_quick.csv"
+PHI_QUICK_SVG = "results/03_rcwa/spectra_phi_quick.svg"
+PHI_FULL_SVG = "results/03_rcwa/spectra_phi_full.svg"
+SELECTED_CSV = "results/04_selection/selected_25_filters.csv"
+SELECTED_SVG = "results/04_selection/selected_25_phi.svg"
+RECON_CSV = "results/05_reconstruction/single_point_reconstruction.csv"
+RECON_SVG = "results/05_reconstruction/single_point_reconstruction.svg"
+REPORT_MD = "results/06_reports/最终流程报告.md"
+
+
+def nm_to_um(value_nm):
+    """nm 转 um。"""
+    return value_nm / 1000.0
+
+
+def derived_params():
+    """把常用派生量集中算出来。"""
+    gap_nm = CENTER_DISTANCE_NM - HOLE_DIAMETER_NM
+    period_nm = GRID_SIZE * CENTER_DISTANCE_NM
+    residual_silicon_nm = FILM_THICKNESS_NM - HOLE_DEPTH_NM
+    return {
+        "gap_nm": gap_nm,
+        "g_ratio": gap_nm / HOLE_DIAMETER_NM,
+        "period_nm": period_nm,
+        "period_um": nm_to_um(period_nm),
+        "hole_radius_um": nm_to_um(HOLE_DIAMETER_NM / 2.0),
+        "hole_depth_um": nm_to_um(HOLE_DEPTH_NM),
+        "film_thickness_um": nm_to_um(FILM_THICKNESS_NM),
+        "residual_silicon_nm": residual_silicon_nm,
+        "residual_silicon_um": nm_to_um(residual_silicon_nm),
+        "na_max": LAMBDA_MIN_NM / period_nm,
+        "p_times_na_nm": period_nm * OBJECTIVE_NA,
+    }
