@@ -52,6 +52,8 @@ def main():
     geometry_exists = (ROOT / p["GEOMETRY_NPZ"]).exists()
     smoke_exists = (ROOT / p["SMOKE_CSV"]).exists()
     convergence_exists = (ROOT / p["CONVERGENCE_CSV"]).exists()
+    individual_full_exists = (ROOT / p["INDIVIDUAL_FULL_DIR"] / "index.csv").exists()
+    individual_selected_exists = (ROOT / p["INDIVIDUAL_SELECTED_DIR"] / "index.csv").exists()
 
     lines = []
     lines.append("# 最终流程报告")
@@ -89,6 +91,15 @@ def main():
     lines.append(f"- RCWA 冒烟测试：{'存在' if smoke_exists else '缺失'}")
     lines.append(f"- RCWA 收敛测试：{'存在' if convergence_exists else '缺失'}")
     lines.append(f"- Phi 完整库：{'存在' if phi_exists else '缺失'}")
+    lines.append("")
+
+    lines.append("## 数据和结构保存位置")
+    lines.append("")
+    lines.append(f"- 全部结构总库：`{p['GEOMETRY_NPZ']}` 和 `{p['GEOMETRY_CSV']}`")
+    lines.append(f"- 全部谱线总库：`{p['PHI_NPZ']}` 和 `{p['PHI_CSV']}`")
+    lines.append(f"- 全库单条谱线和结构图目录：`{p['INDIVIDUAL_FULL_DIR']}`，状态：{'存在' if individual_full_exists else '尚未生成'}")
+    lines.append(f"- 入选 25 条单独谱线和结构图目录：`{p['INDIVIDUAL_SELECTED_DIR']}`，状态：{'存在' if individual_selected_exists else '尚未生成'}")
+    lines.append("- 单条文件用 code 对应，例如 `code_0681_spectrum.png`、`code_0681_structure.png`、`code_0681_spectrum.csv` 是同一个图案。")
     lines.append("")
 
     if selected_metrics:
