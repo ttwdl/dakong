@@ -37,16 +37,18 @@ LAMBDA_MIN_NM = 700.0
 BACKSIDE_FACTOR = 0.96
 
 # ===== 波长 =====
-# 设计约束仍用 LAMBDA_MIN_NM = 700 nm。
-# 但当前 P = 2100 nm，700 nm 正好等于 P/3，高阶 RCWA 会碰到三阶衍射掠射的
-# Rayleigh/Wood 奇点，矩阵容易奇异。为了稳定建库，RCWA 采样从 705 nm 开始。
-WAVELENGTH_START_NM = 705.0
-WAVELENGTH_STOP_NM = 950.0
+# 设计和输出波段：700-1000 nm。
+# 注意：当前 P = 2100 nm，700 nm 正好等于 P/3，高阶 RCWA 会碰到三阶衍射掠射的
+# Rayleigh/Wood 奇点，矩阵容易奇异。脚本会在 RCWA 内部把精确奇点轻微偏移，
+# 但 CSV/NPZ 里仍记录名义波长和实际计算波长，避免混淆。
+WAVELENGTH_START_NM = 700.0
+WAVELENGTH_STOP_NM = 1000.0
 WAVELENGTH_STEP_NM = 5.0
 WAVELENGTHS_NM = np.arange(WAVELENGTH_START_NM, WAVELENGTH_STOP_NM + 0.1, WAVELENGTH_STEP_NM)
+RAYLEIGH_NUDGE_NM = 0.1
 
 # 冒烟测试只跑少量波长，先确认 RCWA 调用没有错。
-SMOKE_WAVELENGTHS_NM = np.array([705.0, 825.0, 950.0])
+SMOKE_WAVELENGTHS_NM = np.array([700.0, 850.0, 1000.0])
 SMOKE_CODES = np.array([0, 1, 681, 1023], dtype=int)
 
 # 谱线预览只跑少量 code，但用完整波长网格。

@@ -32,7 +32,7 @@ from rcwa_common import load_params, load_geometry_library, load_material_table,
 ROOT = Path(__file__).resolve().parent
 
 
-def save_csv(filename, codes, wavelengths, t_s, t_p, t00, t_back, phi):
+def save_csv(filename, codes, wavelengths, actual_wavelengths, t_s, t_p, t00, t_back, phi):
     filename = Path(filename)
     filename.parent.mkdir(parents=True, exist_ok=True)
     with open(filename, "w", newline="", encoding="utf-8-sig") as f:
@@ -40,6 +40,7 @@ def save_csv(filename, codes, wavelengths, t_s, t_p, t00, t_back, phi):
         writer.writerow([
             "code",
             "wavelength_nm",
+            "actual_rcwa_wavelength_nm",
             "T00_s_into_substrate",
             "T00_p_into_substrate",
             "T00_into_substrate",
@@ -51,6 +52,7 @@ def save_csv(filename, codes, wavelengths, t_s, t_p, t00, t_back, phi):
                 writer.writerow([
                     int(code),
                     f"{wl:.1f}",
+                    f"{actual_wavelengths[j]:.4f}",
                     f"{t_s[i, j]:.8f}",
                     f"{t_p[i, j]:.8f}",
                     f"{t00[i, j]:.8f}",
@@ -152,6 +154,8 @@ def main():
 
     code_count = len(codes)
     wl_count = len(wavelengths)
+    from rcwa_common import rcwa_wavelength_nm
+    actual_wavelengths = np.array([rcwa_wavelength_nm(float(wl)) for wl in wavelengths], dtype=float)
     t_s = np.zeros((code_count, wl_count), dtype=float)
     t_p = np.zeros((code_count, wl_count), dtype=float)
     t00 = np.zeros((code_count, wl_count), dtype=float)
@@ -193,6 +197,7 @@ def main():
             ROOT / npz_name,
             codes=np.array(codes, dtype=int),
             wavelengths_nm=np.array(wavelengths, dtype=float),
+            actual_rcwa_wavelengths_nm=actual_wavelengths,
             T00_s_into_substrate=t_s,
             T00_p_into_substrate=t_p,
             T00_into_substrate=t00,
@@ -208,7 +213,7 @@ def main():
     if np.any(~np.isfinite(phi)) or np.any(phi < 0):
         raise RuntimeError("Phi 库里出现 NaN 或负数。")
 
-    save_csv(ROOT / csv_name, codes, wavelengths, t_s, t_p, t00, t_back, phi)
+    save_csv(ROOT / csv_name, codes, wavelengths, actual_wavelengths, t_s, t_p, t00, t_back, phi)
     save_phi_svg(ROOT / svg_name, codes, wavelengths, phi, f"Phi spectra ({mode})")
     print(f"已生成：{npz_name}")
     print(f"已生成：{csv_name}")

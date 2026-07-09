@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 import numpy as np
 
-from rcwa_common import load_params, load_geometry_library, load_material_table, calculate_t00_for_one_case, make_output_dirs
+from rcwa_common import load_params, load_geometry_library, load_material_table, calculate_t00_for_one_case, make_output_dirs, rcwa_wavelength_nm
 
 
 ROOT = Path(__file__).resolve().parent
@@ -64,7 +64,18 @@ def main():
         t_mean = 0.5 * (t_s + t_p)
         change = "" if previous_t is None else abs(t_mean - previous_t)
         previous_t = t_mean
-        convergence_rows.append([level_name, level_order, level_grid, t_s, t_p, t_mean, change, elapsed])
+        convergence_rows.append([
+            level_name,
+            level_order,
+            level_grid,
+            conv_wl,
+            rcwa_wavelength_nm(conv_wl),
+            t_s,
+            t_p,
+            t_mean,
+            change,
+            elapsed,
+        ])
         if change == "":
             print(f"{level_name}: T00={t_mean:.6f}, time={elapsed:.2f}s")
         else:
@@ -76,6 +87,8 @@ def main():
             "level_name",
             "rcwa_order",
             "geometry_grid",
+            "nominal_wavelength_nm",
+            "actual_rcwa_wavelength_nm",
             "T00_s_into_substrate",
             "T00_p_into_substrate",
             "T00_mean",
@@ -103,20 +116,28 @@ def main():
             diff = abs(t_s - t_p)
             ok = (0.0 <= t_s <= 1.0) and (0.0 <= t_p <= 1.0) and diff < 0.02
             rows.append([int(code), float(wl), hole_count, t_s, t_p, diff, ok])
-            print(f"code={int(code):4d}, wl={wl:.0f} nm, T00_s={t_s:.4f}, T00_p={t_p:.4f}, |diff|={diff:.4f}, {'PASS' if ok else 'CHECK'}")
+            actual_wl = rcwa_wavelength_nm(float(wl))
+            if actual_wl != float(wl):
+                wl_text = f"{wl:.0f} nm(实际算 {actual_wl:.1f} nm)"
+            else:
+                wl_text = f"{wl:.0f} nm"
+            print(f"code={int(code):4d}, wl={wl_text}, T00_s={t_s:.4f}, T00_p={t_p:.4f}, |diff|={diff:.4f}, {'PASS' if ok else 'CHECK'}")
 
     with open(ROOT / p["SMOKE_CSV"], "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         writer.writerow([
             "code",
             "wavelength_nm",
+            "actual_rcwa_wavelength_nm",
             "hole_count",
             "T00_s_into_substrate",
             "T00_p_into_substrate",
             "abs_s_minus_p",
             "pass_basic_check",
         ])
-        writer.writerows(rows)
+        for row in rows:
+            code, wl, hole_count, t_s, t_p, diff, ok = row
+            writer.writerow([code, wl, rcwa_wavelength_nm(wl), hole_count, t_s, t_p, diff, ok])
 
     if not all(row[-1] for row in rows):
         raise RuntimeError("RCWA 冒烟测试有项目未通过，请先检查数值参数。")

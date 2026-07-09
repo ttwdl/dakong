@@ -124,6 +124,26 @@ def make_hole_mask(torcwa, torch, positions_nm, hole_count, grid_n, device):
     return mask
 
 
+def rcwa_wavelength_nm(nominal_wavelength_nm):
+    """
+    返回 RCWA 实际使用的波长。
+
+    名义输出波长仍然可以是 700 nm。
+    但如果某个波长刚好等于 P / m，某个衍射级会在输出侧掠射，
+    高阶 RCWA 可能出现奇异矩阵。这里把精确奇点轻微偏移 0.1 nm。
+
+    当前 P = 2100 nm，所以 700 nm = P/3 是一个典型例子。
+    """
+    p = load_params()
+    period_nm = p["derived_params"]()["period_nm"]
+    wl = float(nominal_wavelength_nm)
+    for order_index in range(1, 20):
+        rayleigh_wl = period_nm / order_index
+        if abs(wl - rayleigh_wl) < 1e-9:
+            return wl + p["RAYLEIGH_NUDGE_NM"]
+    return wl
+
+
 def calculate_t00_for_one_case(
     code,
     wavelength_nm,
@@ -154,7 +174,8 @@ def calculate_t00_for_one_case(
     device = choose_device(torch)
 
     dtype = torch.complex64
-    wavelength_um = wavelength_nm / 1000.0
+    actual_wavelength_nm = rcwa_wavelength_nm(wavelength_nm)
+    wavelength_um = actual_wavelength_nm / 1000.0
     period_um = d["period_um"]
     h_um = d["hole_depth_um"]
     residual_um = d["residual_silicon_um"]
