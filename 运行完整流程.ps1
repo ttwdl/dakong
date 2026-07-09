@@ -73,7 +73,6 @@ if ($Mode -eq "preview") {
 }
 
 Run-ScriptByPrefix "05_" @("full")
-Run-ScriptByPrefix "09_" @("full")
 Run-ScriptByPrefix "06_"
 Run-ScriptByPrefix "09_" @("selected")
 Run-ScriptByPrefix "07_"

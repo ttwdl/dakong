@@ -27,10 +27,19 @@ import sys
 from pathlib import Path
 import numpy as np
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
 from rcwa_common import load_params, load_geometry_library, load_material_table, calculate_t00_for_one_case, make_output_dirs
 
 
 ROOT = Path(__file__).resolve().parent
+
+# 后台运行时，stdout 常常会缓冲。
+# 打开行缓冲后，日志文件能更快看到“正在算第几个 code”。
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(line_buffering=True)
 
 
 def save_csv(filename, codes, wavelengths, actual_wavelengths, t_s, t_p, t00, t_back, phi):
@@ -114,6 +123,135 @@ def save_phi_svg(filename, codes, wavelengths, phi, title):
     lines.append("</svg>")
     with open(filename, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
+
+
+def individual_dir_for_mode(p, mode):
+    """根据运行模式选择“单条谱线 PNG”输出目录。"""
+    if mode == "quick":
+        return ROOT / p["INDIVIDUAL_QUICK_DIR"]
+    if mode == "preview":
+        return ROOT / p["INDIVIDUAL_PREVIEW_DIR"]
+    if mode == "full":
+        return ROOT / p["INDIVIDUAL_FULL_DIR"]
+    raise RuntimeError("未知模式")
+
+
+def clean_individual_dir_if_starting_over(folder, resume_from):
+    """
+    如果是从头跑，就清空旧的单条 PNG/CSV。
+
+    如果是断点续跑，就不清空，因为前面已经算完的 code 图片还要保留。
+    """
+    folder.mkdir(parents=True, exist_ok=True)
+    if resume_from > 0:
+        return
+    for pattern in ["*.png", "*.svg", "*.csv", "index.html", "index.csv"]:
+        for item in folder.glob(pattern):
+            item.unlink()
+
+
+def save_one_running_spectrum_png(filename, wavelengths, phi_curve, title):
+    """边跑边保存一条 Phi 谱线 PNG。"""
+    fig, ax = plt.subplots(figsize=(9, 5.2), dpi=160)
+    ax.plot(wavelengths, phi_curve, color="#1f77b4", linewidth=2.0)
+    ax.set_title(title)
+    ax.set_xlabel("wavelength (nm)")
+    ax.set_ylabel("Phi")
+    ax.grid(True, alpha=0.28)
+    ax.set_xlim(float(wavelengths[0]), float(wavelengths[-1]))
+    ax.set_ylim(0, max(0.01, float(np.max(phi_curve)) * 1.08))
+    fig.tight_layout()
+    fig.savefig(filename)
+    plt.close(fig)
+
+
+def save_one_running_structure_png(filename, grid, title):
+    """
+    边跑边保存 7×7 结构 PNG。
+
+    蓝色表示这个格点打孔，白色表示不打孔。
+    """
+    fig, ax = plt.subplots(figsize=(4.2, 4.2), dpi=160)
+    ax.imshow(grid, cmap="Blues", vmin=0, vmax=1)
+    ax.set_title(title)
+    ax.set_xticks(range(7))
+    ax.set_yticks(range(7))
+    ax.set_xticklabels([-3, -2, -1, 0, 1, 2, 3])
+    ax.set_yticklabels([3, 2, 1, 0, -1, -2, -3])
+    ax.set_xlabel("x grid")
+    ax.set_ylabel("y grid")
+    ax.grid(which="major", color="black", linewidth=0.6, alpha=0.35)
+    fig.tight_layout()
+    fig.savefig(filename)
+    plt.close(fig)
+
+
+def save_one_running_spectrum_csv(filename, wavelengths, phi_curve):
+    """边跑边保存一条谱线数据 CSV。"""
+    with open(filename, "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.writer(f)
+        writer.writerow(["wavelength_nm", "Phi"])
+        for wl, value in zip(wavelengths, phi_curve):
+            writer.writerow([f"{wl:.1f}", f"{value:.10f}"])
+
+
+def write_running_index(folder, entries, title):
+    """
+    更新 index.csv 和 index.html。
+
+    index.csv 用来建立对应关系：
+        code -> 谱线 PNG -> 结构 PNG -> 谱线 CSV
+    """
+    with open(folder / "index.csv", "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.writer(f)
+        writer.writerow(["code", "spectrum_png", "structure_png", "spectrum_csv"])
+        for item in entries:
+            writer.writerow([item["code"], item["spectrum_png"], item["structure_png"], item["spectrum_csv"]])
+
+    lines = [
+        "<!doctype html>",
+        '<meta charset="utf-8">',
+        f"<title>{title}</title>",
+        f"<h1>{title}</h1>",
+        "<ul>",
+    ]
+    for item in entries:
+        lines.append(
+            f'<li>code {item["code"]}: '
+            f'<a href="{item["spectrum_png"]}">spectrum png</a> | '
+            f'<a href="{item["structure_png"]}">structure png</a> | '
+            f'<a href="{item["spectrum_csv"]}">data csv</a></li>'
+        )
+    lines.extend(["</ul>"])
+    with open(folder / "index.html", "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
+def save_one_running_output(folder, mode, code_int, wavelengths, phi_curve, grid):
+    """每完成一个 code，就立刻输出这一条的 PNG、结构图和 CSV。"""
+    spectrum_png = f"code_{code_int:04d}_spectrum.png"
+    structure_png = f"code_{code_int:04d}_structure.png"
+    spectrum_csv = f"code_{code_int:04d}_spectrum.csv"
+
+    save_one_running_spectrum_png(
+        folder / spectrum_png,
+        wavelengths,
+        phi_curve,
+        f"{mode} Phi spectrum, code={code_int}",
+    )
+    save_one_running_structure_png(
+        folder / structure_png,
+        grid,
+        f"C4v tapered structure, code={code_int}",
+    )
+    save_one_running_spectrum_csv(folder / spectrum_csv, wavelengths, phi_curve)
+
+    return {
+        "code": code_int,
+        "spectrum_png": spectrum_png,
+        "structure_png": structure_png,
+        "spectrum_csv": spectrum_csv,
+    }
 
 
 def load_resume_if_possible(filename, mode, codes, wavelengths, order, grid_n, p):
@@ -249,6 +387,22 @@ def main():
         t00 = resume_data["T00_into_substrate"]
         t_back = resume_data["T00_after_back"]
         phi = resume_data["Phi"]
+    individual_dir = individual_dir_for_mode(p, mode)
+    clean_individual_dir_if_starting_over(individual_dir, resume_from)
+    individual_entries = []
+    if resume_from > 0:
+        for old_i in range(resume_from):
+            old_code = int(codes[old_i])
+            entry = save_one_running_output(
+                individual_dir,
+                mode,
+                old_code,
+                wavelengths,
+                phi[old_i],
+                geometry["grids"][old_code],
+            )
+            individual_entries.append(entry)
+        write_running_index(individual_dir, individual_entries, f"{mode} individual Phi spectra")
 
     print("=== 05 ToRCWA 建立 0 级 Phi 库 ===")
     print(f"模式 = {mode}")
@@ -258,6 +412,7 @@ def main():
     print("透过率口径：0 级透射，算到半无限衬底侧。")
     print(f"几何模型：{p['GEOMETRY_MODEL']}")
     print(f"D_top={p['HOLE_TOP_DIAMETER_NM']:.1f} nm, D_bottom={p['HOLE_BOTTOM_DIAMETER_NM']:.1f} nm, 分层数={p['TAPER_SLICE_COUNT']}")
+    print(f"单条 PNG 边跑边输出到：{individual_dir}")
     if resume_from > 0:
         print(f"检测到同参数断点文件，已完成 {resume_from}/{code_count}，从下一个 code 继续。")
 
@@ -307,6 +462,20 @@ def main():
             rcwa_order=np.array(order, dtype=int),
             geometry_grid=grid_n,
         )
+        entry = save_one_running_output(
+            individual_dir,
+            mode,
+            code_int,
+            wavelengths,
+            phi[i],
+            geometry["grids"][code_int],
+        )
+        if i < len(individual_entries):
+            individual_entries[i] = entry
+        else:
+            individual_entries.append(entry)
+        write_running_index(individual_dir, individual_entries, f"{mode} individual Phi spectra")
+        print(f"已输出单条 PNG：{individual_dir / entry['spectrum_png']}")
 
     if np.any(~np.isfinite(phi)) or np.any(phi < 0):
         raise RuntimeError("Phi 库里出现 NaN 或负数。")
