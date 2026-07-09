@@ -2,6 +2,7 @@
 #
 # Usage:
 #   .\运行完整流程.ps1 quick
+#   .\运行完整流程.ps1 preview
 #   .\运行完整流程.ps1 full
 #
 # quick:
@@ -11,7 +12,7 @@
 #   run the full 1024-code Phi library and downstream selection/reconstruction/report.
 
 param(
-    [ValidateSet("quick", "full")]
+    [ValidateSet("quick", "preview", "full")]
     [string]$Mode = "quick"
 )
 
@@ -58,6 +59,14 @@ if ($Mode -eq "quick") {
     Run-ScriptByPrefix "08_"
     Write-Host "Quick flow finished. Run this command for the complete 1024-code library:" -ForegroundColor Green
     Write-Host ".\run_full_flow.ps1 full" -ForegroundColor Green
+    exit 0
+}
+
+if ($Mode -eq "preview") {
+    Run-ScriptByPrefix "05_" @("preview")
+    Run-ScriptByPrefix "08_"
+    Write-Host "Preview flow finished. Open this file to inspect spectra:" -ForegroundColor Green
+    Write-Host "results/03_rcwa/spectra_phi_preview.svg" -ForegroundColor Green
     exit 0
 }
 

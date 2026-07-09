@@ -3,10 +3,11 @@
 # ASCII wrapper for Windows PowerShell.
 # Usage:
 #   .\run_full_flow.ps1 quick
+#   .\run_full_flow.ps1 preview
 #   .\run_full_flow.ps1 full
 
 param(
-    [ValidateSet("quick", "full")]
+    [ValidateSet("quick", "preview", "full")]
     [string]$Mode = "quick"
 )
 
@@ -53,6 +54,14 @@ if ($Mode -eq "quick") {
     Run-ScriptByPrefix "08_"
     Write-Host "Quick flow finished. Run this command for the complete 1024-code library:" -ForegroundColor Green
     Write-Host ".\run_full_flow.ps1 full" -ForegroundColor Green
+    exit 0
+}
+
+if ($Mode -eq "preview") {
+    Run-ScriptByPrefix "05_" @("preview")
+    Run-ScriptByPrefix "08_"
+    Write-Host "Preview flow finished. Open this file to inspect spectra:" -ForegroundColor Green
+    Write-Host "results/03_rcwa/spectra_phi_preview.svg" -ForegroundColor Green
     exit 0
 }
 

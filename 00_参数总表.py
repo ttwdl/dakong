@@ -49,6 +49,10 @@ WAVELENGTHS_NM = np.arange(WAVELENGTH_START_NM, WAVELENGTH_STOP_NM + 0.1, WAVELE
 SMOKE_WAVELENGTHS_NM = np.array([705.0, 825.0, 950.0])
 SMOKE_CODES = np.array([0, 1, 681, 1023], dtype=int)
 
+# 谱线预览只跑少量 code，但用完整波长网格。
+# 这样能看到真正的曲线形状，而不是 3 个点连成的折线。
+PREVIEW_CODES = np.array([0, 1, 681, 1023], dtype=int)
+
 # ===== RCWA 数值参数 =====
 # quick 用来快速看谱线；full 用来正式跑库。
 # order=[9,9] 表示 x/y 方向各保留 -9...+9，一共 19×19 个傅里叶级。
@@ -94,7 +98,10 @@ PHI_NPZ = "results/03_rcwa/library_phi_0级.npz"
 PHI_CSV = "results/03_rcwa/library_phi_0级.csv"
 PHI_QUICK_NPZ = "results/03_rcwa/library_phi_0级_quick.npz"
 PHI_QUICK_CSV = "results/03_rcwa/library_phi_0级_quick.csv"
+PHI_PREVIEW_NPZ = "results/03_rcwa/library_phi_0级_preview.npz"
+PHI_PREVIEW_CSV = "results/03_rcwa/library_phi_0级_preview.csv"
 PHI_QUICK_SVG = "results/03_rcwa/spectra_phi_quick.svg"
+PHI_PREVIEW_SVG = "results/03_rcwa/spectra_phi_preview.svg"
 PHI_FULL_SVG = "results/03_rcwa/spectra_phi_full.svg"
 SELECTED_CSV = "results/04_selection/selected_25_filters.csv"
 SELECTED_SVG = "results/04_selection/selected_25_phi.svg"

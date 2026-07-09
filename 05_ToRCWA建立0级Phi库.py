@@ -17,6 +17,7 @@
 
 用法：
     python 05_ToRCWA建立0级Phi库.py quick
+    python 05_ToRCWA建立0级Phi库.py preview
     python 05_ToRCWA建立0级Phi库.py full
 """
 
@@ -121,8 +122,8 @@ def main():
     mode = "full"
     if len(sys.argv) >= 2:
         mode = sys.argv[1].strip().lower()
-    if mode not in ["quick", "full"]:
-        raise RuntimeError("模式只能是 quick 或 full")
+    if mode not in ["quick", "preview", "full"]:
+        raise RuntimeError("模式只能是 quick、preview 或 full")
 
     if mode == "quick":
         codes = p["SMOKE_CODES"]
@@ -132,6 +133,14 @@ def main():
         npz_name = p["PHI_QUICK_NPZ"]
         csv_name = p["PHI_QUICK_CSV"]
         svg_name = p["PHI_QUICK_SVG"]
+    elif mode == "preview":
+        codes = p["PREVIEW_CODES"]
+        wavelengths = p["WAVELENGTHS_NM"]
+        order = p["RCWA_ORDER_QUICK"]
+        grid_n = p["GEOMETRY_GRID_QUICK"]
+        npz_name = p["PHI_PREVIEW_NPZ"]
+        csv_name = p["PHI_PREVIEW_CSV"]
+        svg_name = p["PHI_PREVIEW_SVG"]
     else:
         codes = geometry["codes"]
         wavelengths = p["WAVELENGTHS_NM"]
