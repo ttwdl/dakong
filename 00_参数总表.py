@@ -11,7 +11,8 @@
     RCWA 计算内部用 um。
 
 当前假设：
-    孔直径 D = 200 nm
+    锥形孔上口直径 D_top = 200 nm
+    锥形孔底部直径 D_bottom = 0 nm
     孔深 h = 300 nm
     网格中心距 a = 300 nm
     膜总厚 d = 600 nm
@@ -25,11 +26,33 @@ import numpy as np
 
 
 # ===== 几何参数 =====
-HOLE_DIAMETER_NM = 200.0
+# 现在使用“锥形盲孔”。
+#
+# D_top：
+#     孔在空气入射面这一侧的直径，也就是孔口直径。
+# D_bottom：
+#     孔到达深度 h 时的直径，也就是盲孔底部直径。
+# 如果 D_top = D_bottom，就退化成直壁圆柱孔。
+#
+# 你只明确给了“200 nm 直径、300 nm 深度”。
+# 第一版锥形孔先按：
+#     上口 200 nm，底部 0 nm
+# 作为可改假设。
+HOLE_TOP_DIAMETER_NM = 200.0
+HOLE_BOTTOM_DIAMETER_NM = 0.0
+
+# 兼容旧脚本里的 D 写法：这里的 D 默认代表上口直径。
+HOLE_DIAMETER_NM = HOLE_TOP_DIAMETER_NM
 HOLE_DEPTH_NM = 300.0
 CENTER_DISTANCE_NM = 300.0
 GRID_SIZE = 7
 FILM_THICKNESS_NM = 600.0
+
+# 锥形孔不能在 RCWA 里直接写成连续变化。
+# 所以把 300 nm 深度切成若干薄层，每一层用一个固定半径近似。
+# 层数越多，越接近真实锥形；但计算也越慢。
+GEOMETRY_MODEL = "tapered_blind_hole"
+TAPER_SLICE_COUNT = 10
 
 # ===== 光学口径 =====
 OBJECTIVE_NA = 0.25
@@ -125,15 +148,19 @@ def nm_to_um(value_nm):
 
 def derived_params():
     """把常用派生量集中算出来。"""
-    gap_nm = CENTER_DISTANCE_NM - HOLE_DIAMETER_NM
+    largest_hole_diameter_nm = max(HOLE_TOP_DIAMETER_NM, HOLE_BOTTOM_DIAMETER_NM)
+    gap_nm = CENTER_DISTANCE_NM - largest_hole_diameter_nm
     period_nm = GRID_SIZE * CENTER_DISTANCE_NM
     residual_silicon_nm = FILM_THICKNESS_NM - HOLE_DEPTH_NM
     return {
         "gap_nm": gap_nm,
-        "g_ratio": gap_nm / HOLE_DIAMETER_NM,
+        "g_ratio": gap_nm / largest_hole_diameter_nm,
+        "largest_hole_diameter_nm": largest_hole_diameter_nm,
         "period_nm": period_nm,
         "period_um": nm_to_um(period_nm),
-        "hole_radius_um": nm_to_um(HOLE_DIAMETER_NM / 2.0),
+        "hole_top_radius_um": nm_to_um(HOLE_TOP_DIAMETER_NM / 2.0),
+        "hole_bottom_radius_um": nm_to_um(HOLE_BOTTOM_DIAMETER_NM / 2.0),
+        "hole_radius_um": nm_to_um(HOLE_TOP_DIAMETER_NM / 2.0),
         "hole_depth_um": nm_to_um(HOLE_DEPTH_NM),
         "film_thickness_um": nm_to_um(FILM_THICKNESS_NM),
         "residual_silicon_nm": residual_silicon_nm,

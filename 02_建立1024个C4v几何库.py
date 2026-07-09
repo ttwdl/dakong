@@ -80,7 +80,17 @@ def main():
     air_fill_ratios = np.zeros(1024, dtype=float)
     hole_positions_nm = np.full((1024, 49, 2), np.nan, dtype=float)
 
-    one_hole_area_nm2 = math.pi * (p["HOLE_DIAMETER_NM"] / 2.0) ** 2
+    # 锥形孔的“空气占比”不能只看上口面积。
+    # 这里用锥台体积公式换算平均横截面积：
+    #
+    #     A_top = π * (D_top / 2)^2
+    #     A_bottom = π * (D_bottom / 2)^2
+    #     A_average = (A_top + sqrt(A_top * A_bottom) + A_bottom) / 3
+    #
+    # 如果 D_top = D_bottom，这个公式会自动退化成圆柱孔面积。
+    top_area_nm2 = math.pi * (p["HOLE_TOP_DIAMETER_NM"] / 2.0) ** 2
+    bottom_area_nm2 = math.pi * (p["HOLE_BOTTOM_DIAMETER_NM"] / 2.0) ** 2
+    one_hole_area_nm2 = (top_area_nm2 + math.sqrt(top_area_nm2 * bottom_area_nm2) + bottom_area_nm2) / 3.0
     cell_area_nm2 = d["period_nm"] ** 2
 
     for code in codes:
@@ -104,9 +114,12 @@ def main():
         raise RuntimeError("code=1023 应该有 49 个孔")
 
     meta = {
-        "说明": "1024 个 C4v 盲孔图案几何库；不含光学结果",
-        "D_nm": p["HOLE_DIAMETER_NM"],
+        "说明": "1024 个 C4v 锥形盲孔图案几何库；不含光学结果",
+        "geometry_model": p["GEOMETRY_MODEL"],
+        "D_top_nm": p["HOLE_TOP_DIAMETER_NM"],
+        "D_bottom_nm": p["HOLE_BOTTOM_DIAMETER_NM"],
         "h_nm": p["HOLE_DEPTH_NM"],
+        "taper_slice_count": p["TAPER_SLICE_COUNT"],
         "a_nm": p["CENTER_DISTANCE_NM"],
         "gap_nm": d["gap_nm"],
         "P_nm": d["period_nm"],
@@ -136,6 +149,8 @@ def main():
             ])
 
     print("=== 02 建立 1024 个 C4v 几何库 ===")
+    print(f"几何模型 = {p['GEOMETRY_MODEL']}")
+    print(f"D_top = {p['HOLE_TOP_DIAMETER_NM']:.1f} nm, D_bottom = {p['HOLE_BOTTOM_DIAMETER_NM']:.1f} nm")
     print(f"已生成：{p['GEOMETRY_NPZ']}")
     print(f"已生成：{p['GEOMETRY_CSV']}")
     print("总图案数 = 1024")

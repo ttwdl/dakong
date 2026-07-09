@@ -14,6 +14,7 @@
 注意：
     这里的 T00 不是总透射。
     它是透射到半无限衬底侧的 0 级。
+    当前几何是锥形盲孔，用多层薄片近似。
 
 用法：
     python 05_ToRCWA建立0级Phi库.py quick
@@ -161,6 +162,11 @@ def main():
     t00 = np.zeros((code_count, wl_count), dtype=float)
     t_back = np.zeros((code_count, wl_count), dtype=float)
     phi = np.zeros((code_count, wl_count), dtype=float)
+    slice_index = np.arange(int(p["TAPER_SLICE_COUNT"]), dtype=float)
+    z_fraction = (slice_index + 0.5) / float(p["TAPER_SLICE_COUNT"])
+    taper_slice_diameters_nm = p["HOLE_TOP_DIAMETER_NM"] + (
+        p["HOLE_BOTTOM_DIAMETER_NM"] - p["HOLE_TOP_DIAMETER_NM"]
+    ) * z_fraction
 
     print("=== 05 ToRCWA 建立 0 级 Phi 库 ===")
     print(f"模式 = {mode}")
@@ -168,6 +174,8 @@ def main():
     print(f"波长点数 = {wl_count}")
     print(f"RCWA order = {order}, geometry grid = {grid_n}×{grid_n}")
     print("透过率口径：0 级透射，算到半无限衬底侧。")
+    print(f"几何模型：{p['GEOMETRY_MODEL']}")
+    print(f"D_top={p['HOLE_TOP_DIAMETER_NM']:.1f} nm, D_bottom={p['HOLE_BOTTOM_DIAMETER_NM']:.1f} nm, 分层数={p['TAPER_SLICE_COUNT']}")
 
     for i, code in enumerate(codes):
         code_int = int(code)
@@ -205,6 +213,11 @@ def main():
             Phi=phi,
             completed_code_count=i + 1,
             material_status="ASSUMED",
+            geometry_model=p["GEOMETRY_MODEL"],
+            hole_top_diameter_nm=p["HOLE_TOP_DIAMETER_NM"],
+            hole_bottom_diameter_nm=p["HOLE_BOTTOM_DIAMETER_NM"],
+            taper_slice_count=p["TAPER_SLICE_COUNT"],
+            taper_slice_diameters_nm=taper_slice_diameters_nm,
             backside_factor=p["BACKSIDE_FACTOR"],
             rcwa_order=np.array(order, dtype=int),
             geometry_grid=grid_n,

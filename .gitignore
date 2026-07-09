@@ -10,10 +10,10 @@ __pycache__/
 results/**
 !results/**/
 !results/**/.gitkeep
+results_archive/**
 
 # Large/generated numerical outputs if they are created outside results by mistake
 *.npz
 *.npy
 *.csv
 *.svg
-

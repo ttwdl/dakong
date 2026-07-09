@@ -36,6 +36,8 @@ def main():
     rows = []
     print("=== 04 ToRCWA 单图案测试 ===")
     print("透过率口径：0 级透射，算到半无限 SiO2 衬底侧。")
+    print(f"几何模型：{p['GEOMETRY_MODEL']}")
+    print(f"D_top={p['HOLE_TOP_DIAMETER_NM']:.1f} nm, D_bottom={p['HOLE_BOTTOM_DIAMETER_NM']:.1f} nm, 分层数={p['TAPER_SLICE_COUNT']}")
     print(f"RCWA smoke order = {order}, geometry grid = {grid_n}×{grid_n}")
 
     # ===== 先做一个代表点的收敛测试 =====

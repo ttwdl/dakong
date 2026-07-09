@@ -89,9 +89,9 @@ def choose_device(torch_module):
     return torch_module.device(p["RCWA_DEVICE"])
 
 
-def make_hole_mask(torcwa, torch, positions_nm, hole_count, grid_n, device):
+def make_hole_mask_from_geo(torch, geo, positions_nm, hole_count, period_um, radius_um, grid_n, device):
     """
-    根据一个 code 的孔坐标，生成盲孔层的孔掩膜。
+    根据一个 code 的孔坐标和指定半径，生成某一薄层的孔掩膜。
 
     mask = 1 表示空气孔。
     mask = 0 表示硅。
@@ -99,22 +99,13 @@ def make_hole_mask(torcwa, torch, positions_nm, hole_count, grid_n, device):
     几何库里的孔坐标以超胞中心为原点。
     torcwa 的几何坐标在 [0, P] 范围内，所以要平移 P/2。
     """
-    p = load_params()
-    d = p["derived_params"]()
-    period_um = d["period_um"]
-    radius_um = d["hole_radius_um"]
-
-    geo = torcwa.geometry(
-        Lx=period_um,
-        Ly=period_um,
-        nx=grid_n,
-        ny=grid_n,
-        edge_sharpness=p["EDGE_SHARPNESS"],
-        dtype=torch.float32,
-        device=device,
-    )
-
     mask = torch.zeros((grid_n, grid_n), dtype=torch.float32, device=device)
+
+    # 锥形孔底部可能收缩到 0 nm。
+    # 半径为 0 时没有实际空气孔，直接返回全 0 mask。
+    if radius_um <= 0.0:
+        return mask
+
     for i in range(int(hole_count)):
         x_nm = float(positions_nm[i, 0])
         y_nm = float(positions_nm[i, 1])
@@ -123,6 +114,20 @@ def make_hole_mask(torcwa, torch, positions_nm, hole_count, grid_n, device):
         one_hole = geo.circle(radius_um, center_x_um, center_y_um)
         mask = torch.maximum(mask, one_hole)
     return mask
+
+
+def taper_radius_um(slice_index, slice_count, top_radius_um, bottom_radius_um):
+    """
+    计算锥形孔第 slice_index 层使用的半径。
+
+    RCWA 每一层只能放一个固定横截面。
+    所以把连续锥形孔切成很多薄层，每层用该层中间位置的半径代表。
+
+    slice_index = 0 表示最靠近空气入射面的一层。
+    slice_index = slice_count - 1 表示最靠近盲孔底部的一层。
+    """
+    z_fraction = (slice_index + 0.5) / slice_count
+    return top_radius_um + (bottom_radius_um - top_radius_um) * z_fraction
 
 
 def rcwa_wavelength_nm(nominal_wavelength_nm):
@@ -163,7 +168,7 @@ def calculate_t00_for_one_case(
 
     这里的“into_substrate”很重要：
         光从空气入射；
-        穿过盲孔层和残余硅层；
+        穿过锥形盲孔层和残余硅层；
         输出到半无限 SiO2 衬底侧；
         取输出侧的 0 级透射。
     """
@@ -180,18 +185,27 @@ def calculate_t00_for_one_case(
     period_um = d["period_um"]
     h_um = d["hole_depth_um"]
     residual_um = d["residual_silicon_um"]
+    taper_slice_count = int(p["TAPER_SLICE_COUNT"])
+    top_radius_um = d["hole_top_radius_um"]
+    bottom_radius_um = d["hole_bottom_radius_um"]
 
     si_n_complex = complex(material_row["si_n"], material_row["si_k"])
     eps_si = si_n_complex * si_n_complex
     eps_air = 1.0 + 0.0j
     eps_substrate = material_row["substrate_n"] * material_row["substrate_n"]
 
-    mask = make_hole_mask(torcwa, torch, positions_nm, hole_count, grid_n, device)
-    mask_c = mask.to(dtype)
-
     eps_si_tensor = torch.as_tensor(eps_si, dtype=dtype, device=device)
     eps_air_tensor = torch.as_tensor(eps_air, dtype=dtype, device=device)
-    eps_pattern = eps_si_tensor * (1.0 - mask_c) + eps_air_tensor * mask_c
+
+    geo = torcwa.geometry(
+        Lx=period_um,
+        Ly=period_um,
+        nx=grid_n,
+        ny=grid_n,
+        edge_sharpness=p["EDGE_SHARPNESS"],
+        dtype=torch.float32,
+        device=device,
+    )
 
     sim = torcwa.rcwa(
         freq=1.0 / wavelength_um,
@@ -203,7 +217,30 @@ def calculate_t00_for_one_case(
     sim.add_input_layer(eps=1.0)
     sim.add_output_layer(eps=eps_substrate)
     sim.set_incident_angle(0.0, 0.0)
-    sim.add_layer(thickness=h_um, eps=eps_pattern)
+
+    # ===== 锥形盲孔层 =====
+    # 真实锥形孔的半径会沿 z 方向连续变化。
+    # RCWA 里不能直接写“连续变化”，所以把 h 分成 taper_slice_count 个薄层。
+    # 每一层厚度相等，但孔半径按深度逐步从 top_radius_um 变到 bottom_radius_um。
+    one_slice_thickness_um = h_um / taper_slice_count
+    for slice_index in range(taper_slice_count):
+        radius_um = taper_radius_um(slice_index, taper_slice_count, top_radius_um, bottom_radius_um)
+        mask = make_hole_mask_from_geo(
+            torch=torch,
+            geo=geo,
+            positions_nm=positions_nm,
+            hole_count=hole_count,
+            period_um=period_um,
+            radius_um=radius_um,
+            grid_n=grid_n,
+            device=device,
+        )
+        mask_c = mask.to(dtype)
+        eps_pattern = eps_si_tensor * (1.0 - mask_c) + eps_air_tensor * mask_c
+        sim.add_layer(thickness=one_slice_thickness_um, eps=eps_pattern)
+
+    # ===== 残余硅板 =====
+    # 盲孔没有打穿整层膜，所以 h 下面还有 d-h 的完整硅层。
     sim.add_layer(thickness=residual_um, eps=eps_si)
     sim.solve_global_smatrix()
 
