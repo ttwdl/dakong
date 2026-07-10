@@ -100,17 +100,19 @@ def save_one_png(filename, wavelengths, phi_curve, title):
 
 def save_structure_png(filename, grid, title):
     """
-    保存 7×7 结构图。
+    保存结构图。
 
     白色表示不打孔；蓝色表示打孔。
     """
     fig, ax = plt.subplots(figsize=(4.2, 4.2), dpi=160)
+    grid_size = grid.shape[0]
+    center = grid_size // 2
     ax.imshow(grid, cmap="Blues", vmin=0, vmax=1)
     ax.set_title(title)
-    ax.set_xticks(range(7))
-    ax.set_yticks(range(7))
-    ax.set_xticklabels([-3, -2, -1, 0, 1, 2, 3])
-    ax.set_yticklabels([3, 2, 1, 0, -1, -2, -3])
+    ax.set_xticks(range(grid_size))
+    ax.set_yticks(range(grid_size))
+    ax.set_xticklabels(range(-center, center + 1))
+    ax.set_yticklabels(range(center, -center - 1, -1))
     ax.set_xlabel("x grid")
     ax.set_ylabel("y grid")
     ax.grid(which="major", color="black", linewidth=0.6, alpha=0.35)

@@ -2,7 +2,7 @@
 """
 06_评价Phi库并选25个滤波器.py
 
-读取完整 Phi 库，从 1024 条候选曲线中选 25 条。
+读取完整 Phi 库，从全部候选曲线中选 25 条。
 
 评价指标：
     mean|r|      平均相关性，越低越好
@@ -105,7 +105,7 @@ def save_svg(filename, wavelengths, selected_phi, selected_codes):
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">',
         '<rect width="100%" height="100%" fill="white"/>',
-        '<text x="500" y="25" text-anchor="middle" font-size="18">selected 25 Phi curves</text>',
+        f'<text x="500" y="25" text-anchor="middle" font-size="18">selected {len(selected_codes)} Phi curves</text>',
         f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top+plot_h}" stroke="black"/>',
         f'<line x1="{left}" y1="{top+plot_h}" x2="{left+plot_w}" y2="{top+plot_h}" stroke="black"/>',
     ]
@@ -131,10 +131,11 @@ def main():
     wavelengths = data["wavelengths_nm"]
     phi = data["Phi"]
     completed = int(data.get("completed_code_count", 0))
-    if completed < 1024 or phi.shape[0] < 1024:
-        raise RuntimeError("Phi 库不是完整 1024 个 code，不能正式选片。")
+    expected_code_count = int(p["PATTERN_COUNT"])
+    if completed < expected_code_count or phi.shape[0] < expected_code_count:
+        raise RuntimeError(f"Phi 库不是完整 {expected_code_count} 个 code，不能正式选片。")
 
-    selected_idx = greedy_select(codes, phi)
+    selected_idx = greedy_select(codes, phi, count=int(p["SELECTED_FILTER_COUNT"]))
     selected_codes = codes[selected_idx]
     selected_phi = phi[selected_idx]
 

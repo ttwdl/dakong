@@ -75,7 +75,7 @@ def save_phi_svg(filename, codes, wavelengths, phi, title):
     """
     把 Phi 谱线画成 SVG。
 
-    quick 模式只有 4 条线，full 模式 1024 条全画会太密；
+    quick 模式只有 4 条线，full 模式全库曲线会太密；
     full 模式只抽样画一部分，让你能先看到谱线形状。
     """
     filename = Path(filename)
@@ -167,17 +167,19 @@ def save_one_running_spectrum_png(filename, wavelengths, phi_curve, title):
 
 def save_one_running_structure_png(filename, grid, title):
     """
-    边跑边保存 7×7 结构 PNG。
+    边跑边保存结构 PNG。
 
     蓝色表示这个格点打孔，白色表示不打孔。
     """
     fig, ax = plt.subplots(figsize=(4.2, 4.2), dpi=160)
+    grid_size = grid.shape[0]
+    center = grid_size // 2
     ax.imshow(grid, cmap="Blues", vmin=0, vmax=1)
     ax.set_title(title)
-    ax.set_xticks(range(7))
-    ax.set_yticks(range(7))
-    ax.set_xticklabels([-3, -2, -1, 0, 1, 2, 3])
-    ax.set_yticklabels([3, 2, 1, 0, -1, -2, -3])
+    ax.set_xticks(range(grid_size))
+    ax.set_yticks(range(grid_size))
+    ax.set_xticklabels(range(-center, center + 1))
+    ax.set_yticklabels(range(center, -center - 1, -1))
     ax.set_xlabel("x grid")
     ax.set_ylabel("y grid")
     ax.grid(which="major", color="black", linewidth=0.6, alpha=0.35)
@@ -260,7 +262,7 @@ def load_resume_if_possible(filename, mode, codes, wavelengths, order, grid_n, p
 
     为什么只给 full 做断点续跑：
         quick/preview 很快，重跑成本低；
-        full 是 1024 个 code × 61 个波长，锥形孔又有多层，重跑成本很高。
+        full 是全库 code × 61 个波长，锥形孔又有多层，重跑成本很高。
 
     只有当关键参数完全一致时才续跑：
         code 顺序一致；
@@ -291,6 +293,9 @@ def load_resume_if_possible(filename, mode, codes, wavelengths, order, grid_n, p
             "taper_slice_count",
             "rcwa_order",
             "geometry_grid",
+            "grid_size",
+            "center_distance_nm",
+            "period_nm",
         ]
         if not all(key in data.files for key in required_keys):
             print("已有 full npz 缺少新版本元数据，不续跑，重新计算。")
@@ -304,8 +309,23 @@ def load_resume_if_possible(filename, mode, codes, wavelengths, order, grid_n, p
         same_slice = int(data["taper_slice_count"]) == int(p["TAPER_SLICE_COUNT"])
         same_order = np.array_equal(data["rcwa_order"], np.array(order, dtype=int))
         same_grid = int(data["geometry_grid"]) == int(grid_n)
+        same_grid_size = int(data["grid_size"]) == int(p["GRID_SIZE"])
+        same_spacing = abs(float(data["center_distance_nm"]) - p["CENTER_DISTANCE_NM"]) < 1e-9
+        same_period = abs(float(data["period_nm"]) - p["derived_params"]()["period_nm"]) < 1e-9
 
-        if not all([same_codes, same_wavelengths, same_model, same_top, same_bottom, same_slice, same_order, same_grid]):
+        if not all([
+            same_codes,
+            same_wavelengths,
+            same_model,
+            same_top,
+            same_bottom,
+            same_slice,
+            same_order,
+            same_grid,
+            same_grid_size,
+            same_spacing,
+            same_period,
+        ]):
             print("已有 full npz 的参数和当前参数不一致，不续跑，重新计算。")
             return None
 
@@ -461,6 +481,9 @@ def main():
             backside_factor=p["BACKSIDE_FACTOR"],
             rcwa_order=np.array(order, dtype=int),
             geometry_grid=grid_n,
+            grid_size=int(p["GRID_SIZE"]),
+            center_distance_nm=p["CENTER_DISTANCE_NM"],
+            period_nm=p["derived_params"]()["period_nm"],
         )
         entry = save_one_running_output(
             individual_dir,

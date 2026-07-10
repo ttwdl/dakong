@@ -138,7 +138,7 @@ def rcwa_wavelength_nm(nominal_wavelength_nm):
     但如果某个波长刚好等于 P / m，某个衍射级会在输出侧掠射，
     高阶 RCWA 可能出现奇异矩阵。这里把精确奇点轻微偏移 0.1 nm。
 
-    当前 P = 2100 nm，所以 700 nm = P/3 是一个典型例子。
+    当前 P = 1500 nm，所以 750 nm = P/2 是一个典型例子。
     """
     p = load_params()
     period_nm = p["derived_params"]()["period_nm"]
