@@ -60,7 +60,7 @@ def load_material_table():
     p = load_params()
     filename = ROOT / p["MATERIAL_CSV"]
     if not filename.exists():
-        raise FileNotFoundError("缺少材料/QE 表，请先运行 03_生成材料和QE表_ASSUMED.py")
+        raise FileNotFoundError(f"缺少材料/QE 表 {p['MATERIAL_CSV']}，请先运行 03_生成材料和QE表_ASSUMED.py")
 
     rows = []
     with open(filename, "r", encoding="utf-8-sig", newline="") as f:
@@ -79,6 +79,21 @@ def load_material_table():
             "data_status": row["data_status"].strip(),
         }
     return table
+
+
+def material_row_at_wavelength(wavelength_nm):
+    """从当前材料表读取或线性插值指定波长的 n、k、衬底和 QE。"""
+    wavelength_nm = float(wavelength_nm)
+    table = load_material_table()
+    if wavelength_nm in table:
+        return dict(table[wavelength_nm])
+    wavelengths = np.array(sorted(table), dtype=float)
+    result = {
+        key: float(np.interp(wavelength_nm, wavelengths, [table[value][key] for value in wavelengths]))
+        for key in ["si_n", "si_k", "substrate_n", "camera_QE"]
+    }
+    result["data_status"] = "ASSUMED_INTERPOLATED"
+    return result
 
 
 def choose_device(torch_module):
@@ -130,7 +145,7 @@ def taper_radius_um(slice_index, slice_count, top_radius_um, bottom_radius_um):
     return top_radius_um + (bottom_radius_um - top_radius_um) * z_fraction
 
 
-def rcwa_wavelength_nm(nominal_wavelength_nm):
+def rcwa_wavelength_nm(nominal_wavelength_nm, period_nm=None):
     """
     返回 RCWA 实际使用的波长。
 
@@ -141,7 +156,9 @@ def rcwa_wavelength_nm(nominal_wavelength_nm):
     当前 P = 1500 nm，所以 750 nm = P/2 是一个典型例子。
     """
     p = load_params()
-    period_nm = p["derived_params"]()["period_nm"]
+    if period_nm is None:
+        period_nm = p["derived_params"]()["period_nm"]
+    period_nm = float(period_nm)
     wl = float(nominal_wavelength_nm)
     for order_index in range(1, 20):
         rayleigh_wl = period_nm / order_index
@@ -158,6 +175,15 @@ def calculate_t00_for_one_case(
     hole_count,
     rcwa_order,
     grid_n,
+    period_nm=None,
+    hole_top_diameter_nm=None,
+    hole_bottom_diameter_nm=None,
+    hole_depth_nm=None,
+    film_thickness_nm=None,
+    taper_slice_count=None,
+    return_details=False,
+    device_name=None,
+    _allow_stabilization=True,
 ):
     """
     对一个 code、一个波长，计算 0 级透射。
@@ -169,7 +195,7 @@ def calculate_t00_for_one_case(
     这里的“into_substrate”很重要：
         光从空气入射；
         穿过锥形盲孔层和残余硅层；
-        输出到半无限 SiO2 衬底侧；
+        输出到半无限衬底侧（当前正式配置为蓝宝石）；
         取输出侧的 0 级透射。
     """
     import torch
@@ -177,17 +203,44 @@ def calculate_t00_for_one_case(
 
     p = load_params()
     d = p["derived_params"]()
-    device = choose_device(torch)
+    device = torch.device(device_name) if device_name else choose_device(torch)
 
     dtype = torch.complex64
-    actual_wavelength_nm = rcwa_wavelength_nm(wavelength_nm)
+    if period_nm is None:
+        period_nm = d["period_nm"]
+    if hole_top_diameter_nm is None:
+        hole_top_diameter_nm = p["HOLE_TOP_DIAMETER_NM"]
+    if hole_bottom_diameter_nm is None:
+        hole_bottom_diameter_nm = p["HOLE_BOTTOM_DIAMETER_NM"]
+    if hole_depth_nm is None:
+        hole_depth_nm = p["HOLE_DEPTH_NM"]
+    if film_thickness_nm is None:
+        film_thickness_nm = p["FILM_THICKNESS_NM"]
+    if taper_slice_count is None:
+        taper_slice_count = p["TAPER_SLICE_COUNT"]
+
+    period_nm = float(period_nm)
+    hole_top_diameter_nm = float(hole_top_diameter_nm)
+    hole_bottom_diameter_nm = float(hole_bottom_diameter_nm)
+    hole_depth_nm = float(hole_depth_nm)
+    film_thickness_nm = float(film_thickness_nm)
+    taper_slice_count = int(taper_slice_count)
+    if period_nm <= 0 or hole_depth_nm <= 0 or film_thickness_nm <= 0:
+        raise ValueError("period, hole depth, and film thickness must be positive")
+    if hole_depth_nm >= film_thickness_nm:
+        raise ValueError("blind-hole depth must be smaller than film thickness")
+    if hole_top_diameter_nm < 0 or hole_bottom_diameter_nm < 0:
+        raise ValueError("hole diameters cannot be negative")
+    if taper_slice_count < 1:
+        raise ValueError("taper_slice_count must be positive")
+
+    actual_wavelength_nm = rcwa_wavelength_nm(wavelength_nm, period_nm=period_nm)
     wavelength_um = actual_wavelength_nm / 1000.0
-    period_um = d["period_um"]
-    h_um = d["hole_depth_um"]
-    residual_um = d["residual_silicon_um"]
-    taper_slice_count = int(p["TAPER_SLICE_COUNT"])
-    top_radius_um = d["hole_top_radius_um"]
-    bottom_radius_um = d["hole_bottom_radius_um"]
+    period_um = period_nm / 1000.0
+    h_um = hole_depth_nm / 1000.0
+    residual_um = (film_thickness_nm - hole_depth_nm) / 1000.0
+    top_radius_um = hole_top_diameter_nm / 2000.0
+    bottom_radius_um = hole_bottom_diameter_nm / 2000.0
 
     si_n_complex = complex(material_row["si_n"], material_row["si_k"])
     eps_si = si_n_complex * si_n_complex
@@ -260,15 +313,82 @@ def calculate_t00_for_one_case(
         power_norm=True,
     )
 
-    t_s = float((torch.abs(s_amp) ** 2).detach().cpu().numpy()[0])
-    t_p = float((torch.abs(p_amp) ** 2).detach().cpu().numpy()[0])
+    s_amplitude = complex(s_amp.detach().cpu().numpy()[0])
+    p_amplitude = complex(p_amp.detach().cpu().numpy()[0])
+    t_s = float(abs(s_amplitude) ** 2)
+    t_p = float(abs(p_amplitude) ** 2)
 
-    # 数值误差可能造成 1.000001 这种很小越界；大越界才是真问题。
+    # 数值误差可能造成 1.000001 这种很小越界；大越界通常是孤立矩阵奇异点。
     if t_s < -1e-6 or t_p < -1e-6 or t_s > 1.05 or t_p > 1.05:
+        if _allow_stabilization:
+            # 释放本次失稳求解占用的张量，再在名义波长两侧各偏移 0.1 nm。
+            # 双侧平均比单纯截断到 [0,1] 更可审计，也避免人为制造平台值。
+            del sim, geo, s_amp, p_amp
+            if device.type == "cuda":
+                torch.cuda.empty_cache()
+            offset_nm = float(p["RAYLEIGH_NUDGE_NM"])
+            retry_details = []
+            for retry_wavelength in [float(wavelength_nm) - offset_nm, float(wavelength_nm) + offset_nm]:
+                retry_details.append(calculate_t00_for_one_case(
+                    code=code,
+                    wavelength_nm=retry_wavelength,
+                    material_row=material_row_at_wavelength(retry_wavelength),
+                    positions_nm=positions_nm,
+                    hole_count=hole_count,
+                    rcwa_order=rcwa_order,
+                    grid_n=grid_n,
+                    period_nm=period_nm,
+                    hole_top_diameter_nm=hole_top_diameter_nm,
+                    hole_bottom_diameter_nm=hole_bottom_diameter_nm,
+                    hole_depth_nm=hole_depth_nm,
+                    film_thickness_nm=film_thickness_nm,
+                    taper_slice_count=taper_slice_count,
+                    return_details=True,
+                    device_name=str(device),
+                    _allow_stabilization=False,
+                ))
+            t_s_stable = 0.5 * sum(item["T_s"] for item in retry_details)
+            t_p_stable = 0.5 * sum(item["T_p"] for item in retry_details)
+            print(
+                f"警告：code={code}, nominal wl={wavelength_nm:.1f} nm 出现孤立数值奇异；"
+                f"已用 {wavelength_nm-offset_nm:.1f}/{wavelength_nm+offset_nm:.1f} nm 双侧平均稳定化。",
+                flush=True,
+            )
+            if return_details:
+                return {
+                    **retry_details[0],
+                    "T_s": t_s_stable,
+                    "T_p": t_p_stable,
+                    "s_amplitude": 0.5 * sum(item["s_amplitude"] for item in retry_details),
+                    "p_amplitude": 0.5 * sum(item["p_amplitude"] for item in retry_details),
+                    "actual_wavelength_nm": float(wavelength_nm),
+                    "stabilized": True,
+                    "stabilization_wavelengths_nm": [item["actual_wavelength_nm"] for item in retry_details],
+                    "raw_unphysical_T_s": t_s,
+                    "raw_unphysical_T_p": t_p,
+                }
+            return t_s_stable, t_p_stable
         raise RuntimeError(
             f"RCWA 结果超出物理范围：code={code}, wl={wavelength_nm}, T_s={t_s}, T_p={t_p}"
         )
 
     t_s = min(1.0, max(0.0, t_s))
     t_p = min(1.0, max(0.0, t_p))
+    if return_details:
+        return {
+            "T_s": t_s,
+            "T_p": t_p,
+            "s_amplitude": s_amplitude,
+            "p_amplitude": p_amplitude,
+            "actual_wavelength_nm": actual_wavelength_nm,
+            "period_nm": period_nm,
+            "hole_top_diameter_nm": hole_top_diameter_nm,
+            "hole_bottom_diameter_nm": hole_bottom_diameter_nm,
+            "hole_depth_nm": hole_depth_nm,
+            "film_thickness_nm": film_thickness_nm,
+            "taper_slice_count": taper_slice_count,
+            "device": str(device),
+            "stabilized": False,
+            "stabilization_wavelengths_nm": [],
+        }
     return t_s, t_p

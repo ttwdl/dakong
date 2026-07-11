@@ -17,6 +17,7 @@ def main():
     d = p["derived_params"]()
 
     print("=== 01 G0 口径检查 ===")
+    print(f"材料平台 = {p['MATERIAL_PLATFORM']}：Si{p['SILICON_ORIENTATION']} / {p['SUBSTRATE_MATERIAL']}")
     print(f"几何模型 = {p['GEOMETRY_MODEL']}")
     print(f"D_top 锥形孔上口直径 = {p['HOLE_TOP_DIAMETER_NM']:.1f} nm")
     print(f"D_bottom 锥形孔底部直径 = {p['HOLE_BOTTOM_DIAMETER_NM']:.1f} nm")

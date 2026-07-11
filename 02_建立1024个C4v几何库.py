@@ -121,6 +121,11 @@ def main():
 
     meta = {
         "说明": "C4v 锥形盲孔图案几何库；不含光学结果",
+        "material_platform": p["MATERIAL_PLATFORM"],
+        "device_layer_material": p["DEVICE_LAYER_MATERIAL"],
+        "silicon_orientation": p["SILICON_ORIENTATION"],
+        "substrate_material": p["SUBSTRATE_MATERIAL"],
+        "sapphire_cut": p["SAPPHIRE_CUT"],
         "geometry_model": p["GEOMETRY_MODEL"],
         "D_top_nm": p["HOLE_TOP_DIAMETER_NM"],
         "D_bottom_nm": p["HOLE_BOTTOM_DIAMETER_NM"],
@@ -158,6 +163,7 @@ def main():
             ])
 
     print(f"=== 02 建立 {pattern_count} 个 C4v 几何库 ===")
+    print(f"材料平台 = {p['MATERIAL_PLATFORM']}：Si{p['SILICON_ORIENTATION']} / {p['SUBSTRATE_MATERIAL']}")
     print(f"几何模型 = {p['GEOMETRY_MODEL']}")
     print(f"D_top = {p['HOLE_TOP_DIAMETER_NM']:.1f} nm, D_bottom = {p['HOLE_BOTTOM_DIAMETER_NM']:.1f} nm")
     print(f"已生成：{p['GEOMETRY_NPZ']}")

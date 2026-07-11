@@ -114,6 +114,10 @@ def main():
 
     with open(ROOT / p["RECON_CSV"], "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
+        writer.writerow(["status", "SYNTHETIC_DEMO_NOT_A_HARDWARE_PASS_FAIL"])
+        writer.writerow(["input_spectrum", "two_gaussians_plus_constant_background"])
+        writer.writerow(["noise_model", "none"])
+        writer.writerow(["solver", "unregularized_minimum_norm_least_squares_then_clip"])
         writer.writerow(["metric", "value"])
         writer.writerow(["rmse", f"{rmse:.8f}"])
         writer.writerow([])
@@ -123,6 +127,7 @@ def main():
 
     save_svg(ROOT / p["RECON_SVG"], wavelengths, true_x, recon_x)
     print("=== 07 单点光谱重建 ===")
+    print("状态：合成无噪声演示，不作为硬件 Go/No-Go 判据。")
     print(f"RMSE = {rmse:.4f}")
     print(f"已生成：{p['RECON_CSV']}")
     print(f"已生成：{p['RECON_SVG']}")

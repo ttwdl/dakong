@@ -7,8 +7,10 @@
 
 from pathlib import Path
 import csv
+import json
 import runpy
 import numpy as np
+from diagnostics_common import model_signature
 
 from rcwa_common import load_params
 from rcwa_common import make_output_dirs
@@ -24,7 +26,11 @@ def read_selected_metrics(filename):
     with open(filename, "r", encoding="utf-8-sig", newline="") as f:
         reader = csv.reader(f)
         for row in reader:
-            if len(row) >= 2 and row[0] in ["mean_abs_r", "erank", "mean_phi", "delta_lambda_0.5_nm", "pass_basic_thresholds"]:
+            if len(row) >= 2 and row[0] in [
+                "mean_abs_r", "erank", "centered_erank", "condition_number",
+                "T00_mean_abs_r", "T00_erank", "T00_centered_erank",
+                "mean_phi", "delta_lambda_0.5_nm", "pass_basic_thresholds",
+            ]:
                 metrics[row[0]] = row[1]
     return metrics
 
@@ -49,20 +55,35 @@ def main():
     recon_rmse = read_recon_rmse(ROOT / p["RECON_CSV"])
 
     phi_exists = (ROOT / p["PHI_NPZ"]).exists()
+    phi_order = None
+    phi_grid = None
+    if phi_exists:
+        with np.load(ROOT / p["PHI_NPZ"]) as phi_data:
+            if "rcwa_order" in phi_data.files:
+                phi_order = [int(value) for value in phi_data["rcwa_order"]]
+            if "geometry_grid" in phi_data.files:
+                phi_grid = int(phi_data["geometry_grid"])
     geometry_exists = (ROOT / p["GEOMETRY_NPZ"]).exists()
     smoke_exists = (ROOT / p["SMOKE_CSV"]).exists()
     convergence_exists = (ROOT / p["CONVERGENCE_CSV"]).exists()
     individual_full_exists = (ROOT / p["INDIVIDUAL_FULL_DIR"] / "index.csv").exists()
     individual_selected_exists = (ROOT / p["INDIVIDUAL_SELECTED_DIR"] / "index.csv").exists()
+    numerical_decision_file = ROOT / "results/08_diagnostics/numerical_decision.json"
+    commercial_status_file = ROOT / "results/08_diagnostics/cross_solver/validation_status.json"
+    geometry_decision_file = ROOT / "results/08_diagnostics/geometry/geometry_decision.json"
+    numerical_decision = json.loads(numerical_decision_file.read_text(encoding="utf-8")) if numerical_decision_file.exists() else {}
+    commercial_status = json.loads(commercial_status_file.read_text(encoding="utf-8")) if commercial_status_file.exists() else {}
+    geometry_decision = json.loads(geometry_decision_file.read_text(encoding="utf-8")) if geometry_decision_file.exists() else {}
 
     lines = []
     lines.append("# 最终流程报告")
     lines.append("")
     lines.append("## 重要说明")
     lines.append("")
-    lines.append("- 当前材料和 QE 使用默认估算数据，状态为 `ASSUMED`。")
+    lines.append(f"- 材料平台：{p.get('MATERIAL_PLATFORM', '未标记')}，器件层 {p.get('DEVICE_LAYER_MATERIAL', '未知')} {p.get('SILICON_ORIENTATION', '')}，衬底 {p.get('SUBSTRATE_MATERIAL', '未知')}。")
+    lines.append(f"- 当前材料和 QE 为筛选暂定数据；衬底模型：`{p.get('SUBSTRATE_OPTICAL_MODEL', '未知')}`。")
     lines.append("- 当前结果只说明流程跑通，不是最终器件实测结论。")
-    lines.append("- RCWA 透过率口径：0 级透射，算到半无限 SiO2 衬底侧。")
+    lines.append(f"- RCWA 透过率口径：0 级透射，算到半无限 {p.get('SUBSTRATE_MATERIAL', '衬底')} 侧。")
     lines.append("- 当前几何模型：锥形盲孔；RCWA 用多层薄片近似连续锥形。")
     lines.append("- `Phi = T00_into_substrate * backside_factor * camera_QE`。")
     lines.append("")
@@ -97,6 +118,26 @@ def main():
     lines.append(f"- Phi 完整库：{'存在' if phi_exists else '缺失'}")
     lines.append("")
 
+    lines.append("## 数值可信度状态")
+    lines.append("")
+    decision_matches_model = numerical_decision.get("model_signature") == model_signature(p)
+    if numerical_decision and decision_matches_model:
+        production_order = numerical_decision.get("production_order", "尚未裁决")
+        production_grid = numerical_decision.get("production_grid", "尚未裁决")
+        production_step = numerical_decision.get("production_wavelength_step_nm", "尚未裁决")
+        lines.append(f"- 差分收敛建议：order = {production_order}，geometry grid = {production_grid}，波长步长 = {production_step} nm。")
+        lines.append(f"- order 状态：{numerical_decision.get('production_order_status', '未知')}；grid 状态：{numerical_decision.get('production_grid_status', '未知')}。")
+        full_matches = phi_order == [production_order, production_order] and phi_grid == production_grid
+        lines.append(f"- 当前完整库实际设置：order = {phi_order if phi_order is not None else '未知'}，geometry grid = {phi_grid if phi_grid is not None else '未知'}。")
+        lines.append(f"- 当前完整库是否使用已裁决设置：{'是' if full_matches else '否'}。")
+        if not full_matches:
+            lines.append("- 当前选片指标仅为历史基线；在已裁决设置重算前，不作为最终设计结论。")
+    else:
+        lines.append("- 当前 SOS 材料/几何尚未完成对应的 order/grid/波长采样裁决；旧模型结果不沿用。")
+    lines.append(f"- COMSOL + Lumerical 双求解器验证：{'完成并通过' if commercial_status.get('passed') else '尚未完成或未通过'}。")
+    lines.append(f"- SOS几何完整64库授权：{'是' if geometry_decision.get('full_64_library_authorized') else '否'}。")
+    lines.append("")
+
     lines.append("## 数据和结构保存位置")
     lines.append("")
     lines.append(f"- 全部结构总库：`{p['GEOMETRY_NPZ']}` 和 `{p['GEOMETRY_CSV']}`")
@@ -118,9 +159,11 @@ def main():
         lines.append("- 尚未生成 selected_25_filters.csv。")
         lines.append("")
 
-    lines.append("## 单点重建")
+    lines.append("## 单点重建演示（非硬件判据）")
     lines.append("")
-    lines.append(f"- RMSE: {recon_rmse if recon_rmse is not None else '尚未生成'}")
+    lines.append("- 当前输入为代码生成的双高斯无噪声合成光谱，求解器为无正则最小二乘。")
+    lines.append("- 该 RMSE 只用于检查数据流，不进入任何 Go/No-Go 判决。")
+    lines.append(f"- 演示 RMSE: {recon_rmse if recon_rmse is not None else '尚未生成'}")
     lines.append("")
 
     with open(ROOT / p["REPORT_MD"], "w", encoding="utf-8") as f:

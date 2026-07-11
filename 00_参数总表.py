@@ -10,43 +10,59 @@
     给人看的尺寸用 nm。
     RCWA 计算内部用 um。
 
-当前假设：
-    锥形孔上口直径 D_top = 200 nm
-    锥形孔底部直径 D_bottom = 0 nm
+当前名义平台：
+    SOS = 600 nm Si(100) 器件层 / 蓝宝石衬底
+    锥形孔上口直径 D_top = 300 nm
+    锥形孔底部直径 D_bottom = 180 nm（tau = 0.6）
     孔深 h = 300 nm
-    网格中心距 a = 300 nm
+    网格中心距 a = 500 nm
     膜总厚 d = 600 nm
     物镜 NA = 0.25
 
 注意：
-    这里的材料和 QE 第一版是 ASSUMED，不是最终实测数据。
+    蓝宝石切向、双折射张量、单晶硅 n/k 和 QE 当前仍是筛选暂定数据。
+    拿到供应商晶向和椭偏数据后，应先替换 03 脚本中的材料表，再做最终仿真。
+
+以后自己修改参数时：
+    1. 材料平台、晶向、孔径、孔深、孔距和膜厚只改本文件对应分区。
+    2. 修改后依次直接运行 01_G0口径检查.py、02_建立1024个C4v几何库.py、
+       03_生成材料和QE表_ASSUMED.py。
+    3. 直接运行 11_RCWA算法诊断.py 做新模型的上界收敛；不要沿用旧模型结果。
+    4. 收敛和商业求解器校验通过后，再运行 05_ToRCWA建立0级Phi库.py full。
 """
 
 import numpy as np
 
 
-# ===== 几何参数 =====
-# 现在使用“锥形盲孔”。
+# ===== 材料平台 =====
+# 这些字段用于报告和检查，不直接代替材料色散表。
+MATERIAL_PLATFORM = "SOS"
+DEVICE_LAYER_MATERIAL = "single_crystal_silicon"
+SILICON_ORIENTATION = "(100)"
+SUBSTRATE_MATERIAL = "sapphire"
+# SOS 供应商可能提供不同蓝宝石切向；未拿到规格前不能擅自写死。
+SAPPHIRE_CUT = "TBD_FROM_SUPPLIER"
+# 当前 RCWA 只能使用标量衬底折射率；最终张量模型由 COMSOL/FDTD 复核。
+SUBSTRATE_OPTICAL_MODEL = "provisional_ordinary_index_scalar"
+
+# ===== 几何参数（以后主要改这一段） =====
+# 使用“锥台形盲孔”，不是底部缩到零的理想尖锥。
 #
 # D_top：
 #     孔在空气入射面这一侧的直径，也就是孔口直径。
 # D_bottom：
 #     孔到达深度 h 时的直径，也就是盲孔底部直径。
-# 如果 D_top = D_bottom，就退化成直壁圆柱孔。
-#
-# 你只明确给了“200 nm 直径、300 nm 深度”。
-# 第一版锥形孔先按：
-#     上口 200 nm，底部 0 nm
-# 作为可改假设。
-HOLE_TOP_DIAMETER_NM = 200.0
-HOLE_BOTTOM_DIAMETER_NM = 0.0
+# tau = D_bottom / D_top：0 是尖锥，1 是直壁圆柱；飞秒盲孔名义值先取 0.6。
+HOLE_TOP_DIAMETER_NM = 300.0
+HOLE_TAPER_RATIO = 0.60
+HOLE_BOTTOM_DIAMETER_NM = HOLE_TOP_DIAMETER_NM * HOLE_TAPER_RATIO
 
 # 兼容旧脚本里的 D 写法：这里的 D 默认代表上口直径。
 HOLE_DIAMETER_NM = HOLE_TOP_DIAMETER_NM
-HOLE_DEPTH_NM = 300.0
-CENTER_DISTANCE_NM = 300.0
-GRID_SIZE = 5
-FILM_THICKNESS_NM = 600.0
+HOLE_DEPTH_NM = 300.0       # 盲孔深度；必须小于硅器件层厚度
+CENTER_DISTANCE_NM = 500.0  # 相邻候选孔位中心距；gap = a - D_top
+GRID_SIZE = 5               # 5x5 超胞；超胞周期 P = GRID_SIZE * a
+FILM_THICKNESS_NM = 600.0   # SOS 单晶硅器件层厚度，不包含蓝宝石
 
 
 def c4v_orbit_count(grid_size):
@@ -90,12 +106,14 @@ SMOKE_CODES = np.array([0, 1, 42, 63], dtype=int)
 PREVIEW_CODES = np.array([0, 1, 42, 63], dtype=int)
 
 # ===== RCWA 数值参数 =====
-# quick 用来快速看谱线；full 用来正式跑库。
-# order=[9,9] 表示 x/y 方向各保留 -9...+9，一共 19×19 个傅里叶级。
+# quick 用来快速看谱线；full 是候选生产设置，正式全库前仍须针对 SOS 重新收敛。
+# order=[15,15] 表示 x/y 各保留 -15...+15，共 31x31 个二维 Fourier 模式。
 RCWA_ORDER_QUICK = [7, 7]
-RCWA_ORDER_FULL = [9, 9]
+RCWA_ORDER_FULL = [15, 15]
 GEOMETRY_GRID_QUICK = 160
-GEOMETRY_GRID_FULL = 192
+GEOMETRY_GRID_FULL = 240
+# 这两个 full 数值目前只是可运行起点，不表示新 SOS 已完成收敛裁决。
+RCWA_FULL_NUMERICAL_STATUS = "PROVISIONAL_REQUIRES_SOS_CONVERGENCE"
 
 # 单图案测试用更高精度，因为它只跑少量点，没必要太粗。
 RCWA_ORDER_SMOKE = [9, 9]
@@ -126,11 +144,16 @@ RECON_DIR = "results/05_reconstruction"
 REPORT_DIR = "results/06_reports"
 LOG_DIR = "results/07_logs"
 
-RUN_TAG = f"{GRID_SIZE}x{GRID_SIZE}"
+# 每次改变材料平台或关键几何，输出文件名也随之变化，防止旧模型断点被误用。
+RUN_TAG = (
+    f"{GRID_SIZE}x{GRID_SIZE}_{MATERIAL_PLATFORM}"
+    f"_a{CENTER_DISTANCE_NM:g}_D{HOLE_TOP_DIAMETER_NM:g}"
+    f"_tau{HOLE_TAPER_RATIO:g}_h{HOLE_DEPTH_NM:g}_d{FILM_THICKNESS_NM:g}"
+)
 
 GEOMETRY_NPZ = f"results/01_geometry/library_geometry_{RUN_TAG}.npz"
 GEOMETRY_CSV = f"results/01_geometry/library_geometry_{RUN_TAG}.csv"
-MATERIAL_CSV = "results/02_materials/material_qe_assumed.csv"
+MATERIAL_CSV = "results/02_materials/material_qe_assumed_sos.csv"
 SMOKE_CSV = f"results/03_rcwa/rcwa_smoke_test_{RUN_TAG}.csv"
 CONVERGENCE_CSV = f"results/03_rcwa/rcwa_convergence_test_{RUN_TAG}.csv"
 PHI_NPZ = f"results/03_rcwa/library_phi_0级_{RUN_TAG}.npz"
@@ -161,13 +184,22 @@ def nm_to_um(value_nm):
 
 def derived_params():
     """把常用派生量集中算出来。"""
+    if FILM_THICKNESS_NM <= 0 or HOLE_DEPTH_NM <= 0:
+        raise ValueError("硅层厚度和孔深必须为正数")
+    if HOLE_DEPTH_NM >= FILM_THICKNESS_NM:
+        raise ValueError("盲孔深度必须小于硅器件层厚度")
+    if not 0.0 <= HOLE_TAPER_RATIO <= 1.0:
+        raise ValueError("HOLE_TAPER_RATIO 必须在 0 到 1 之间")
     largest_hole_diameter_nm = max(HOLE_TOP_DIAMETER_NM, HOLE_BOTTOM_DIAMETER_NM)
     gap_nm = CENTER_DISTANCE_NM - largest_hole_diameter_nm
+    if gap_nm < 0:
+        raise ValueError("孔发生重叠：CENTER_DISTANCE_NM 必须不小于最大孔径")
     period_nm = GRID_SIZE * CENTER_DISTANCE_NM
     residual_silicon_nm = FILM_THICKNESS_NM - HOLE_DEPTH_NM
     return {
         "gap_nm": gap_nm,
         "g_ratio": gap_nm / largest_hole_diameter_nm,
+        "hole_taper_ratio": HOLE_TAPER_RATIO,
         "largest_hole_diameter_nm": largest_hole_diameter_nm,
         "period_nm": period_nm,
         "period_um": nm_to_um(period_nm),

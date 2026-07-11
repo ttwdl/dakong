@@ -17,6 +17,7 @@ import numpy as np
 
 from rcwa_common import load_params
 from rcwa_common import make_output_dirs
+from diagnostics_common import matrix_metrics
 
 
 ROOT = Path(__file__).resolve().parent
@@ -130,6 +131,7 @@ def main():
     codes = data["codes"]
     wavelengths = data["wavelengths_nm"]
     phi = data["Phi"]
+    t00 = data["T00_into_substrate"]
     completed = int(data.get("completed_code_count", 0))
     expected_code_count = int(p["PATTERN_COUNT"])
     if completed < expected_code_count or phi.shape[0] < expected_code_count:
@@ -138,9 +140,12 @@ def main():
     selected_idx = greedy_select(codes, phi, count=int(p["SELECTED_FILTER_COUNT"]))
     selected_codes = codes[selected_idx]
     selected_phi = phi[selected_idx]
+    selected_t00 = t00[selected_idx]
 
-    mean_r = mean_abs_pearson(selected_phi)
-    erank = effective_rank(selected_phi)
+    phi_metrics = matrix_metrics(selected_phi)
+    t00_metrics = matrix_metrics(selected_t00)
+    mean_r = phi_metrics["mean_abs_r"]
+    erank = phi_metrics["effective_rank"]
     mean_phi = float(np.mean(selected_phi))
     delta_05 = spectral_delta_05(wavelengths, selected_phi)
     passed = mean_r <= 0.30 and erank >= 12.0 and mean_phi > 0.15
@@ -150,6 +155,11 @@ def main():
         writer.writerow(["metric", "value"])
         writer.writerow(["mean_abs_r", f"{mean_r:.6f}"])
         writer.writerow(["erank", f"{erank:.6f}"])
+        writer.writerow(["centered_erank", f"{phi_metrics['centered_effective_rank']:.6f}"])
+        writer.writerow(["condition_number", f"{phi_metrics['condition_number']:.6f}"])
+        writer.writerow(["T00_mean_abs_r", f"{t00_metrics['mean_abs_r']:.6f}"])
+        writer.writerow(["T00_erank", f"{t00_metrics['effective_rank']:.6f}"])
+        writer.writerow(["T00_centered_erank", f"{t00_metrics['centered_effective_rank']:.6f}"])
         writer.writerow(["mean_phi", f"{mean_phi:.6f}"])
         writer.writerow(["delta_lambda_0.5_nm", f"{delta_05:.6f}"])
         writer.writerow(["pass_basic_thresholds", passed])
@@ -165,6 +175,8 @@ def main():
     print(", ".join(str(int(x)) for x in selected_codes))
     print(f"mean|r| = {mean_r:.3f}")
     print(f"erank = {erank:.2f}")
+    print(f"centered erank = {phi_metrics['centered_effective_rank']:.2f}")
+    print(f"T00 mean|r| = {t00_metrics['mean_abs_r']:.3f}")
     print(f"mean(Phi) = {mean_phi:.3f}")
     print(f"Δλ_0.5 = {delta_05:.1f} nm")
     print("结论：", "初步达标" if passed else "不达标，不硬说成功")

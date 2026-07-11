@@ -58,7 +58,7 @@ if ($Mode -eq "quick") {
     Run-ScriptByPrefix "05_" @("quick")
     Run-ScriptByPrefix "09_" @("quick")
     Run-ScriptByPrefix "08_"
-    Write-Host "Quick flow finished. Run this command for the complete 1024-code library:" -ForegroundColor Green
+    Write-Host "Quick flow finished. Run this command for the complete current-grid library:" -ForegroundColor Green
     Write-Host ".\run_full_flow.ps1 full" -ForegroundColor Green
     exit 0
 }

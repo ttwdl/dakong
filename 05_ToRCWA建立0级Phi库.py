@@ -42,7 +42,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(line_buffering=True)
 
 
-def save_csv(filename, codes, wavelengths, actual_wavelengths, t_s, t_p, t00, t_back, phi):
+def save_csv(filename, codes, wavelengths, actual_wavelengths, t_s, t_p, t00, t_back, phi, stabilized_mask):
     filename = Path(filename)
     filename.parent.mkdir(parents=True, exist_ok=True)
     with open(filename, "w", newline="", encoding="utf-8-sig") as f:
@@ -56,6 +56,7 @@ def save_csv(filename, codes, wavelengths, actual_wavelengths, t_s, t_p, t00, t_
             "T00_into_substrate",
             "T00_after_back",
             "Phi",
+            "numerically_stabilized",
         ])
         for i, code in enumerate(codes):
             for j, wl in enumerate(wavelengths):
@@ -68,6 +69,7 @@ def save_csv(filename, codes, wavelengths, actual_wavelengths, t_s, t_p, t00, t_
                     f"{t00[i, j]:.8f}",
                     f"{t_back[i, j]:.8f}",
                     f"{phi[i, j]:.8f}",
+                    bool(stabilized_mask[i, j]),
                 ])
 
 
@@ -341,6 +343,11 @@ def load_resume_if_possible(filename, mode, codes, wavelengths, order, grid_n, p
             "T00_into_substrate": data["T00_into_substrate"].copy(),
             "T00_after_back": data["T00_after_back"].copy(),
             "Phi": data["Phi"].copy(),
+            "stabilized_mask": (
+                data["stabilized_mask"].copy()
+                if "stabilized_mask" in data.files
+                else np.zeros_like(data["Phi"], dtype=bool)
+            ),
         }
     finally:
         data.close()
@@ -392,6 +399,7 @@ def main():
     t00 = np.zeros((code_count, wl_count), dtype=float)
     t_back = np.zeros((code_count, wl_count), dtype=float)
     phi = np.zeros((code_count, wl_count), dtype=float)
+    stabilized_mask = np.zeros((code_count, wl_count), dtype=bool)
     slice_index = np.arange(int(p["TAPER_SLICE_COUNT"]), dtype=float)
     z_fraction = (slice_index + 0.5) / float(p["TAPER_SLICE_COUNT"])
     taper_slice_diameters_nm = p["HOLE_TOP_DIAMETER_NM"] + (
@@ -407,6 +415,7 @@ def main():
         t00 = resume_data["T00_into_substrate"]
         t_back = resume_data["T00_after_back"]
         phi = resume_data["Phi"]
+        stabilized_mask = resume_data["stabilized_mask"]
     individual_dir = individual_dir_for_mode(p, mode)
     clean_individual_dir_if_starting_over(individual_dir, resume_from)
     individual_entries = []
@@ -445,7 +454,7 @@ def main():
 
         for j, wl in enumerate(wavelengths):
             material = material_table[float(wl)]
-            one_s, one_p = calculate_t00_for_one_case(
+            details = calculate_t00_for_one_case(
                 code=code_int,
                 wavelength_nm=float(wl),
                 material_row=material,
@@ -453,7 +462,10 @@ def main():
                 hole_count=hole_count,
                 rcwa_order=order,
                 grid_n=grid_n,
+                return_details=True,
             )
+            one_s, one_p = details["T_s"], details["T_p"]
+            stabilized_mask[i, j] = bool(details["stabilized"])
             t_s[i, j] = one_s
             t_p[i, j] = one_p
             t00[i, j] = 0.5 * (one_s + one_p)
@@ -471,8 +483,9 @@ def main():
             T00_into_substrate=t00,
             T00_after_back=t_back,
             Phi=phi,
+            stabilized_mask=stabilized_mask,
             completed_code_count=i + 1,
-            material_status="ASSUMED",
+            material_status=str(material["data_status"]),
             geometry_model=p["GEOMETRY_MODEL"],
             hole_top_diameter_nm=p["HOLE_TOP_DIAMETER_NM"],
             hole_bottom_diameter_nm=p["HOLE_BOTTOM_DIAMETER_NM"],
@@ -503,11 +516,12 @@ def main():
     if np.any(~np.isfinite(phi)) or np.any(phi < 0):
         raise RuntimeError("Phi 库里出现 NaN 或负数。")
 
-    save_csv(ROOT / csv_name, codes, wavelengths, actual_wavelengths, t_s, t_p, t00, t_back, phi)
+    save_csv(ROOT / csv_name, codes, wavelengths, actual_wavelengths, t_s, t_p, t00, t_back, phi, stabilized_mask)
     save_phi_svg(ROOT / svg_name, codes, wavelengths, phi, f"Phi spectra ({mode})")
     print(f"已生成：{npz_name}")
     print(f"已生成：{csv_name}")
     print(f"已生成：{svg_name}")
+    print(f"数值稳定化点数：{int(np.count_nonzero(stabilized_mask))}")
 
 
 if __name__ == "__main__":
