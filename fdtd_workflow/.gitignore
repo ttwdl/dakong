@@ -1,0 +1,11 @@
+models/*.fsp
+models/*.log
+results/*.csv
+results/*.npz
+results/*.txt
+results/*.png
+results/*.ok
+manifests/*.json
+logs/*
+temp/*
+__pycache__/
