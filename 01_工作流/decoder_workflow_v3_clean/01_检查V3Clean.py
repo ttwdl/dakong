@@ -58,7 +58,7 @@ from decoder_v3.protocol import (  # noqa: E402
 )
 
 
-FREEZE_MANIFEST = PROJECT_ROOT / "02_配置" / "模型与讲解冻结清单_逐代码审校版_20260804.json"
+FREEZE_MANIFEST = PROJECT_ROOT / "02_配置" / "模型与讲解冻结清单_逐代码教材版_20260804.json"
 MODEL_REFERENCE = PROJECT_ROOT / "02_配置" / "model_reference.json"
 NUMERICAL_BASELINE = PROJECT_ROOT / "02_配置" / "重构前模型数值基线_20260804.json"
 
@@ -106,8 +106,8 @@ def require(condition: bool, message: str) -> None:
 
 
 def check_frozen_files(freeze: dict) -> None:
-    """同时检查旧历史证据和当前逐代码审校版，避免文档升级覆盖模型证据。"""
-    print("[2/5] 检查模型源码、旧冻结证据和逐代码审校版")
+    """检查模型源码、两代历史证据和当前逐代码教材版。"""
+    print("[2/5] 检查模型源码、历史冻结证据和逐代码教材版")
 
     # 模型源码合同仍来自“小白源码版”清单。审校文档升级不能改变这些哈希。
     for relative_name, expected_hash in freeze["model_source_sha256"].items():
@@ -155,6 +155,33 @@ def check_frozen_files(freeze: dict) -> None:
         require(sha256_file(png_path) == item["png_sha256"], f"审校 PNG 哈希已变化：{png_path}")
         require(list(png_size(png_path)) == item["png_size"], f"审校 PNG 尺寸已变化：{png_path}")
         require(sha256_file(drawio_path) == item["drawio_sha256"], f"drawio 源文件哈希已变化：{drawio_path}")
+
+    # 当前默认教学入口拆成 13 份 Markdown：1 份公共基础和 12 份模型教材。
+    require(len(freeze["textbook_documents"]) == 13, "逐代码教材文档数量必须是 13")
+    for item in freeze["textbook_documents"]:
+        path = PROJECT_ROOT / item["path"]
+        require(path.is_file(), f"缺少逐代码教材文档：{path}")
+        require(sha256_file(path) == item["sha256"], f"逐代码教材文档哈希已变化：{path}")
+
+    textbook_entry = PROJECT_ROOT / freeze["textbook_entry"]
+    require(textbook_entry.is_file(), f"缺少逐代码教材默认入口：{textbook_entry}")
+
+    # 每个模型必须同时具有整体流程、核心模块和张量尺寸三组 PNG/drawio。
+    require(len(freeze["textbook_figures"]) == 36, "逐代码教材图数量必须是 36 组")
+    layers_by_model: dict[str, set[int]] = {}
+    for item in freeze["textbook_figures"]:
+        png_path = PROJECT_ROOT / item["png_path"]
+        drawio_path = PROJECT_ROOT / item["drawio_path"]
+        require(png_path.is_file(), f"缺少逐代码教材 PNG：{png_path}")
+        require(drawio_path.is_file(), f"缺少逐代码教材 drawio：{drawio_path}")
+        require(sha256_file(png_path) == item["png_sha256"], f"教材 PNG 哈希已变化：{png_path}")
+        require(list(png_size(png_path)) == item["png_size"], f"教材 PNG 尺寸已变化：{png_path}")
+        require(sha256_file(drawio_path) == item["drawio_sha256"], f"教材 drawio 哈希已变化：{drawio_path}")
+        layers_by_model.setdefault(item["model"], set()).add(int(item["layer"]))
+
+    require(set(layers_by_model) == set(freeze["model_order"]), "教材图没有覆盖全部 12 个模型")
+    for model_name, layers in layers_by_model.items():
+        require(layers == {1, 2, 3}, f"{model_name} 的教材图层不完整，实际为：{sorted(layers)}")
 
 
 def check_models(
