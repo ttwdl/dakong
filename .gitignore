@@ -18,3 +18,7 @@ results_archive/**
 *.npy
 *.csv
 *.svg
+
+# 标定工作流的基础 K16 响应是可重建 release 的小型源码输入。
+!01_工作流/calibration_workflow/02_标定输入/response_matrices.npz
+!01_工作流/calibration_workflow/02_标定输入/selection_reconstruction_aware_exchange_K16.csv

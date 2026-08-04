@@ -1,0 +1,379 @@
+{
+  "generated_from_final_code": true,
+  "k16_layout_source": {
+    "owner_workflow": "select_workflow",
+    "source_path": "01_工作流/select_workflow/04_运行数据/outputs/K16_4x4_1px_layout.json",
+    "local_resource_copy": "K16_4x4_1px_layout.json",
+    "sha256": "9ca7f3b30f2ad11973eb4c297a769b366762e1973d40a3415018eb7d8d5716ba",
+    "wavelength_grid": "400-1000 nm, 5 nm interval, 121 points",
+    "v3_recomputes_layout": false
+  },
+  "manifest_hash": "ab3e1a6862fb30d822e12ecf2bc50a02edde61b95e1082a7b7c9327c8db4709f",
+  "models": [
+    {
+      "allowed_adaptations": [
+        "replace CASSI operator with calibrated K16 broadband operator",
+        "adapt channels to 121 bands"
+      ],
+      "category": "published_model_k16_adaptation",
+      "contract_stages": 9,
+      "core": "HyPaNet + HQS + 9 个局部/非局部 HS-MSA HST",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [],
+      "forbidden_deletions": [
+        "HyPaNet",
+        "non-local attention branch",
+        "HQS denominator",
+        "any of 9 stages"
+      ],
+      "implementation_status": "verified",
+      "name": "dauhst_cal_full",
+      "observed_structure": {
+        "hqs_stages": 9,
+        "hypanet": true,
+        "python_class": "FullDAUHST"
+      },
+      "paper_doi": "10.52202/068431-2736",
+      "parameters": 11990931,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": "60a11291fe4f96aa118ceb9993c10d0f26749427",
+      "source_license": "MIT",
+      "source_stage_count": 9,
+      "trainable_parameters": 11990931
+    },
+    {
+      "allowed_adaptations": [
+        "replace CASSI degradation matrix with K16 calibrated response representation"
+      ],
+      "category": "published_model_k16_adaptation",
+      "contract_stages": 9,
+      "core": "9 阶段 RDLGD + MixS2 + 块间/阶段交互",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [],
+      "forbidden_deletions": [
+        "RDLGD",
+        "spatial attention",
+        "spectral attention",
+        "inter-block interaction",
+        "inter-stage feedback"
+      ],
+      "implementation_status": "verified",
+      "name": "rdluf_cal_full",
+      "observed_structure": {
+        "mixs2_priors": 9,
+        "python_class": "FullRDLUF",
+        "rdlgd_stages": 9
+      },
+      "paper_doi": "10.1109/CVPR52729.2023.02132",
+      "parameters": 16583841,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": "a60050b8dcf2d5391932a20964eb4a7032efba8c",
+      "source_license": "no explicit repository license; clean-room reimplementation only",
+      "source_stage_count": 9,
+      "trainable_parameters": 16455393
+    },
+    {
+      "allowed_adaptations": [
+        "replace CASSI operator with calibrated K16 broadband operator"
+      ],
+      "category": "published_model_k16_adaptation",
+      "contract_stages": 19,
+      "core": "来源类默认 19 阶段 HQS + FISTA + CSFormer + 跨阶段记忆",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [],
+      "forbidden_deletions": [
+        "19-stage default",
+        "FISTA momentum",
+        "CSFormer multi-scale memory"
+      ],
+      "implementation_status": "verified",
+      "name": "maun_cal_full",
+      "observed_structure": {
+        "csformer_priors": 19,
+        "fista_terms": 18,
+        "hqs_stages": 19,
+        "python_class": "FullMAUN"
+      },
+      "paper_doi": "10.1109/JAS.2024.124362",
+      "parameters": 11283367,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": "ff859b173727049dbb2e4f2a64a43c2c12270d52",
+      "source_license": "no explicit repository license; clean-room reimplementation only",
+      "source_stage_count": 19,
+      "trainable_parameters": 11283367
+    },
+    {
+      "allowed_adaptations": [
+        "remove learnable optical mask that conflicts with fixed K16",
+        "replace operator with K16 broadband operator"
+      ],
+      "category": "published_model_k16_adaptation",
+      "contract_stages": 8,
+      "core": "8 阶段 DGDM + HFIM + Recovery Subnet",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [],
+      "forbidden_deletions": [
+        "channel-dependent DGDM",
+        "X0 input to HFIM",
+        "Recovery Subnet"
+      ],
+      "implementation_status": "verified",
+      "name": "herosnet_cal_full",
+      "observed_structure": {
+        "intermediate_supervision_indices": [
+          5,
+          6
+        ],
+        "python_class": "FullHerosNet",
+        "recovery_bottleneck_residual_blocks": 16,
+        "recovery_levels": 5,
+        "shared_recovery_subnet": true,
+        "supervised_attention_stages": 8
+      },
+      "paper_doi": "10.1109/CVPR52688.2022.01701",
+      "parameters": 11558605,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": "acd1d6f00f79506471c343dd962885018b2435d8",
+      "source_license": "no explicit repository license; clean-room reimplementation only",
+      "source_stage_count": 8,
+      "trainable_parameters": 11514477
+    },
+    {
+      "allowed_adaptations": [],
+      "category": "unvalidated_project_candidate",
+      "contract_stages": 9,
+      "core": "完整 RDLUF 母体 + 16 节点相位图 + 有界响应修正",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [
+        "published CPG model",
+        "unique recovery of actual response",
+        "cross-block full-image graph"
+      ],
+      "forbidden_deletions": [],
+      "implementation_status": "verified",
+      "name": "cpg_rdluf_cal_full",
+      "observed_structure": {
+        "graph_nodes": 16,
+        "local_graphs": 9,
+        "python_class": "FullCPGRDLUF",
+        "rdlgd_stages": 9,
+        "response_correctors": 9
+      },
+      "paper_doi": null,
+      "parameters": 18808803,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": null,
+      "source_license": null,
+      "source_stage_count": 9,
+      "trainable_parameters": 18680355
+    },
+    {
+      "allowed_adaptations": [
+        "replace CASSI operator with K16 broadband operator",
+        "bind both training phases to one protocol fingerprint"
+      ],
+      "category": "published_model_k16_adaptation",
+      "contract_stages": 9,
+      "core": "9 阶段 Trident Transformer + 真值潜编码器 + 16 步潜扩散",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [],
+      "forbidden_deletions": [
+        "stochastic forward diffusion",
+        "reverse diffusion sampling",
+        "two-stage training"
+      ],
+      "implementation_status": "verified",
+      "name": "lade_dun_cal_full",
+      "observed_structure": {
+        "inference_diffusion_steps": 16,
+        "python_class": "FullLADEDUN",
+        "training_diffusion_steps": 16,
+        "unfolding_stages": 9
+      },
+      "paper_doi": "10.1007/978-3-031-73414-4_10",
+      "parameters": 21857036,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": "2d046761b4e2fcefbc88bd1897f88cb6a2d09865",
+      "source_license": "MIT",
+      "source_stage_count": 9,
+      "trainable_parameters": 18613235
+    },
+    {
+      "allowed_adaptations": [
+        "121-band output",
+        "per-pixel calibrated response input"
+      ],
+      "category": "published_model_k16_adaptation",
+      "contract_stages": 0,
+      "core": "HyperspecI 双输入层级 U 形网络 + 全部光谱注意力",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [],
+      "forbidden_deletions": [
+        "initial downsample",
+        "decoder attention",
+        "final residual fusion"
+      ],
+      "implementation_status": "verified",
+      "name": "srnet_cal_full",
+      "observed_structure": {
+        "decoders": 3,
+        "encoders": 3,
+        "final_upsample": true,
+        "initial_downsample": true,
+        "python_class": "FullSRNet"
+      },
+      "paper_doi": "10.1038/s41586-024-08109-1",
+      "parameters": 1915311,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": "e17b996be94b79b60ec5030ab70950964ac13138",
+      "source_license": "no explicit repository license; interface and structure audit only",
+      "source_stage_count": 0,
+      "trainable_parameters": 1915311
+    },
+    {
+      "allowed_adaptations": [
+        "replace binary CASSI mask with calibrated K16 response",
+        "use K16 forward operator for projection loss"
+      ],
+      "category": "published_model_k16_adaptation",
+      "contract_stages": 0,
+      "core": "完整层级 SSM-AB + K16 物理投影损失",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [],
+      "forbidden_deletions": [
+        "cumulative attention state",
+        "physical projection loss"
+      ],
+      "implementation_status": "verified",
+      "name": "specat_cal_full",
+      "observed_structure": {
+        "attention_branches": [
+          "hierarchical_spatial",
+          "spectral",
+          "response_mask"
+        ],
+        "cab_configuration": [
+          2,
+          1,
+          2
+        ],
+        "cumulative_attention": true,
+        "physical_projection_operator": "current_k16_forward_operator",
+        "python_class": "FullSPECAT",
+        "ssm_ab_count": 5
+      },
+      "paper_doi": "10.1109/CVPR52733.2024.02397",
+      "parameters": 1026366,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": "8539c6a11e2fb55e1a238adede60b6246119e28f",
+      "source_license": "no explicit repository license; clean-room reimplementation only",
+      "source_stage_count": 1,
+      "trainable_parameters": 1026366
+    },
+    {
+      "allowed_adaptations": [],
+      "category": "engineering_baseline",
+      "contract_stages": 0,
+      "core": "64/128/256/512 编解码器 + 1024 瓶颈 + 双残差块",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [
+        "same-name published reconstruction model"
+      ],
+      "forbidden_deletions": [],
+      "implementation_status": "verified",
+      "name": "residual_unet_cal_full",
+      "observed_structure": {
+        "bottleneck_channels": 1024,
+        "encoder_levels": 4,
+        "film_sites": 0,
+        "python_class": "FullResidualUNet"
+      },
+      "paper_doi": null,
+      "parameters": 20130489,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": null,
+      "source_license": null,
+      "source_stage_count": 0,
+      "trainable_parameters": 20130489
+    },
+    {
+      "allowed_adaptations": [],
+      "category": "project_adaptation",
+      "contract_stages": 0,
+      "core": "完整 Residual U-Net + 每分辨率逐像素 FiLM",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [
+        "published Pixel-Calibrated network"
+      ],
+      "forbidden_deletions": [],
+      "implementation_status": "verified",
+      "name": "pixel_calibrated_full",
+      "observed_structure": {
+        "bottleneck_channels": 1024,
+        "encoder_levels": 4,
+        "film_sites": 9,
+        "python_class": "FullResidualUNet"
+      },
+      "paper_doi": "10.1609/aaai.v32i1.11671",
+      "parameters": 20848825,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": null,
+      "source_license": null,
+      "source_stage_count": 0,
+      "trainable_parameters": 20848825
+    },
+    {
+      "allowed_adaptations": [],
+      "category": "unvalidated_project_candidate",
+      "contract_stages": 9,
+      "core": "9 阶段 DAUHST + 每阶段潜特征注意力",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [
+        "121 physical wavelength attention",
+        "published model"
+      ],
+      "forbidden_deletions": [],
+      "implementation_status": "verified",
+      "name": "dauhst_sa_latent_full",
+      "observed_structure": {
+        "hqs_stages": 9,
+        "hypanet": true,
+        "python_class": "FullDAUHST"
+      },
+      "paper_doi": null,
+      "parameters": 12323229,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": null,
+      "source_license": null,
+      "source_stage_count": 9,
+      "trainable_parameters": 12323229
+    },
+    {
+      "allowed_adaptations": [],
+      "category": "unvalidated_project_candidate",
+      "contract_stages": 9,
+      "core": "9 阶段 DAUHST + 每阶段 121x121 波长注意力",
+      "flops": "pending_A100_preflight",
+      "forbidden_claims": [
+        "published model"
+      ],
+      "forbidden_deletions": [],
+      "implementation_status": "verified",
+      "name": "dauhst_sa_121_full",
+      "observed_structure": {
+        "hqs_stages": 9,
+        "hypanet": true,
+        "python_class": "FullDAUHST"
+      },
+      "paper_doi": null,
+      "parameters": 12153192,
+      "peak_memory_gb": "pending_A100_preflight",
+      "source_commit": null,
+      "source_license": null,
+      "source_stage_count": 9,
+      "trainable_parameters": 12153192
+    }
+  ],
+  "schema_version": 2,
+  "source_contract_sha256": "303144c23d99427a615653b2ff3fc7564c6617e4fa1332f0ac433054358b44b6"
+}

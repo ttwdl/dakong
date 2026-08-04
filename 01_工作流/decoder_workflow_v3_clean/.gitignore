@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+05_结果/
+04_输入/
+.drawio-tmp/
+.latex-tmp/

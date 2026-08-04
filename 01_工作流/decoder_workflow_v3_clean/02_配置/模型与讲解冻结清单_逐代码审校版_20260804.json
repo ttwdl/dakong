@@ -1,0 +1,403 @@
+{
+    "schema_version":  3,
+    "frozen_at":  "2026-08-04",
+    "edition":  "code_audited_document_and_figures",
+    "status":  "current_technical_entry",
+    "predecessor_status":  "旧版仅作历史证据，新版为当前技术入口",
+    "protocol_identity":  "K16_4x4_1px_121bands_fixed_512x512",
+    "calibration_manifest_sha256":  "7f606e2eab98a9ab0881bdf14fbc3448ea1ea010f961eede8d89ca004e97d9e4",
+    "source_contract_manifest":  "02_配置/模型与讲解冻结清单_小白源码版_20260804.json",
+    "predecessor_manifests":  [
+                                  {
+                                      "path":  "02_配置/模型与讲解冻结清单_20260804.json",
+                                      "sha256":  "45a1466f299e43f003ba125ff4ad282f50ed6a67fcd1f931f462f168f2490b78",
+                                      "role":  "pre_refactor_history"
+                                  },
+                                  {
+                                      "path":  "02_配置/模型与讲解冻结清单_小白源码版_20260804.json",
+                                      "sha256":  "57722cafad4b497092aa30186fbcdbbd21bb54cd021abb6fac2539b2f336de38",
+                                      "role":  "current_source_contract"
+                                  }
+                              ],
+    "legacy_document":  {
+                            "path":  "02_文档/十二模型完整讲解_Full冻结版_20260804.md",
+                            "sha256":  "49b2a66c38d17826ae7f01e23566725b61baf44151015c641f59afc5f0534b6b"
+                        },
+    "legacy_figures":  [
+                           {
+                               "model":  "dauhst_cal_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/01_DAUHST-Cal-Full.png",
+                               "sha256":  "e6e40888690e61caea783f80aee45bea9965b972e496c291f9285f57c9314ba2",
+                               "size":  [
+                                            1683,
+                                            935
+                                        ]
+                           },
+                           {
+                               "model":  "rdluf_cal_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/02_RDLUF-Cal-Full.png",
+                               "sha256":  "bce105817c84f358bb4ce9865364e25359671ca565dbae2b900c8556c097bcd5",
+                               "size":  [
+                                            1642,
+                                            958
+                                        ]
+                           },
+                           {
+                               "model":  "maun_cal_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/03_MAUN-Cal-Full.png",
+                               "sha256":  "5bc410d732c1da4b2ee6431ee51e6249898a636b002ba61fb2e3ff64cf037e86",
+                               "size":  [
+                                            1642,
+                                            958
+                                        ]
+                           },
+                           {
+                               "model":  "herosnet_cal_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/04_HerosNet-Cal-Full.png",
+                               "sha256":  "3d5c3362ae0e526fdcb56cf9caa39518d8a665cf0ba2e9b11e25e55106bf9029",
+                               "size":  [
+                                            1642,
+                                            958
+                                        ]
+                           },
+                           {
+                               "model":  "cpg_rdluf_cal_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/05_CPG-RDLUF-Cal-Full.png",
+                               "sha256":  "555d5f247e70d4b86cb0e4ff8d173ca64b0bb427cc0d695afeb739ce700beb2b",
+                               "size":  [
+                                            1569,
+                                            1002
+                                        ]
+                           },
+                           {
+                               "model":  "lade_dun_cal_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/06_LADE-DUN-Cal-Full.png",
+                               "sha256":  "cb009b58156794f3f1361de5b4278454ebc112c568a02b9a52eb86741170373f",
+                               "size":  [
+                                            1505,
+                                            1045
+                                        ]
+                           },
+                           {
+                               "model":  "srnet_cal_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/07_SRNet-Cal-Full.png",
+                               "sha256":  "6b628772bd7acb62e67fa6bf218f04ffdf3cee13e1a954a101c2e9eee45718b2",
+                               "size":  [
+                                            1683,
+                                            935
+                                        ]
+                           },
+                           {
+                               "model":  "specat_cal_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/08_SPECAT-Cal-Full.png",
+                               "sha256":  "973ec22dc8371278f99b23b3ea26c07bdd740ba83f744782f7605fcbed96277d",
+                               "size":  [
+                                            1642,
+                                            958
+                                        ]
+                           },
+                           {
+                               "model":  "residual_unet_cal_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/09_Residual-U-Net-Cal-Full.png",
+                               "sha256":  "c90b999669d0de947ebe19e77d07544244faf1cbd41b828be23044b73058f174",
+                               "size":  [
+                                            1683,
+                                            935
+                                        ]
+                           },
+                           {
+                               "model":  "pixel_calibrated_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/10_Pixel-Calibrated-Full.png",
+                               "sha256":  "7040d13f1447b469cbfbb8a53a37df2b450bff74e213cec0412b125894b88219",
+                               "size":  [
+                                            1604,
+                                            980
+                                        ]
+                           },
+                           {
+                               "model":  "dauhst_sa_latent_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/11_DAUHST-SA-Latent-Full.png",
+                               "sha256":  "09f8f04a2458a64e44550882ea3b026aa7dbc924ac5e484d47c4f81066b2fcc3",
+                               "size":  [
+                                            1604,
+                                            980
+                                        ]
+                           },
+                           {
+                               "model":  "dauhst_sa_121_full",
+                               "path":  "03_资源/十二模型_Full冻结版_20260804/12_DAUHST-SA-121-Full.png",
+                               "sha256":  "421885b8034da1e8a4f389bba58107fe840bece037ac499049f04fb9f1c0795f",
+                               "size":  [
+                                            1604,
+                                            980
+                                        ]
+                           }
+                       ],
+    "model_order":  [
+                        "dauhst_cal_full",
+                        "rdluf_cal_full",
+                        "maun_cal_full",
+                        "herosnet_cal_full",
+                        "cpg_rdluf_cal_full",
+                        "lade_dun_cal_full",
+                        "srnet_cal_full",
+                        "specat_cal_full",
+                        "residual_unet_cal_full",
+                        "pixel_calibrated_full",
+                        "dauhst_sa_latent_full",
+                        "dauhst_sa_121_full"
+                    ],
+    "models":  {
+                   "dauhst_cal_full":  {
+                                           "parameters":  11990931,
+                                           "state_items":  602,
+                                           "state_schema_sha256":  "36c3ebaa44084664ab587aec13db55c29c96e0be53a95acd6762f6142ff9f14b",
+                                           "stages":  9
+                                       },
+                   "rdluf_cal_full":  {
+                                          "parameters":  16455393,
+                                          "state_items":  1656,
+                                          "state_schema_sha256":  "b090755afccca1c9ce068c845fb12139c15c1fb38190d7396f588a9c2dd64e7d",
+                                          "stages":  9
+                                      },
+                   "maun_cal_full":  {
+                                         "parameters":  11283367,
+                                         "state_items":  1368,
+                                         "state_schema_sha256":  "791100e445cd375525404aa07c111a837628a9ec73f72228deb82639af9b30ac",
+                                         "stages":  19
+                                     },
+                   "herosnet_cal_full":  {
+                                             "parameters":  11514477,
+                                             "state_items":  232,
+                                             "state_schema_sha256":  "66ae41ea43d86c014ef5b5fc15c203a3e08454f5ed49ac6bf0b5920bcddfacbb",
+                                             "stages":  8
+                                         },
+                   "cpg_rdluf_cal_full":  {
+                                              "parameters":  18680355,
+                                              "state_items":  1746,
+                                              "state_schema_sha256":  "801b50ec0d14686e38e9151f9ede532d857db3eda7f6c845f2cd58d9769f09aa",
+                                              "stages":  9
+                                          },
+                   "lade_dun_cal_full":  {
+                                             "parameters":  18613235,
+                                             "state_items":  1507,
+                                             "state_schema_sha256":  "630d572214b3326add2eb28b4db89962f19ba47c5ac045edaa1314b2ba012b94",
+                                             "stages":  9
+                                         },
+                   "srnet_cal_full":  {
+                                          "parameters":  1915311,
+                                          "state_items":  139,
+                                          "state_schema_sha256":  "b2fd9434d2ab435e81e82372dab0f52b27f9e847b991173e2b1dfc2a4e3c3062",
+                                          "stages":  0
+                                      },
+                   "specat_cal_full":  {
+                                           "parameters":  1026366,
+                                           "state_items":  169,
+                                           "state_schema_sha256":  "4a652bfea326c6acf0f5424febe724f5d0c581a7024bf1b46ec864174235e128",
+                                           "stages":  0
+                                       },
+                   "residual_unet_cal_full":  {
+                                                  "parameters":  20130489,
+                                                  "state_items":  158,
+                                                  "state_schema_sha256":  "ab9ec49417a058c6fb12cb695b1d4fee86ae84d9216d69be66cc5ce176b9baec",
+                                                  "stages":  0
+                                              },
+                   "pixel_calibrated_full":  {
+                                                 "parameters":  20848825,
+                                                 "state_items":  176,
+                                                 "state_schema_sha256":  "d74184c441ecc951a217edbdce7bada258bde72f3e11d0a0726c9c485d670fc5",
+                                                 "stages":  0
+                                             },
+                   "dauhst_sa_latent_full":  {
+                                                 "parameters":  12323229,
+                                                 "state_items":  764,
+                                                 "state_schema_sha256":  "ca9bae8a82dde22535556f5fcaa8b9a57375aa47d38ad5f3d51873782111eb14",
+                                                 "stages":  9
+                                             },
+                   "dauhst_sa_121_full":  {
+                                              "parameters":  12153192,
+                                              "state_items":  647,
+                                              "state_schema_sha256":  "be0f8e5f56c8f0ee637037850990299534d63b044089ff7e0dd652035176df9d",
+                                              "stages":  9
+                                          }
+               },
+    "model_source_sha256":  {
+                                "01_代码/decoder_v3/models/__init__.py":  "8faa8a8acd876849d726da0e162d8ae2004572779cbaa647076aa21ef564dc01",
+                                "01_代码/decoder_v3/models/common.py":  "d46d42e4745664662a5875424dcb30d8b5adcf87d9d55381300f2a7492382417",
+                                "01_代码/decoder_v3/models/cpg_rdluf.py":  "f6133b6ccaa92fe429dcf3ac24f50e9b7cfb443a1361a7eca3910e8713a4f18d",
+                                "01_代码/decoder_v3/models/dauhst.py":  "200b66b0efb4557aa4ccaf3fe853c27008fdf6484b95e3baea0dcb7430a785f1",
+                                "01_代码/decoder_v3/models/dauhst_sa_121.py":  "e36aae9eab1a34a01c4515cb0c5647e02148d8c19bfb780b53db452047b5df24",
+                                "01_代码/decoder_v3/models/dauhst_sa_latent.py":  "6c0a4a3ebd5bc8b4082452c11ed5732a59c5e42f1d8a1cdd2c78ede3180d3de7",
+                                "01_代码/decoder_v3/models/herosnet.py":  "80b15888f96bf73c0cd46233525875f811bfdf07c5e84ee89a882f483ae99546",
+                                "01_代码/decoder_v3/models/lade_dun.py":  "c14ebd323b264efc6bfaab1f70af10f1bda512c7b820fe8b82819a9c718d0880",
+                                "01_代码/decoder_v3/models/maun.py":  "41ce4fdbb13e9dc351ac6f23673dccff117cf1d9c7685fa036aa0d4f31c80130",
+                                "01_代码/decoder_v3/models/pixel_calibrated.py":  "0fbffae3c7771d690ee82c188aacd1f4e37250140f8a474439593c8095edca0b",
+                                "01_代码/decoder_v3/models/rdluf.py":  "f66776613765f5346e599b990c9656ea804800ee80d8364aad67305926394b30",
+                                "01_代码/decoder_v3/models/registry.py":  "f025fa9ccad65a615e50e5977de82713d33d35df430b7bf5a27a026f7ca6320a",
+                                "01_代码/decoder_v3/models/residual_unet.py":  "9c2d959b6092e8498a0247673d7f89384b2c3ef2b26d628f32f4ed1ae0b2121b",
+                                "01_代码/decoder_v3/models/specat.py":  "da3b952c47d2bd360c87c0855f3b3b219036f783db80765fd0e748e99d16149a",
+                                "01_代码/decoder_v3/models/srnet.py":  "92d83b0ff33752e66442b9b6ca2ce0de4b0b5e78023ef414fb2a6df7cefc9f3a"
+                            },
+    "audited_document":  {
+                             "path":  "02_文档/十二模型逐代码完整讲解_审校版_20260804.md",
+                             "sha256":  "fffd03584a6ea1304105132d46e6398a0b91891481714a0d106b9be2a08229a0"
+                         },
+    "audited_figures":  [
+                            {
+                                "model":  "dauhst_cal_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/01_DAUHST-Cal-Full.png",
+                                "png_sha256":  "33264585a85248b86f562960823e09097997440aae539486e0f9c036f4cee8d2",
+                                "png_size":  [
+                                                 2344,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/01_DAUHST-Cal-Full.drawio",
+                                "drawio_sha256":  "2ef8c574de36be85fb3509721b44d3df6efef93750ffc63a109c6865622044a7",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "rdluf_cal_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/02_RDLUF-Cal-Full.png",
+                                "png_sha256":  "7afeaa77a49454f517945dd9719ca190925409646bbb291c4106b9a21dcc971c",
+                                "png_size":  [
+                                                 2568,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/02_RDLUF-Cal-Full.drawio",
+                                "drawio_sha256":  "520bae768fed75700a4d2b67034fd48f5d96e0ffe3de4e8b705b18895765e80a",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "maun_cal_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/03_MAUN-Cal-Full.png",
+                                "png_sha256":  "59c8b117ed396f7461433d448e5052b74d9d6bd09724304339a0c9a02e37ddf9",
+                                "png_size":  [
+                                                 2584,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/03_MAUN-Cal-Full.drawio",
+                                "drawio_sha256":  "f57865ae7e51770eaa1b8580b6c8338d16dee27f0156597509976b7c9b912fd4",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "herosnet_cal_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/04_HerosNet-Cal-Full.png",
+                                "png_sha256":  "afc5a2707193ebee84452e7bb7eee3264e0b870ecc716c9423f119c1a23f3dbc",
+                                "png_size":  [
+                                                 3448,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/04_HerosNet-Cal-Full.drawio",
+                                "drawio_sha256":  "d0708b13894b0e994fbdbc32a7f5484b58cd8c5ab71d41d4f3de72ff18347823",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "cpg_rdluf_cal_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/05_CPG-RDLUF-Cal-Full.png",
+                                "png_sha256":  "badf0c905d3d5f31bad1a7910420ffb6426ab2a5ee1d1ed567ce141018b93a4b",
+                                "png_size":  [
+                                                 2752,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/05_CPG-RDLUF-Cal-Full.drawio",
+                                "drawio_sha256":  "6a3fb259777609d1ac0a54f1b22e158d727dd12bbc2e607c5a119fcb73355a33",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "lade_dun_cal_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/06_LADE-DUN-Cal-Full.png",
+                                "png_sha256":  "a1a8c69eaba2270b9091f6aca5d374d09f09ced0b3b8fd4f011aecd2bcd936eb",
+                                "png_size":  [
+                                                 2440,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/06_LADE-DUN-Cal-Full.drawio",
+                                "drawio_sha256":  "1ae7638ed5e31bc3eeb85d5e4e21e6b82535fe4e1184b3be0a7b51e84ffad033",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "srnet_cal_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/07_SRNet-Cal-Full.png",
+                                "png_sha256":  "af067e143418ed37fb0b8e9618ebd23f0c365dc71972cda525ea4e7f0b180d6d",
+                                "png_size":  [
+                                                 2776,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/07_SRNet-Cal-Full.drawio",
+                                "drawio_sha256":  "47f2f45b5070af230ac69978a9f1842d60e28e07e992d95852b5ef85f59488cb",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "specat_cal_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/08_SPECAT-Cal-Full.png",
+                                "png_sha256":  "582051cf6f2a2b1b650822f6c16cb47c483390633f56cfa3143bef465c981a3c",
+                                "png_size":  [
+                                                 2936,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/08_SPECAT-Cal-Full.drawio",
+                                "drawio_sha256":  "1a6ba62ff6fbf2695da99e008784bb3c0718c8e87628d25cc1b22d0163412597",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "residual_unet_cal_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/09_Residual-U-Net-Cal-Full.png",
+                                "png_sha256":  "cb5b11ddfc7d3d3f159d0eb5b689b5fc4e59a4f86faeeee90d5d967af85bfea2",
+                                "png_size":  [
+                                                 3120,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/09_Residual-U-Net-Cal-Full.drawio",
+                                "drawio_sha256":  "bc2c3112a83cfc9ee651951979fff44adaa646655cc8e6cac4ae5585ddbf6438",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "pixel_calibrated_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/10_Pixel-Calibrated-Full.png",
+                                "png_sha256":  "b34253f2a1533476e4bc3282ee0aac5dcc982cdc1a93fdac406163192d72052f",
+                                "png_size":  [
+                                                 3136,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/10_Pixel-Calibrated-Full.drawio",
+                                "drawio_sha256":  "09c9dbe2dbfa953013949e7abb244e891c3fd366e5e8b2f3d377224672462b9b",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "dauhst_sa_latent_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/11_DAUHST-SA-Latent-Full.png",
+                                "png_sha256":  "433fed67d41547b900d5391c1b6cffe1e03fc1bbb0c459fafd7deab7d7e5dbb8",
+                                "png_size":  [
+                                                 2888,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/11_DAUHST-SA-Latent-Full.drawio",
+                                "drawio_sha256":  "73a68b374ea23f631cae954bf7478752ad70add9d1858d3875b6bb60c753e7f4",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            },
+                            {
+                                "model":  "dauhst_sa_121_full",
+                                "png_path":  "03_资源/十二模型_逐代码审校版_20260804/12_DAUHST-SA-121-Full.png",
+                                "png_sha256":  "23e533e4f66df5cff4242c9060ec7d58ceefee6364f04fa80e3547375e94f9c7",
+                                "png_size":  [
+                                                 3376,
+                                                 880
+                                             ],
+                                "drawio_path":  "03_资源/十二模型_逐代码审校版_20260804/12_DAUHST-SA-121-Full.drawio",
+                                "drawio_sha256":  "2776d09ee9eb7395eef9f843b9f3e28705cc68fc4f9985e4cc2a5272109f4e97",
+                                "export_method":  "drawio_cli_standalone_svg_then_sharp_png"
+                            }
+                        ],
+    "export_note":  "Draw.io Desktop unavailable; editable drawio was rendered to standalone SVG by drawio CLI and rasterized to PNG with sharp. PNG files are not claimed as Desktop 300-DPI exports.",
+    "integrity_scope":  [
+                            "model_source",
+                            "model_state_contract",
+                            "legacy_evidence",
+                            "audited_document",
+                            "audited_png",
+                            "audited_drawio",
+                            "calibration_release_identity"
+                        ],
+    "scientific_boundary":  "结构、数值接口、文档和图片完整性通过，不等于模型收敛或科研结论成立。",
+    "upgrade_rule":  "Do not overwrite this edition. Create a new dated document, figure directory, and manifest for future changes."
+}

@@ -1,0 +1,42 @@
+{
+  "bad_pixel_count": 272,
+  "bands": 121,
+  "files": {
+    "bad_pixel_mask.npy": "de1544250fb218629f243570640e2dcb8b7e8fd290fa195c6e1db094c3ca405d",
+    "calibration_uncertainty.npy": "43ed656f5850cf4d5dd5c0649a2e8f2a99f887910d5cb052ceed8b03b2c91661",
+    "chip_geometry.json": "f2c251bd531429578e44769b11de3a2e923a5bcdf905a06d15e2301d6367fe9e",
+    "phi_calibrated.npy": "fcda38056328424c6840c8f4d564e51f007986f7c5a8bef93a7824851b62ce7e",
+    "valid_pixel_mask.npy": "d8a22cfeaa2c7bd2d15d980c4c8ed894540b3bef8e07693b8ac5e8f0b7d1d3dd"
+  },
+  "generation_parameters": {
+    "bad_pixel_fraction": 0.001,
+    "bands": 121,
+    "filter_period": 4,
+    "height": 512,
+    "phase_gain_std": 0.02,
+    "pixel_gain_std": 0.001,
+    "response_bounds": [
+      0.0,
+      1.0
+    ],
+    "seed": 20260804,
+    "smooth_spatial_std": 0.005,
+    "wavelength_start_nm": 400.0,
+    "wavelength_step_nm": 5.0,
+    "width": 512
+  },
+  "height": 512,
+  "response_bounds": [
+    0.0,
+    1.0
+  ],
+  "response_units": "transmittance",
+  "schema_version": 1,
+  "seed": 20260804,
+  "source": "fixed_simulated_calibration",
+  "valid_pixel_count": 261872,
+  "wavelength_end_nm": 1000.0,
+  "wavelength_start_nm": 400.0,
+  "wavelength_step_nm": 5.0,
+  "width": 512
+}

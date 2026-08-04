@@ -1,0 +1,14 @@
+{
+  "dauhst_cal_full": {"parameters": 11990931, "state_items": 602, "state_schema_sha256": "36c3ebaa44084664ab587aec13db55c29c96e0be53a95acd6762f6142ff9f14b"},
+  "rdluf_cal_full": {"parameters": 16455393, "state_items": 1656, "state_schema_sha256": "b090755afccca1c9ce068c845fb12139c15c1fb38190d7396f588a9c2dd64e7d"},
+  "maun_cal_full": {"parameters": 11283367, "state_items": 1368, "state_schema_sha256": "791100e445cd375525404aa07c111a837628a9ec73f72228deb82639af9b30ac"},
+  "herosnet_cal_full": {"parameters": 11514477, "state_items": 232, "state_schema_sha256": "66ae41ea43d86c014ef5b5fc15c203a3e08454f5ed49ac6bf0b5920bcddfacbb"},
+  "cpg_rdluf_cal_full": {"parameters": 18680355, "state_items": 1746, "state_schema_sha256": "801b50ec0d14686e38e9151f9ede532d857db3eda7f6c845f2cd58d9769f09aa"},
+  "lade_dun_cal_full": {"parameters": 18613235, "state_items": 1507, "state_schema_sha256": "630d572214b3326add2eb28b4db89962f19ba47c5ac045edaa1314b2ba012b94"},
+  "srnet_cal_full": {"parameters": 1915311, "state_items": 139, "state_schema_sha256": "b2fd9434d2ab435e81e82372dab0f52b27f9e847b991173e2b1dfc2a4e3c3062"},
+  "specat_cal_full": {"parameters": 1026366, "state_items": 169, "state_schema_sha256": "4a652bfea326c6acf0f5424febe724f5d0c581a7024bf1b46ec864174235e128"},
+  "residual_unet_cal_full": {"parameters": 20130489, "state_items": 158, "state_schema_sha256": "ab9ec49417a058c6fb12cb695b1d4fee86ae84d9216d69be66cc5ce176b9baec"},
+  "pixel_calibrated_full": {"parameters": 20848825, "state_items": 176, "state_schema_sha256": "d74184c441ecc951a217edbdce7bada258bde72f3e11d0a0726c9c485d670fc5"},
+  "dauhst_sa_latent_full": {"parameters": 12323229, "state_items": 764, "state_schema_sha256": "ca9bae8a82dde22535556f5fcaa8b9a57375aa47d38ad5f3d51873782111eb14"},
+  "dauhst_sa_121_full": {"parameters": 12153192, "state_items": 647, "state_schema_sha256": "be0f8e5f56c8f0ee637037850990299534d63b044089ff7e0dd652035176df9d"}
+}

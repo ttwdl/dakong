@@ -1,0 +1,52 @@
+{
+  "loss_reference_scene_count": 0,
+  "protocol": {
+    "bands": 121,
+    "detector_period": 4,
+    "filter_count": 16,
+    "filter_period": 4,
+    "filter_side_pixels": 1,
+    "noise_levels": [
+      null,
+      40000,
+      10000
+    ],
+    "read_noise_electrons": 5.0,
+    "response_bounds": [
+      0.0,
+      1.0
+    ],
+    "response_reference": 1.0,
+    "response_units": "transmittance",
+    "wavelength_start_nm": 400.0,
+    "wavelength_step_nm": 5.0,
+    "x_reference": 2768.0400390625,
+    "y_reference": 498793.96875
+  },
+  "protocol_hash": "29b58b9b080f5f43746bd5e7a9c9f679de06c1a14a816f7087e8d6e736f0608d",
+  "resource_hashes": {
+    "active_code": "2aa6d807cf063913342a75fe8cef5ffcc18fbf8bca52c56aaadefee25c8331db",
+    "cache_content": "059a3115cecb234f7a8cf1b4927f38d7e1a1dd854ff6a006bc508e83058af89a",
+    "cache_content_manifest": "6ce927e6221587d13e958264b2aa608930737452f689b78ee2ab53942c8db6dc",
+    "cache_manifest": "9cbfc61b24070cfbf002c571f3bdfd829ff7d9730a07c79bf0f264c5965e61ea",
+    "checkpoint_bank": "df6a6ab48bbfde3702b813a0cfd75f57863e7c6fefa81a3a06ed064c7a9200ac",
+    "data_split": "70800dafe9576115766efbcc58d01b4458eebb560eb1e30bf6d6fac659cab20a",
+    "data_split_audit": "5c09ed2b41bc81ff58d34ee6763dd9b089feb4cb1996cb0c804b9c00cff77fbc",
+    "formal_selection_bank": "211b0b96559eaa6c932ead987180c7b3bba1f6aaceb0f74fac3e75677678c41e",
+    "layout": "0d53cfbe951cb69c592decc4f326d6efb3ebdc44f40dd6306795c0f189ac1902",
+    "loss_bank": "ac92de4f281fa8a7e2dff2cb7bf7a3630276152f5ec1f5061ce668681c337613",
+    "loss_bank_definition": "53bf562fffe3d0cfe414b57da692cae00e7d4070285e449f4a009bcd4d313594",
+    "response": "1fdd19c48efb7887d7367090aef8a39fa491882b36720cf5798957a567fbb54a",
+    "scale_bank": "d3d1ffd1af75ba82f4c0560354153fdd023d26ab5192ccaef7167f6d9b364f6f",
+    "scale_references": "f3cd8df38e50371e20abd678bfbc460db23bd1897dcf42c3c6c117d1722334c5",
+    "selection": "6f879a818dd947cb444332f5d93c3b2ee54da813b8dc15f99131e91211b34340",
+    "source_manifest": "990beebd632dde94ba2ba38b2755225acb54c018205e6af9c31ada51ff060d37",
+    "validation_bank": "920b884d6abf51db416ed48236ef61b843bd7d99d1edcf7f7553d2204648dc43",
+    "validation_schedule": "34033e40ff32cebc690273120a6dd6fb680feb9ea61be6d9d90cb858e3afd5d2"
+  },
+  "sealed_test_scene_count": 20,
+  "sgd_train_scene_count": 162,
+  "split_seed": 20260728,
+  "test_constructed": false,
+  "valid_scene_count": 20
+}

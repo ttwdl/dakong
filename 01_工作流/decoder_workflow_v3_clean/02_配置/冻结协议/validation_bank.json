@@ -1,0 +1,7 @@
+{
+  "base_block_count": 100,
+  "checkpoint_bank_hash": "8f77619cac98e8c12e511778bbd17cb6071884e5b9359af4bc48986decf7c9fd",
+  "combined_schedule_hash": "34033e40ff32cebc690273120a6dd6fb680feb9ea61be6d9d90cb858e3afd5d2",
+  "formal_selection_bank_hash": "ee9712d3077e576fc6b2f98e68f32722cf1912bc77ab88be5ac04d3c562f9e46",
+  "noise_levels_per_block": 3
+}
