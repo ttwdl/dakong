@@ -58,7 +58,7 @@ from decoder_v3.protocol import (  # noqa: E402
 )
 
 
-FREEZE_MANIFEST = PROJECT_ROOT / "02_配置" / "模型与讲解冻结清单_逐代码教材版_20260804.json"
+FREEZE_MANIFEST = PROJECT_ROOT / "02_配置" / "模型与讲解冻结清单_逐代码教材深入版_20260805.json"
 MODEL_REFERENCE = PROJECT_ROOT / "02_配置" / "model_reference.json"
 NUMERICAL_BASELINE = PROJECT_ROOT / "02_配置" / "重构前模型数值基线_20260804.json"
 
@@ -106,8 +106,8 @@ def require(condition: bool, message: str) -> None:
 
 
 def check_frozen_files(freeze: dict) -> None:
-    """检查模型源码、两代历史证据和当前逐代码教材版。"""
-    print("[2/5] 检查模型源码、历史冻结证据和逐代码教材版")
+    """检查模型源码、历史证据和当前逐参数深入教材版。"""
+    print("[2/5] 检查模型源码、历史冻结证据和逐参数深入教材版")
 
     # 模型源码合同仍来自“小白源码版”清单。审校文档升级不能改变这些哈希。
     for relative_name, expected_hash in freeze["model_source_sha256"].items():
@@ -182,6 +182,52 @@ def check_frozen_files(freeze: dict) -> None:
     require(set(layers_by_model) == set(freeze["model_order"]), "教材图没有覆盖全部 12 个模型")
     for model_name, layers in layers_by_model.items():
         require(layers == {1, 2, 3}, f"{model_name} 的教材图层不完整，实际为：{sorted(layers)}")
+
+    # 2026-08-05 深入版增加符号词典、12 份深入教材和每模型第 4 张参数流图。
+    require(len(freeze["deep_documents"]) == 14, "逐代码教材深入版必须有 14 份 Markdown")
+    deep_model_documents: dict[str, Path] = {}
+    for item in freeze["deep_documents"]:
+        path = PROJECT_ROOT / item["path"]
+        require(path.is_file(), f"缺少深入版教材：{path}")
+        require(sha256_file(path) == item["sha256"], f"深入版教材哈希已变化：{path}")
+        observed_lines = int(item["lines"])
+        if path.name[:2] in {f"{index:02d}" for index in range(1, 13)}:
+            require(450 <= observed_lines <= 700, f"模型深入教材应约 450-700 行：{path}，实际 {observed_lines}")
+            deep_model_documents[path.name[:2]] = path
+
+    require(len(freeze["deep_figures"]) == 48, "逐代码教材深入版必须有 48 组 PNG/drawio")
+    deep_layers: dict[str, set[int]] = {}
+    for item in freeze["deep_figures"]:
+        png_path = PROJECT_ROOT / item["png_path"]
+        drawio_path = PROJECT_ROOT / item["drawio_path"]
+        require(png_path.is_file(), f"缺少深入版 PNG：{png_path}")
+        require(drawio_path.is_file(), f"缺少深入版 drawio：{drawio_path}")
+        require(sha256_file(png_path) == item["png_sha256"], f"深入版 PNG 哈希已变化：{png_path}")
+        require(list(png_size(png_path)) == item["png_size"], f"深入版 PNG 尺寸已变化：{png_path}")
+        require(sha256_file(drawio_path) == item["drawio_sha256"], f"深入版 drawio 哈希已变化：{drawio_path}")
+        deep_layers.setdefault(item["model"], set()).add(int(item["layer"]))
+
+    require(set(deep_layers) == set(freeze["model_order"]), "深入版图片没有覆盖全部 12 个模型")
+    for model_name, layers in deep_layers.items():
+        require(layers == {1, 2, 3, 4}, f"{model_name} 的深入版图层不完整：{sorted(layers)}")
+
+    for index, model_name in enumerate(freeze["model_order"], start=1):
+        document = deep_model_documents[f"{index:02d}"]
+        text = document.read_text(encoding="utf-8-sig")
+        for symbol in freeze["required_symbols"][model_name]:
+            require(symbol in text, f"{model_name} 深入教材缺少必讲符号：{symbol}")
+        for required_heading in ("身份证", "人工数值例子", "state_dict", "训练损失", "参数与条件流"):
+            require(required_heading in text, f"{model_name} 深入教材缺少章节关键词：{required_heading}")
+        for anchor in freeze["source_anchors"][model_name]:
+            file_name, stable_name = anchor.split("::", maxsplit=1)
+            candidates = [CODE_ROOT / "decoder_v3" / "models" / file_name, CODE_ROOT / "decoder_v3" / file_name]
+            source_path = next((candidate for candidate in candidates if candidate.is_file()), None)
+            require(source_path is not None, f"源码依据文件不存在：{anchor}")
+            source_text = source_path.read_text(encoding="utf-8")
+            class_name, _, method_name = stable_name.partition(".")
+            require(f"class {class_name}" in source_text or f"def {class_name}" in source_text, f"源码依据类或函数不存在：{anchor}")
+            if method_name:
+                require(f"def {method_name}(" in source_text, f"源码依据方法不存在：{anchor}")
 
 
 def check_models(
