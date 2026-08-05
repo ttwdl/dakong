@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "statement": "活动教材持续修订，不做内容哈希冻结；模型源码、固定标定和 checkpoint 合同继续冻结。",
+  "active_document_root": "02_文档/十二模型逐代码教材_当前版",
+  "active_resource_root": "03_资源/十二模型_逐代码教材_当前版",
+  "documents": [
+    "00_阅读顺序与公共基础.md",
+    "00A_参数与符号总词典.md",
+    "00B_损失与评估指标完整讲解.md",
+    "01_DAUHST-Cal-Full.md",
+    "02_RDLUF-Cal-Full.md",
+    "03_MAUN-Cal-Full.md",
+    "04_HerosNet-Cal-Full.md",
+    "05_CPG-RDLUF-Cal-Full.md",
+    "06_LADE-DUN-Cal-Full.md",
+    "07_SRNet-Cal-Full.md",
+    "08_SPECAT-Cal-Full.md",
+    "09_Residual-U-Net-Cal-Full.md",
+    "10_Pixel-Calibrated-Full.md",
+    "11_DAUHST-SA-Latent-Full.md",
+    "12_DAUHST-SA-121-Full.md"
+  ],
+  "figure_layers": {
+    "1": "整体流程",
+    "2": "核心模块",
+    "3": "张量尺寸",
+    "4": "参数与条件流"
+  },
+  "model_documents": {
+    "dauhst_cal_full": {
+      "file": "01_DAUHST-Cal-Full.md",
+      "asset_prefix": "01_DAUHST-Cal-Full",
+      "update_category": "HQS 更新",
+      "required_anchors": ["dauhst.py::FullDAUHST.forward", "dauhst.py::HyPaNet.forward", "protocol.py::hqs_data_update"]
+    },
+    "rdluf_cal_full": {
+      "file": "02_RDLUF-Cal-Full.md",
+      "asset_prefix": "02_RDLUF-Cal-Full",
+      "update_category": "受限梯度步",
+      "required_anchors": ["rdluf.py::FullRDLUF.forward", "rdluf.py::RDLGD.forward", "protocol.py::bounded_step"]
+    },
+    "maun_cal_full": {
+      "file": "03_MAUN-Cal-Full.md",
+      "asset_prefix": "03_MAUN-Cal-Full",
+      "update_category": "HQS 更新",
+      "required_anchors": ["maun.py::FullMAUN.forward", "maun.py::HyPaNet.forward", "maun.py::CSFormerPrior.forward", "protocol.py::hqs_data_update"]
+    },
+    "herosnet_cal_full": {
+      "file": "04_HerosNet-Cal-Full.md",
+      "asset_prefix": "04_HerosNet-Cal-Full",
+      "update_category": "受限梯度步",
+      "required_anchors": ["herosnet.py::FullHerosNet.forward", "herosnet.py::DGDM.forward", "training.py::total_loss"]
+    },
+    "cpg_rdluf_cal_full": {
+      "file": "05_CPG-RDLUF-Cal-Full.md",
+      "asset_prefix": "05_CPG-RDLUF-Cal-Full",
+      "update_category": "受限梯度步",
+      "required_anchors": ["cpg_rdluf.py::FullCPGRDLUF.forward", "cpg_rdluf.py::BoundedResponseCorrection.forward", "training.py::total_loss"]
+    },
+    "lade_dun_cal_full": {
+      "file": "06_LADE-DUN-Cal-Full.md",
+      "asset_prefix": "06_LADE-DUN-Cal-Full",
+      "update_category": "模型专用更新",
+      "required_anchors": ["lade_dun.py::FullLADEDUN.forward", "lade_dun.py::LatentDiffusionPrior.forward", "training.py::total_loss"]
+    },
+    "srnet_cal_full": {
+      "file": "07_SRNet-Cal-Full.md",
+      "asset_prefix": "07_SRNet-Cal-Full",
+      "update_category": "非逐阶段物理更新",
+      "required_anchors": ["srnet.py::FullSRNet.forward", "srnet.py::SRNetSpectralAttention.forward"]
+    },
+    "specat_cal_full": {
+      "file": "08_SPECAT-Cal-Full.md",
+      "asset_prefix": "08_SPECAT-Cal-Full",
+      "update_category": "非逐阶段物理更新",
+      "required_anchors": ["specat.py::FullSPECAT.forward", "specat.py::SPECATSpectralAttention.forward"]
+    },
+    "residual_unet_cal_full": {
+      "file": "09_Residual-U-Net-Cal-Full.md",
+      "asset_prefix": "09_Residual-U-Net-Cal-Full",
+      "update_category": "非逐阶段物理更新",
+      "required_anchors": ["residual_unet.py::FullResidualUNet.forward", "residual_unet.py::Up.forward"]
+    },
+    "pixel_calibrated_full": {
+      "file": "10_Pixel-Calibrated-Full.md",
+      "asset_prefix": "10_Pixel-Calibrated-Full",
+      "update_category": "非逐阶段物理更新",
+      "required_anchors": ["pixel_calibrated.py::FullPixelCalibrated.forward", "pixel_calibrated.py::Up.forward"]
+    },
+    "dauhst_sa_latent_full": {
+      "file": "11_DAUHST-SA-Latent-Full.md",
+      "asset_prefix": "11_DAUHST-SA-Latent-Full",
+      "update_category": "HQS 更新",
+      "required_anchors": ["dauhst_sa_latent.py::FullDAUHSTSALatent.forward", "dauhst_sa_latent.py::LatentAttentionPrior.forward", "protocol.py::hqs_data_update"]
+    },
+    "dauhst_sa_121_full": {
+      "file": "12_DAUHST-SA-121-Full.md",
+      "asset_prefix": "12_DAUHST-SA-121-Full",
+      "update_category": "HQS 更新",
+      "required_anchors": ["dauhst_sa_121.py::FullDAUHSTSA121.forward", "dauhst_sa_121.py::Direct121AttentionPrior.forward", "protocol.py::hqs_data_update"]
+    }
+  },
+  "required_model_sections": ["身份证", "人工数值例子", "state_dict", "训练损失", "参数与条件流"],
+  "required_loss_anchors": [
+    "objectives.py::charbonnier",
+    "objectives.py::valid_spectral_mask",
+    "objectives.py::cosine_shape_loss",
+    "objectives.py::spectral_gradient_loss",
+    "objectives.py::spatial_gradient_loss",
+    "objectives.py::dark_region_loss",
+    "objectives.py::per_band_phase_loss",
+    "objectives.py::normalized_core_loss",
+    "objectives.py::freeze_loss_references"
+  ],
+  "required_auxiliary_losses": ["HerosNet", "LADE-DUN", "CPG-RDLUF", "correction_regularizer", "lade_latent_alignment_gamma_1"],
+  "required_metric_fields": [
+    "rmse",
+    "sam",
+    "sam_coverage",
+    "rmse_dark",
+    "rmse_highest_error",
+    "spectral_gradient_rmse",
+    "spatial_gradient_rmse",
+    "mrae_stable",
+    "phase_abs",
+    "period_abs",
+    "period_ratio",
+    "measurement_residual",
+    "equal_noise_weighting",
+    "per_noise",
+    "J"
+  ],
+  "required_evaluation_anchors": [
+    "objectives.py::rmse",
+    "objectives.py::sam_degrees",
+    "objectives.py::quartile_rmse",
+    "objectives.py::gradient_rmse",
+    "objectives.py::stabilized_mrae",
+    "objectives.py::period_energy",
+    "objectives.py::ranking_score",
+    "evaluation.py::_single_metrics",
+    "evaluation.py::_ranking_payload",
+    "evaluation.py::evaluate_bank"
+  ],
+  "historical_evidence": [
+    "02_文档/十二模型完整讲解_Full冻结版_20260804.md",
+    "02_文档/十二模型逐代码完整讲解_审校版_20260804.md",
+    "02_文档/十二模型逐代码教材版_20260804/00_阅读顺序与公共基础.md",
+    "02_文档/十二模型逐代码教材深入版_20260805/00_阅读顺序与公共基础.md",
+    "02_配置/模型与讲解冻结清单_20260804.json",
+    "02_配置/模型与讲解冻结清单_小白源码版_20260804.json",
+    "02_配置/模型与讲解冻结清单_逐代码审校版_20260804.json",
+    "02_配置/模型与讲解冻结清单_逐代码教材版_20260804.json",
+    "02_配置/模型与讲解冻结清单_逐代码教材深入版_20260805.json"
+  ]
+}

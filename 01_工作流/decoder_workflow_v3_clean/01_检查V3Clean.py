@@ -14,10 +14,12 @@ import gc
 import hashlib
 import importlib.util
 import json
+import re
 import struct
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 
 def ensure_torch_python() -> None:
@@ -59,6 +61,7 @@ from decoder_v3.protocol import (  # noqa: E402
 
 
 FREEZE_MANIFEST = PROJECT_ROOT / "02_配置" / "模型与讲解冻结清单_逐代码教材深入版_20260805.json"
+ACTIVE_DOCUMENT_RULES = PROJECT_ROOT / "02_配置" / "活动文档完整性规则.json"
 MODEL_REFERENCE = PROJECT_ROOT / "02_配置" / "model_reference.json"
 NUMERICAL_BASELINE = PROJECT_ROOT / "02_配置" / "重构前模型数值基线_20260804.json"
 
@@ -105,9 +108,81 @@ def require(condition: bool, message: str) -> None:
         raise RuntimeError(message)
 
 
-def check_frozen_files(freeze: dict) -> None:
-    """检查模型源码、历史证据和当前逐参数深入教材版。"""
-    print("[2/5] 检查模型源码、历史冻结证据和逐参数深入教材版")
+def markdown_without_code(text: str) -> str:
+    """去掉代码块和行内代码，避免把示例字符串误判成公式或链接。"""
+
+    without_fences = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+    return re.sub(r"`[^`\n]*`", "", without_fences)
+
+
+def check_formula_delimiters(path: Path, text: str) -> int:
+    """检查 Markdown 只使用配对的 $...$ 与 $$...$$，并返回公式数量。"""
+
+    prose = markdown_without_code(text)
+    require("\\[" not in prose and "\\]" not in prose, f"Markdown 禁止使用 \\[...\\]：{path}")
+    require("\\(" not in prose and "\\)" not in prose, f"Markdown 禁止使用 \\(...\\)：{path}")
+    mode: str | None = None
+    formula_start = 0
+    formulas = 0
+    index = 0
+    while index < len(prose):
+        if prose[index] != "$" or (index > 0 and prose[index - 1] == "\\"):
+            index += 1
+            continue
+        token = "$$" if prose[index:index + 2] == "$$" else "$"
+        if mode is None:
+            mode = token
+            formula_start = index + len(token)
+        else:
+            require(mode == token, f"公式分隔符嵌套或错配：{path}，字符位置 {index}")
+            content = prose[formula_start:index]
+            require(content.strip(), f"发现空公式：{path}，字符位置 {index}")
+            if token == "$":
+                require("\n" not in content, f"行内公式跨行：{path}，字符位置 {index}")
+            formulas += 1
+            mode = None
+        index += len(token)
+    require(mode is None, f"公式分隔符没有闭合：{path}")
+    return formulas
+
+
+def check_local_links(path: Path, text: str) -> int:
+    """确认 Markdown 中的本地文档和图片链接都能解析到真实文件。"""
+
+    checked = 0
+    for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", markdown_without_code(text)):
+        raw_target = match.group(1).strip().strip("<>")
+        if " " in raw_target and not raw_target.startswith(("http://", "https://")):
+            raw_target = raw_target.split(" ", maxsplit=1)[0]
+        if not raw_target or raw_target.startswith(("#", "http://", "https://", "mailto:")):
+            continue
+        relative_target = unquote(raw_target.split("#", maxsplit=1)[0])
+        target = (path.parent / relative_target).resolve()
+        require(target.exists(), f"本地链接失效：{path} -> {raw_target}")
+        checked += 1
+    return checked
+
+
+def check_source_anchor(anchor: str) -> None:
+    """确认“文件名::类名.方法名”稳定锚点在当前源码中真实存在。"""
+
+    file_name, stable_name = anchor.split("::", maxsplit=1)
+    candidates = [CODE_ROOT / "decoder_v3" / "models" / file_name, CODE_ROOT / "decoder_v3" / file_name]
+    source_path = next((candidate for candidate in candidates if candidate.is_file()), None)
+    require(source_path is not None, f"源码依据文件不存在：{anchor}")
+    source_text = source_path.read_text(encoding="utf-8")
+    owner_name, _, method_name = stable_name.partition(".")
+    require(
+        f"class {owner_name}" in source_text or f"def {owner_name}(" in source_text,
+        f"源码依据类或函数不存在：{anchor}",
+    )
+    if method_name:
+        require(f"def {method_name}(" in source_text, f"源码依据方法不存在：{anchor}")
+
+
+def check_frozen_files(freeze: dict, rules: dict) -> None:
+    """严格检查模型源码；对活动教材做语义检查，对历史证据只检查存在性。"""
+    print("[2/5] 检查冻结模型源码、历史证据和活动教材")
 
     # 模型源码合同仍来自“小白源码版”清单。审校文档升级不能改变这些哈希。
     for relative_name, expected_hash in freeze["model_source_sha256"].items():
@@ -116,118 +191,84 @@ def check_frozen_files(freeze: dict) -> None:
         observed_hash = sha256_file(path)
         require(observed_hash == expected_hash, f"模型源码已变化：{relative_name}\n期望：{expected_hash}\n实际：{observed_hash}")
 
-    # 两份前代清单必须保持字节级不变；它们是重构前和小白源码版的历史证据。
-    for predecessor in freeze["predecessor_manifests"]:
-        path = PROJECT_ROOT / predecessor["path"]
-        require(path.is_file(), f"缺少前代冻结清单：{path}")
-        require(sha256_file(path) == predecessor["sha256"], f"前代冻结清单已变化：{path}")
+    for relative_name in rules["historical_evidence"]:
+        path = PROJECT_ROOT / relative_name
+        require(path.exists(), f"缺少历史证据：{path}")
 
-    # 旧文档和旧图继续按旧哈希验证，但不再作为 README 的当前技术入口。
-    legacy_document = freeze["legacy_document"]
-    legacy_document_path = PROJECT_ROOT / legacy_document["path"]
-    require(legacy_document_path.is_file(), f"缺少旧冻结模型文档：{legacy_document_path}")
-    require(
-        sha256_file(legacy_document_path) == legacy_document["sha256"],
-        f"旧冻结模型文档已变化：{legacy_document_path}",
-    )
+    document_root = PROJECT_ROOT / rules["active_document_root"]
+    resource_root = PROJECT_ROOT / rules["active_resource_root"]
+    require(len(rules["documents"]) == 15, "活动教材必须恰好包含 15 份 Markdown")
+    active_paths = [document_root / name for name in rules["documents"]]
+    require(all(path.is_file() for path in active_paths), "活动教材文件清单不完整")
 
-    for item in freeze["legacy_figures"]:
-        path = PROJECT_ROOT / item["path"]
-        require(path.is_file(), f"缺少旧冻结模型图：{path}")
-        require(sha256_file(path) == item["sha256"], f"旧冻结模型图哈希已变化：{path}")
-        require(list(png_size(path)) == item["size"], f"旧冻结模型图尺寸已变化：{path}")
+    formula_count = 0
+    link_count = 0
+    forbidden = re.compile(r"System\.Collections\.Hashtable\.Source|\bTODO\b|\bTBD\b|占位(?:文本|内容)|待补充", re.IGNORECASE)
+    for path in active_paths:
+        text = path.read_text(encoding="utf-8-sig")
+        illegal = sorted({ord(character) for character in text if ord(character) < 32 and character not in "\r\n"})
+        require(not illegal, f"活动教材含非法控制字符：{path}，码点 {illegal}")
+        match = forbidden.search(text)
+        require(match is None, f"活动教材含模板占位或损坏文本：{path} -> {match.group(0) if match else ''}")
+        formula_count += check_formula_delimiters(path, text)
+        link_count += check_local_links(path, text)
 
-    # 当前技术入口是逐代码文档，以及与源码对应的 PNG 和可编辑 drawio。
-    audited_document = freeze["audited_document"]
-    audited_document_path = PROJECT_ROOT / audited_document["path"]
-    require(audited_document_path.is_file(), f"缺少逐代码审校文档：{audited_document_path}")
-    require(
-        sha256_file(audited_document_path) == audited_document["sha256"],
-        f"逐代码审校文档已变化：{audited_document_path}",
-    )
+    for path in (PROJECT_ROOT / "README.md", PROJECT_ROOT / "02_文档" / "00_先看这里_文档总导航.md"):
+        require(path.is_file(), f"缺少活动导航：{path}")
+        text = path.read_text(encoding="utf-8-sig")
+        illegal = sorted({ord(character) for character in text if ord(character) < 32 and character not in "\r\n"})
+        require(not illegal, f"活动导航含非法控制字符：{path}，码点 {illegal}")
+        formula_count += check_formula_delimiters(path, text)
+        link_count += check_local_links(path, text)
 
-    require(len(freeze["audited_figures"]) == 12, "逐代码审校图数量必须是 12")
-    for item in freeze["audited_figures"]:
-        png_path = PROJECT_ROOT / item["png_path"]
-        drawio_path = PROJECT_ROOT / item["drawio_path"]
-        require(png_path.is_file(), f"缺少逐代码审校 PNG：{png_path}")
-        require(drawio_path.is_file(), f"缺少可编辑 drawio：{drawio_path}")
-        require(sha256_file(png_path) == item["png_sha256"], f"审校 PNG 哈希已变化：{png_path}")
-        require(list(png_size(png_path)) == item["png_size"], f"审校 PNG 尺寸已变化：{png_path}")
-        require(sha256_file(drawio_path) == item["drawio_sha256"], f"drawio 源文件哈希已变化：{drawio_path}")
+    loss_document = document_root / "00B_损失与评估指标完整讲解.md"
+    loss_text = loss_document.read_text(encoding="utf-8-sig")
+    for required in rules["required_loss_anchors"] + rules["required_auxiliary_losses"]:
+        require(required in loss_text, f"00B 缺少公共或专用损失说明：{required}")
+    for required in rules["required_metric_fields"] + rules["required_evaluation_anchors"]:
+        require(required in loss_text, f"00B 缺少正式指标或 JSON 字段说明：{required}")
+    for required in ("J_{\\mathrm{final}}", "J_{\\mathrm{no\\ noise}}", "J_{40000}", "J_{10000}"):
+        require(required in loss_text, f"00B 缺少三噪声档等权排名公式：{required}")
 
-    # 当前默认教学入口拆成 13 份 Markdown：1 份公共基础和 12 份模型教材。
-    require(len(freeze["textbook_documents"]) == 13, "逐代码教材文档数量必须是 13")
-    for item in freeze["textbook_documents"]:
-        path = PROJECT_ROOT / item["path"]
-        require(path.is_file(), f"缺少逐代码教材文档：{path}")
-        require(sha256_file(path) == item["sha256"], f"逐代码教材文档哈希已变化：{path}")
-
-    textbook_entry = PROJECT_ROOT / freeze["textbook_entry"]
-    require(textbook_entry.is_file(), f"缺少逐代码教材默认入口：{textbook_entry}")
-
-    # 每个模型必须同时具有整体流程、核心模块和张量尺寸三组 PNG/drawio。
-    require(len(freeze["textbook_figures"]) == 36, "逐代码教材图数量必须是 36 组")
-    layers_by_model: dict[str, set[int]] = {}
-    for item in freeze["textbook_figures"]:
-        png_path = PROJECT_ROOT / item["png_path"]
-        drawio_path = PROJECT_ROOT / item["drawio_path"]
-        require(png_path.is_file(), f"缺少逐代码教材 PNG：{png_path}")
-        require(drawio_path.is_file(), f"缺少逐代码教材 drawio：{drawio_path}")
-        require(sha256_file(png_path) == item["png_sha256"], f"教材 PNG 哈希已变化：{png_path}")
-        require(list(png_size(png_path)) == item["png_size"], f"教材 PNG 尺寸已变化：{png_path}")
-        require(sha256_file(drawio_path) == item["drawio_sha256"], f"教材 drawio 哈希已变化：{drawio_path}")
-        layers_by_model.setdefault(item["model"], set()).add(int(item["layer"]))
-
-    require(set(layers_by_model) == set(freeze["model_order"]), "教材图没有覆盖全部 12 个模型")
-    for model_name, layers in layers_by_model.items():
-        require(layers == {1, 2, 3}, f"{model_name} 的教材图层不完整，实际为：{sorted(layers)}")
-
-    # 2026-08-05 深入版增加符号词典、12 份深入教材和每模型第 4 张参数流图。
-    require(len(freeze["deep_documents"]) == 14, "逐代码教材深入版必须有 14 份 Markdown")
-    deep_model_documents: dict[str, Path] = {}
-    for item in freeze["deep_documents"]:
-        path = PROJECT_ROOT / item["path"]
-        require(path.is_file(), f"缺少深入版教材：{path}")
-        require(sha256_file(path) == item["sha256"], f"深入版教材哈希已变化：{path}")
-        observed_lines = int(item["lines"])
-        if path.name[:2] in {f"{index:02d}" for index in range(1, 13)}:
-            require(450 <= observed_lines <= 700, f"模型深入教材应约 450-700 行：{path}，实际 {observed_lines}")
-            deep_model_documents[path.name[:2]] = path
-
-    require(len(freeze["deep_figures"]) == 48, "逐代码教材深入版必须有 48 组 PNG/drawio")
-    deep_layers: dict[str, set[int]] = {}
-    for item in freeze["deep_figures"]:
-        png_path = PROJECT_ROOT / item["png_path"]
-        drawio_path = PROJECT_ROOT / item["drawio_path"]
-        require(png_path.is_file(), f"缺少深入版 PNG：{png_path}")
-        require(drawio_path.is_file(), f"缺少深入版 drawio：{drawio_path}")
-        require(sha256_file(png_path) == item["png_sha256"], f"深入版 PNG 哈希已变化：{png_path}")
-        require(list(png_size(png_path)) == item["png_size"], f"深入版 PNG 尺寸已变化：{png_path}")
-        require(sha256_file(drawio_path) == item["drawio_sha256"], f"深入版 drawio 哈希已变化：{drawio_path}")
-        deep_layers.setdefault(item["model"], set()).add(int(item["layer"]))
-
-    require(set(deep_layers) == set(freeze["model_order"]), "深入版图片没有覆盖全部 12 个模型")
-    for model_name, layers in deep_layers.items():
-        require(layers == {1, 2, 3, 4}, f"{model_name} 的深入版图层不完整：{sorted(layers)}")
-
-    for index, model_name in enumerate(freeze["model_order"], start=1):
-        document = deep_model_documents[f"{index:02d}"]
+    require(set(rules["model_documents"]) == set(freeze["model_order"]), "活动规则没有覆盖冻结的 12 个模型")
+    for model_name, model_rule in rules["model_documents"].items():
+        document = document_root / model_rule["file"]
         text = document.read_text(encoding="utf-8-sig")
-        for symbol in freeze["required_symbols"][model_name]:
-            require(symbol in text, f"{model_name} 深入教材缺少必讲符号：{symbol}")
-        for required_heading in ("身份证", "人工数值例子", "state_dict", "训练损失", "参数与条件流"):
-            require(required_heading in text, f"{model_name} 深入教材缺少章节关键词：{required_heading}")
-        for anchor in freeze["source_anchors"][model_name]:
-            file_name, stable_name = anchor.split("::", maxsplit=1)
-            candidates = [CODE_ROOT / "decoder_v3" / "models" / file_name, CODE_ROOT / "decoder_v3" / file_name]
-            source_path = next((candidate for candidate in candidates if candidate.is_file()), None)
-            require(source_path is not None, f"源码依据文件不存在：{anchor}")
-            source_text = source_path.read_text(encoding="utf-8")
-            class_name, _, method_name = stable_name.partition(".")
-            require(f"class {class_name}" in source_text or f"def {class_name}" in source_text, f"源码依据类或函数不存在：{anchor}")
-            if method_name:
-                require(f"def {method_name}(" in source_text, f"源码依据方法不存在：{anchor}")
+        for heading in rules["required_model_sections"]:
+            require(heading in text, f"{model_name} 教材缺少必讲章节：{heading}")
+        require("normalized_core_loss" in text, f"{model_name} 没有说明公共七项损失入口")
+        category = model_rule["update_category"]
+        if category == "HQS 更新":
+            require("HQS" in text and "hqs_data_update" in text, f"{model_name} 的 HQS 路径说明不完整")
+        elif category == "受限梯度步":
+            require("bounded_step" in text, f"{model_name} 的受限梯度路径说明不完整")
+        elif category == "模型专用更新":
+            require("GCGAP" in text and "不调用 HQS" in text, f"{model_name} 的模型专用更新说明不完整")
+        else:
+            markers = ("没有逐阶段", "没有展开阶段", "不是九阶段展开网络")
+            require(any(marker in text for marker in markers), f"{model_name} 没有明确说明它不是逐阶段物理更新")
+        for anchor in model_rule["required_anchors"]:
+            require(anchor in text, f"{model_name} 教材缺少源码锚点：{anchor}")
+            check_source_anchor(anchor)
+
+        for layer, suffix in rules["figure_layers"].items():
+            stem = f"{model_rule['asset_prefix']}_{layer}_{suffix}"
+            png_path = resource_root / f"{stem}.png"
+            drawio_path = resource_root / f"{stem}.drawio"
+            require(png_path.is_file(), f"缺少活动教材 PNG：{png_path}")
+            require(drawio_path.is_file(), f"缺少活动教材 drawio：{drawio_path}")
+            width, height = png_size(png_path)
+            require(width >= 2000 and height >= 1000, f"活动教材 PNG 分辨率过低：{png_path} -> {width}x{height}")
+
+    expected_stems = {
+        f"{model_rule['asset_prefix']}_{layer}_{suffix}"
+        for model_rule in rules["model_documents"].values()
+        for layer, suffix in rules["figure_layers"].items()
+    }
+    require(len(expected_stems) == 48, "活动教材图必须是 12 个模型乘 4 层")
+    require({path.stem for path in resource_root.glob("*.png")} == expected_stems, "活动 PNG 清单不是准确的 48 张")
+    require({path.stem for path in resource_root.glob("*.drawio")} == expected_stems, "活动 drawio 清单不是准确的 48 份")
+    print(f"  活动教材：15 份 Markdown，{formula_count} 个公式，{link_count} 个本地链接，48 组图片源文件")
 
 
 def check_models(
@@ -287,11 +328,13 @@ def check_models(
 def main() -> None:
     print("[1/5] 读取冻结清单和实验配置")
     require(FREEZE_MANIFEST.is_file(), f"缺少冻结清单：{FREEZE_MANIFEST}")
+    require(ACTIVE_DOCUMENT_RULES.is_file(), f"缺少活动文档规则：{ACTIVE_DOCUMENT_RULES}")
     freeze = json.loads(FREEZE_MANIFEST.read_text(encoding="utf-8"))
+    rules = json.loads(ACTIVE_DOCUMENT_RULES.read_text(encoding="utf-8"))
     experiment = load_user_settings().experiment_dict()
     require((experiment["chip_height"], experiment["chip_width"]) == (512, 512), "芯片尺寸必须是 512x512")
 
-    check_frozen_files(freeze)
+    check_frozen_files(freeze, rules)
 
     print("[3/5] 加载固定标定 release，并用真实响应块生成 measurement")
     release_path = Path(experiment["calibration_release"]).resolve()

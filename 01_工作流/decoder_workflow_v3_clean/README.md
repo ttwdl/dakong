@@ -2,7 +2,7 @@
 
 > **文档很多、不知道先读哪一份时，请先打开 [V3 Clean 文档总导航](02_文档/00_先看这里_文档总导航.md)。** 总导航会按照“运行项目、学习物理、学习模型、核对源码和查询历史”分别告诉你下一步打开什么。日常不需要把 `02_文档` 中的所有 Markdown 依次读完。
 
-这份 README 面向第一次接触项目的人，从“相机拍到什么”一直讲到“怎样训练、验证和整片推理”。12 个模型没有被删掉，也没有压缩成几句简介。第一次系统学习模型时，请先打开 [逐代码教材深入版：阅读顺序与公共基础](02_文档/十二模型逐代码教材深入版_20260805/00_阅读顺序与公共基础.md)，再读 [参数与符号总词典](02_文档/十二模型逐代码教材深入版_20260805/00A_参数与符号总词典.md)，最后进入对应模型章节。深入版为每个模型提供整体流程、核心模块、`128×128` 张量尺寸和参数条件流四张图。
+这份 README 面向第一次接触项目的人，从“相机拍到什么”一直讲到“怎样训练、验证和整片推理”。12 个模型没有被删掉，也没有压缩成几句简介。第一次系统学习模型时，请先打开 [当前版教材：阅读顺序与公共基础](02_文档/十二模型逐代码教材_当前版/00_阅读顺序与公共基础.md)，再读 [参数与符号总词典](02_文档/十二模型逐代码教材_当前版/00A_参数与符号总词典.md)，最后进入对应模型章节。想弄清损失分母、掩膜和正式排名时，直接打开 [损失与评估指标完整讲解](02_文档/十二模型逐代码教材_当前版/00B_损失与评估指标完整讲解.md)。
 
 旧 Full 冻结版和第一次逐代码审校版继续原样保留，分别作为历史讲解证据和历史勘误证据。图片、文字与实现发生冲突时，以 `01_代码/decoder_v3/models` 当前冻结源码为最终依据。
 
@@ -253,15 +253,29 @@ $$
 
 ### 9.1 最小范数物理初值
 
-一个常见初值是
+当前代码的算子尺度为
+
+$$
+s=
+\frac{X_{\mathrm{ref}}\Phi_{\mathrm{ref}}\Delta\lambda}
+{Y_{\mathrm{ref}}}.
+$$
+
+`physical_initial()` 逐像素计算
 
 $$
 X_0=
-\frac{A_\Phi^{\mathsf T}(Y)}
-{s^2\sum_{\lambda=1}^{121}\Phi_\lambda^2+\varepsilon}.
+\frac{
+Y\odot\Phi_{\mathrm{cal}}
+}{
+s\max\left(
+\sum_{\lambda=1}^{121}\Phi_{\mathrm{cal},\lambda}^{2},
+10^{-12}
+\right)
+}.
 $$
 
-它只是满足当前测量的一种低范数分配，不是真值。
+代码先对响应平方和执行 `clamp_min(1e-12)`，不是在整个分母末尾普通地加一个 $\varepsilon$。这个下限只用于避免除零，不是可训练参数。$X_0$ 只是满足当前测量的一种低范数分配，不是真值。
 
 ### 9.2 测量残差
 
@@ -481,7 +495,8 @@ $$
 | [旧 Full 冻结版](02_文档/十二模型完整讲解_Full冻结版_20260804.md) | 保存 2026-08-04 的初始讲解和旧图 | 否，仅作历史证据 |
 | [逐代码审校版](02_文档/十二模型逐代码完整讲解_审校版_20260804.md) | 保存第一次 `forward()` 审校和旧图勘误 | 否，作为历史审校证据 |
 | [逐代码教材版](02_文档/十二模型逐代码教材版_20260804/00_阅读顺序与公共基础.md) | 保存第一次拆分成独立章节和三层图的教材 | 否，作为历史教材证据 |
-| [逐代码教材深入版](02_文档/十二模型逐代码教材深入版_20260805/00_阅读顺序与公共基础.md) | 逐参数、逐公式、逐张量讲解和四层图 | 是，当前默认教学入口 |
+| 2026-08-05 深入版 | 保存建立参数流讲解时的日期版本 | 否，作为历史教材证据 |
+| [逐代码教材当前版](02_文档/十二模型逐代码教材_当前版/00_阅读顺序与公共基础.md) | 持续修订的逐参数、逐公式、逐张量讲解和四层图 | 是，当前默认教学入口 |
 | `01_代码/decoder_v3/models` 当前冻结源码 | 判断模块、计算顺序和张量关系 | 是，最终技术依据 |
 
 旧图中存在已经确认的错误，不能脱离审校文字单独引用。第一次学习先读教材版，需要追溯第一次勘误时再读审校版；发生冲突时，以当前冻结源码为最终依据。
@@ -490,47 +505,187 @@ $$
 
 ## 19. 统一损失为什么不只用 RMSE
 
-当前方案 B 有七项损失，并使用冻结参考值归一化：
+当前方案 B 有七项公共损失。先定义 Charbonnier：
 
 $$
-\mathcal L=
-0.40\mathcal L_{\mathrm{amplitude}}
-+0.20\mathcal L_{\mathrm{shape}}
-+0.15\mathcal L_{\mathrm{measurement}}
-+0.10\mathcal L_{\mathrm{spectral\ gradient}}
-+0.05\mathcal L_{\mathrm{spatial\ gradient}}
-+0.05\mathcal L_{\mathrm{dark}}
-+0.05\mathcal L_{\mathrm{phase}}.
+\rho(E)
+=
+\frac{1}{N}\sum_i\sqrt{E_i^2+10^{-6}}.
+$$
+
+每一项先计算原始值，再除以固定 loss bank 的参考值：
+
+$$
+\widetilde{\mathcal L}_k
+=
+\frac{\mathcal L_k^{\mathrm{raw}}}{r_k+10^{-8}}.
+$$
+
+参考值不是模型参数，其生成规则为：
+
+$$
+r_k
+=
+\max\left(
+Q_{0.50,k},
+0.1Q_{0.90,k},
+10^{-8}
+\right).
+$$
+
+因此当前总式是：
+
+$$
+\begin{aligned}
+\mathcal L_{\mathrm{core}}
+={}&0.40\widetilde{\mathcal L}_{\mathrm{amplitude}}
++0.20\widetilde{\mathcal L}_{\mathrm{shape}}
++0.15\widetilde{\mathcal L}_{\mathrm{measurement}}\\
+&+0.10\widetilde{\mathcal L}_{\mathrm{spectral\ gradient}}
++0.05\widetilde{\mathcal L}_{\mathrm{spatial\ gradient}}
++0.05\widetilde{\mathcal L}_{\mathrm{dark}}
++0.05\widetilde{\mathcal L}_{\mathrm{phase}}.
+\end{aligned}
 $$
 
 ### 19.1 amplitude
 
-用 Charbonnier 误差约束总体数值，作用类似平滑的绝对误差。
+$$
+\mathcal L_{\mathrm{amplitude}}^{\mathrm{raw}}
+=\rho(\widehat X-X).
+$$
+
+它是平滑绝对误差，不是 RMSE。
 
 ### 19.2 shape
 
-用光谱余弦角约束材料光谱形状。过暗像素会被阈值屏蔽，避免角度因接近零而不稳定。
+真值光谱均方根能量不低于 $0.01$ 的像素才进入 shape：
+
+$$
+m_{b,h,w}
+=
+\mathbf 1\left[
+\sqrt{\frac{1}{121}\sum_\lambda X_{b,\lambda,h,w}^{2}}
+\ge0.01
+\right].
+$$
+
+$$
+\mathcal L_{\mathrm{shape}}^{\mathrm{raw}}
+=
+\operatorname{mean}_{m=1}
+\left[
+1-
+\frac{\widehat X\cdot X}
+{\max(\|\widehat X\|_2\|X\|_2,10^{-8})}
+\right].
+$$
 
 ### 19.3 measurement
 
 把预测重新送入同一固定响应：
 
 $$
-\mathcal L_{\mathrm{measurement}}
+\mathcal L_{\mathrm{measurement}}^{\mathrm{raw}}
 =\rho\!\left(A_\Phi(\widehat X)-Y\right).
 $$
 
 ### 19.4 spectral gradient 与 spatial gradient
 
-分别约束相邻波长差分和相邻空间像素差分，减少光谱锯齿和空间过度平滑。
+$$
+\mathcal L_{\mathrm{spectral\ gradient}}^{\mathrm{raw}}
+=
+\rho(\Delta_\lambda\widehat X-\Delta_\lambda X),
+$$
+
+$$
+\mathcal L_{\mathrm{spatial\ gradient}}^{\mathrm{raw}}
+=
+\frac{1}{2}
+\left[
+\rho(\Delta_x\widehat X-\Delta_xX)
++
+\rho(\Delta_y\widehat X-\Delta_yX)
+\right].
+$$
 
 ### 19.5 dark
 
-单独关注最低能量四分位像素，避免总体平均掩盖暗区错误。
+先计算真值像素的光谱均方根能量，并对每个样本单独取第 25 百分位：
+
+$$
+e_{b,h,w}
+=
+\sqrt{
+\frac{1}{121}
+\sum_{\lambda=1}^{121}
+X_{b,\lambda,h,w}^{2}
+},
+\qquad
+\tau_b=Q_{0.25}\left(\{e_{b,h,w}\}_{h,w}\right).
+$$
+
+$$
+d_{b,h,w}=\mathbf 1[e_{b,h,w}\le\tau_b],
+$$
+
+$$
+\mathcal L_{\mathrm{dark}}^{\mathrm{raw}}
+=
+\rho\left((\widehat X-X)\big|_{d=1}\right).
+$$
 
 ### 19.6 phase
 
-分别统计 $4\times4$ 的 16 个物理相位，并且先逐波段取绝对误差，防止不同波段正负抵消。
+令 $\mu_{b,\lambda,r,c}$ 是误差在 $h\equiv r\pmod4$、$w\equiv c\pmod4$ 位置的空间均值，则：
+
+$$
+\mathcal L_{\mathrm{phase}}^{\mathrm{raw}}
+=
+\operatorname{mean}_{b,\lambda,r,c}
+\left|
+\mu_{b,\lambda,r,c}
+-
+\frac{1}{16}\sum_{r,c}\mu_{b,\lambda,r,c}
+\right|.
+$$
+
+不同波段不会在取绝对值之前互相抵消。
+
+### 19.7 三种模型专用附加损失
+
+HerosNet 读取 Python 下标 5、6，也就是第 6、7 阶段输出：
+
+$$
+\mathcal L_{\mathrm{Heros,aux}}
+=
+0.5\frac{\rho(X_6-X)}{r_{\mathrm{amplitude}}}
++0.5\frac{\rho(X_7-X)}{r_{\mathrm{amplitude}}}.
+$$
+
+LADE-DUN 只在 reconstruction 阶段增加 RMS-normalized latent alignment；真值 latent 在进入该式前已经 `detach()`：
+
+$$
+\mathcal L_{\mathrm{latent}}
+=
+\frac{
+\rho\left(
+\operatorname{RMSNorm}(Z_{\mathrm{pred}})
+-
+\operatorname{RMSNorm}(Z_{\mathrm{truth}})
+\right)
+}{r_{\mathrm{latent}}}.
+$$
+
+CPG-RDLUF 读取九阶段平均的受限响应修正规则项：
+
+$$
+\mathcal L_{\mathrm{CPG}}
+=
+0.01\mathcal R_{\mathrm{correction}}.
+$$
+
+七项损失的张量形状、当前参考值、三个附加项和数值例子见 [损失与评估指标完整讲解](02_文档/十二模型逐代码教材_当前版/00B_损失与评估指标完整讲解.md)。
 
 ## 20. 指标和综合排名怎样看
 
@@ -541,16 +696,28 @@ $$
 - dark RMSE：暗区误差。
 - highest-error quartile RMSE：最差四分之一像素误差。
 - spectral/spatial gradient RMSE：光谱和空间差分误差。
+- stabilized MRAE、phase absolute error 和 measurement residual：诊断误差。
 - period energy：错误在 K16 周期频率上的绝对能量和比例。
 
-综合分数使用冻结物理初值作为归一化参考：
+只有 RMSE、SAM、dark RMSE 和 period absolute energy 进入排名。对单个噪声档 $n$，每项先除以同一批案例的物理初值指标：
 
 $$
-J=0.50\,\widetilde{\mathrm{RMSE}}
-+0.20\,\widetilde{\mathrm{SAM}}
-+0.15\,\widetilde{\mathrm{RMSE}}_{\mathrm{dark}}
-+0.15\,\widetilde E_{\mathrm{period}}.
+J_n
+=0.50\frac{\overline{\mathrm{RMSE}}_n}{\overline{\mathrm{RMSE}}_{0,n}}
++0.20\frac{\overline{\mathrm{SAM}}_n}{\overline{\mathrm{SAM}}_{0,n}}
++0.15\frac{\overline{\mathrm{RMSE}}_{\mathrm{dark},n}}{\overline{\mathrm{RMSE}}_{\mathrm{dark},0,n}}
++0.15\frac{\overline E_{\mathrm{period},n}}{\overline E_{\mathrm{period},0,n}}.
 $$
+
+最终顶层分数不是把三个噪声档混在一起只算一次：
+
+$$
+J_{\mathrm{final}}
+=
+\frac{J_{\mathrm{no\ noise}}+J_{40000}+J_{10000}}{3}.
+$$
+
+完整公式、掩膜、单位、JSON 字段和“是否参与排名”见 [损失与评估指标完整讲解](02_文档/十二模型逐代码教材_当前版/00B_损失与评估指标完整讲解.md)。
 
 PSNR 和 SSIM 是常见图像指标：PSNR 依赖明确峰值，SSIM 更偏空间结构。当前 `objectives.py` 没有把它们注册为正式排名指标，因此 README 只解释概念，不伪装成当前已经输出的结果。
 
@@ -680,10 +847,12 @@ decoder_workflow_v3_clean
 │  ├─ 模型与讲解冻结清单_小白源码版_20260804.json
 │  ├─ 模型与讲解冻结清单_逐代码审校版_20260804.json
 │  ├─ 模型与讲解冻结清单_逐代码教材版_20260804.json
-│  └─ 模型与讲解冻结清单_逐代码教材深入版_20260805.json
+│  ├─ 模型与讲解冻结清单_逐代码教材深入版_20260805.json  历史版本证据
+│  └─ 活动文档完整性规则.json                 当前教材的语义检查规则，不记录内容哈希
 ├─ 02_文档
 │  ├─ 00_先看这里_文档总导航.md          文档很多时从这里开始
-│  ├─ 十二模型逐代码教材深入版_20260805  当前默认教学入口，含 14 份教材
+│  ├─ 十二模型逐代码教材_当前版          当前默认教学入口，含 15 份教材
+│  ├─ 十二模型逐代码教材深入版_20260805  历史深入版证据，含 14 份教材
 │  ├─ 十二模型逐代码教材版_20260804      历史教材证据，含 13 份教材
 │  ├─ 十二模型完整讲解_Full冻结版_20260804.md       历史证据，日常不用读
 │  ├─ 十二模型逐代码完整讲解_审校版_20260804.md      历史勘误证据，日常不用读
@@ -692,7 +861,8 @@ decoder_workflow_v3_clean
    ├─ 十二模型_Full冻结版_20260804       旧图，仅作历史证据
    ├─ 十二模型_逐代码审校版_20260804    第一次审校图，仅作历史审校证据
    ├─ 十二模型_逐代码教材版_20260804    历史 36 张 PNG 和 36 个可编辑 drawio
-   └─ 十二模型_逐代码教材深入版_20260805 当前 48 张 PNG 和 48 个可编辑 drawio
+   ├─ 十二模型_逐代码教材深入版_20260805 历史 48 张 PNG 和 48 个可编辑 drawio
+   └─ 十二模型_逐代码教材_当前版         当前 48 张 PNG 和 48 个可编辑 drawio
 ```
 
 小白阅读内部代码的顺序是：先看 `protocol.py` 理解相机，再看 `data.py` 理解样本，再看 `experiment.py` 理解设置怎样变成 DataLoader，然后看 `objectives.py`、`training.py`、`evaluation.py`，最后进入 `models` 阅读具体网络。只有确实要改变成像物理时，才修改 `protocol.py`。
