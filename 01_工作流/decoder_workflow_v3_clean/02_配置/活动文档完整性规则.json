@@ -1,6 +1,8 @@
 {
-  "schema_version": 1,
-  "statement": "活动教材持续修订，不做内容哈希冻结；模型源码、固定标定和 checkpoint 合同继续冻结。",
+  "schema_version": 2,
+  "statement": "只维护一套当前教材；模型源码、固定标定和 checkpoint 合同继续冻结，教学文档与图片持续修订。",
+  "obsidian_vault_root_marker": ".obsidian",
+  "obsidian_resource_prefix": "01_工作流/decoder_workflow_v3_clean/03_资源/十二模型_逐代码教材_当前版/",
   "active_document_root": "02_文档/十二模型逐代码教材_当前版",
   "active_resource_root": "03_资源/十二模型_逐代码教材_当前版",
   "documents": [
@@ -142,15 +144,15 @@
     "evaluation.py::_ranking_payload",
     "evaluation.py::evaluate_bank"
   ],
-  "historical_evidence": [
-    "02_文档/十二模型完整讲解_Full冻结版_20260804.md",
-    "02_文档/十二模型逐代码完整讲解_审校版_20260804.md",
-    "02_文档/十二模型逐代码教材版_20260804/00_阅读顺序与公共基础.md",
-    "02_文档/十二模型逐代码教材深入版_20260805/00_阅读顺序与公共基础.md",
-    "02_配置/模型与讲解冻结清单_20260804.json",
-    "02_配置/模型与讲解冻结清单_小白源码版_20260804.json",
-    "02_配置/模型与讲解冻结清单_逐代码审校版_20260804.json",
-    "02_配置/模型与讲解冻结清单_逐代码教材版_20260804.json",
-    "02_配置/模型与讲解冻结清单_逐代码教材深入版_20260805.json"
+  "forbidden_active_phrases": [
+    "旧图",
+    "旧版",
+    "上一版",
+    "勘误",
+    "历史证据",
+    "逐代码审校版",
+    "Full 冻结版",
+    "20260804",
+    "20260805"
   ]
 }

@@ -60,7 +60,7 @@ from decoder_v3.protocol import (  # noqa: E402
 )
 
 
-FREEZE_MANIFEST = PROJECT_ROOT / "02_配置" / "模型与讲解冻结清单_逐代码教材深入版_20260805.json"
+MODEL_CONTRACT = PROJECT_ROOT / "02_配置" / "模型源码与接口冻结合同.json"
 ACTIVE_DOCUMENT_RULES = PROJECT_ROOT / "02_配置" / "活动文档完整性规则.json"
 MODEL_REFERENCE = PROJECT_ROOT / "02_配置" / "model_reference.json"
 NUMERICAL_BASELINE = PROJECT_ROOT / "02_配置" / "重构前模型数值基线_20260804.json"
@@ -146,21 +146,72 @@ def check_formula_delimiters(path: Path, text: str) -> int:
     return formulas
 
 
-def check_local_links(path: Path, text: str) -> int:
-    """确认 Markdown 中的本地文档和图片链接都能解析到真实文件。"""
+def find_obsidian_vault_root(start: Path, marker: str) -> Path:
+    """寻找 Obsidian vault；干净 Git worktree 用仓库根目录模拟相同内部路径。"""
+
+    for candidate in (start, *start.parents):
+        if (candidate / marker).is_dir():
+            return candidate
+    repository_root = start.parents[1]
+    require((repository_root / "01_工作流" / "decoder_workflow_v3_clean").is_dir(), f"无法确定 vault 或仓库根目录：{start}")
+    return repository_root
+
+
+def markdown_heading_ids(text: str) -> set[str]:
+    """生成当前文档标题的稳定锚点，用于发现存在文件但章节不存在的链接。"""
+
+    identifiers: set[str] = set()
+    for match in re.finditer(r"^#{1,6}\s+(.+?)\s*$", markdown_without_code(text), flags=re.MULTILINE):
+        heading = re.sub(r"[*_~`]", "", match.group(1)).strip().lower()
+        heading = re.sub(r"[^\w\-\s]", "", heading, flags=re.UNICODE)
+        identifiers.add(re.sub(r"[\s\-]+", "-", heading).strip("-"))
+    return identifiers
+
+
+def require_link_target(source: Path, target: Path, fragment: str, raw_target: str) -> None:
+    """检查链接文件和可选章节锚点。"""
+
+    require(target.exists(), f"本地链接失效：{source} -> {raw_target}")
+    if not fragment:
+        return
+    require(target.is_file() and target.suffix.lower() == ".md", f"带章节锚点的链接必须指向 Markdown 文件：{source} -> {raw_target}")
+    target_text = target.read_text(encoding="utf-8-sig")
+    require(fragment.lower() in markdown_heading_ids(target_text), f"Markdown 章节锚点失效：{source} -> {raw_target}")
+
+
+def check_local_links(path: Path, text: str, vault_root: Path) -> tuple[int, list[str]]:
+    """检查普通 Markdown 链接和 Obsidian Wiki 链接，并返回图片嵌入。"""
 
     checked = 0
-    for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", markdown_without_code(text)):
+    prose = markdown_without_code(text)
+    for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", prose):
         raw_target = match.group(1).strip().strip("<>")
         if " " in raw_target and not raw_target.startswith(("http://", "https://")):
             raw_target = raw_target.split(" ", maxsplit=1)[0]
         if not raw_target or raw_target.startswith(("#", "http://", "https://", "mailto:")):
             continue
-        relative_target = unquote(raw_target.split("#", maxsplit=1)[0])
+        target_text, _, fragment = raw_target.partition("#")
+        relative_target = unquote(target_text)
         target = (path.parent / relative_target).resolve()
-        require(target.exists(), f"本地链接失效：{path} -> {raw_target}")
+        require_link_target(path, target, fragment, raw_target)
         checked += 1
-    return checked
+
+    image_embeds: list[str] = []
+    for match in re.finditer(r"(!?)\[\[([^\]]+)\]\]", prose):
+        is_embed = bool(match.group(1))
+        raw_target = match.group(2).strip()
+        target_with_fragment = raw_target.split("|", maxsplit=1)[0].strip()
+        target_text, _, fragment = target_with_fragment.partition("#")
+        target_text = unquote(target_text).replace("\\", "/")
+        target = (vault_root / target_text).resolve()
+        if not target.suffix:
+            target = target.with_suffix(".md")
+        require(target.is_relative_to(vault_root), f"Obsidian 链接越出 vault：{path} -> {raw_target}")
+        require_link_target(path, target, fragment, raw_target)
+        if is_embed:
+            image_embeds.append(target_text)
+        checked += 1
+    return checked, image_embeds
 
 
 def check_source_anchor(anchor: str) -> None:
@@ -180,23 +231,19 @@ def check_source_anchor(anchor: str) -> None:
         require(f"def {method_name}(" in source_text, f"源码依据方法不存在：{anchor}")
 
 
-def check_frozen_files(freeze: dict, rules: dict) -> None:
-    """严格检查模型源码；对活动教材做语义检查，对历史证据只检查存在性。"""
-    print("[2/5] 检查冻结模型源码、历史证据和活动教材")
+def check_frozen_files(contract: dict, rules: dict) -> None:
+    """严格检查模型源码合同，并对唯一的当前教材执行语义检查。"""
+    print("[2/5] 检查冻结模型源码合同和当前活动教材")
 
-    # 模型源码合同仍来自“小白源码版”清单。审校文档升级不能改变这些哈希。
-    for relative_name, expected_hash in freeze["model_source_sha256"].items():
+    for relative_name, expected_hash in contract["model_source_sha256"].items():
         path = PROJECT_ROOT / relative_name
         require(path.is_file(), f"缺少冻结模型源码：{path}")
         observed_hash = sha256_file(path)
         require(observed_hash == expected_hash, f"模型源码已变化：{relative_name}\n期望：{expected_hash}\n实际：{observed_hash}")
 
-    for relative_name in rules["historical_evidence"]:
-        path = PROJECT_ROOT / relative_name
-        require(path.exists(), f"缺少历史证据：{path}")
-
     document_root = PROJECT_ROOT / rules["active_document_root"]
     resource_root = PROJECT_ROOT / rules["active_resource_root"]
+    vault_root = find_obsidian_vault_root(PROJECT_ROOT, rules["obsidian_vault_root_marker"])
     require(len(rules["documents"]) == 15, "活动教材必须恰好包含 15 份 Markdown")
     active_paths = [document_root / name for name in rules["documents"]]
     require(all(path.is_file() for path in active_paths), "活动教材文件清单不完整")
@@ -210,8 +257,11 @@ def check_frozen_files(freeze: dict, rules: dict) -> None:
         require(not illegal, f"活动教材含非法控制字符：{path}，码点 {illegal}")
         match = forbidden.search(text)
         require(match is None, f"活动教材含模板占位或损坏文本：{path} -> {match.group(0) if match else ''}")
+        for phrase in rules["forbidden_active_phrases"]:
+            require(phrase not in text, f"当前教材仍含历史阅读干扰“{phrase}”：{path}")
         formula_count += check_formula_delimiters(path, text)
-        link_count += check_local_links(path, text)
+        checked_links, _ = check_local_links(path, text, vault_root)
+        link_count += checked_links
 
     for path in (PROJECT_ROOT / "README.md", PROJECT_ROOT / "02_文档" / "00_先看这里_文档总导航.md"):
         require(path.is_file(), f"缺少活动导航：{path}")
@@ -219,7 +269,8 @@ def check_frozen_files(freeze: dict, rules: dict) -> None:
         illegal = sorted({ord(character) for character in text if ord(character) < 32 and character not in "\r\n"})
         require(not illegal, f"活动导航含非法控制字符：{path}，码点 {illegal}")
         formula_count += check_formula_delimiters(path, text)
-        link_count += check_local_links(path, text)
+        checked_links, _ = check_local_links(path, text, vault_root)
+        link_count += checked_links
 
     loss_document = document_root / "00B_损失与评估指标完整讲解.md"
     loss_text = loss_document.read_text(encoding="utf-8-sig")
@@ -230,7 +281,7 @@ def check_frozen_files(freeze: dict, rules: dict) -> None:
     for required in ("J_{\\mathrm{final}}", "J_{\\mathrm{no\\ noise}}", "J_{40000}", "J_{10000}"):
         require(required in loss_text, f"00B 缺少三噪声档等权排名公式：{required}")
 
-    require(set(rules["model_documents"]) == set(freeze["model_order"]), "活动规则没有覆盖冻结的 12 个模型")
+    require(set(rules["model_documents"]) == set(contract["model_order"]), "活动规则没有覆盖冻结的 12 个模型")
     for model_name, model_rule in rules["model_documents"].items():
         document = document_root / model_rule["file"]
         text = document.read_text(encoding="utf-8-sig")
@@ -250,6 +301,14 @@ def check_frozen_files(freeze: dict, rules: dict) -> None:
         for anchor in model_rule["required_anchors"]:
             require(anchor in text, f"{model_name} 教材缺少源码锚点：{anchor}")
             check_source_anchor(anchor)
+
+        _, image_embeds = check_local_links(document, text, vault_root)
+        expected_embeds = {
+            f"{rules['obsidian_resource_prefix']}{model_rule['asset_prefix']}_{layer}_{suffix}.png"
+            for layer, suffix in rules["figure_layers"].items()
+        }
+        require(set(image_embeds) == expected_embeds, f"{model_name} 必须只嵌入本模型的 4 张当前图")
+        require(len(image_embeds) == 4, f"{model_name} 的图片嵌入数量必须为 4，实际为 {len(image_embeds)}")
 
         for layer, suffix in rules["figure_layers"].items():
             stem = f"{model_rule['asset_prefix']}_{layer}_{suffix}"
@@ -272,7 +331,7 @@ def check_frozen_files(freeze: dict, rules: dict) -> None:
 
 
 def check_models(
-    freeze: dict,
+    contract: dict,
     measurement: torch.Tensor,
     response: torch.Tensor,
     metadata: SystemMetadata,
@@ -281,14 +340,14 @@ def check_models(
     print("[4/5] 检查 12 个模型的参数量和状态结构")
     reference = json.loads(MODEL_REFERENCE.read_text(encoding="utf-8"))
     numerical = json.loads(NUMERICAL_BASELINE.read_text(encoding="utf-8"))["models"]
-    require(list(MODEL_BUILDERS) == freeze["model_order"], "模型注册顺序与冻结清单不一致")
+    require(list(MODEL_BUILDERS) == contract["model_order"], "模型注册顺序与冻结合同不一致")
 
     print("[5/5] 使用固定响应块逐个执行前向和反向")
     for index, name in enumerate(MODEL_BUILDERS, start=1):
         torch.manual_seed(20260804)
         model = build_model(name).cpu().train()
         expected = reference[name]
-        frozen = freeze["models"][name]
+        frozen = contract["models"][name]
         parameters = count_parameters(model)
         state_items = len(model.state_dict())
         schema_hash = state_schema_sha256(model)
@@ -326,15 +385,15 @@ def check_models(
 
 
 def main() -> None:
-    print("[1/5] 读取冻结清单和实验配置")
-    require(FREEZE_MANIFEST.is_file(), f"缺少冻结清单：{FREEZE_MANIFEST}")
+    print("[1/5] 读取模型冻结合同、活动文档规则和实验配置")
+    require(MODEL_CONTRACT.is_file(), f"缺少模型冻结合同：{MODEL_CONTRACT}")
     require(ACTIVE_DOCUMENT_RULES.is_file(), f"缺少活动文档规则：{ACTIVE_DOCUMENT_RULES}")
-    freeze = json.loads(FREEZE_MANIFEST.read_text(encoding="utf-8"))
+    contract = json.loads(MODEL_CONTRACT.read_text(encoding="utf-8"))
     rules = json.loads(ACTIVE_DOCUMENT_RULES.read_text(encoding="utf-8"))
     experiment = load_user_settings().experiment_dict()
     require((experiment["chip_height"], experiment["chip_width"]) == (512, 512), "芯片尺寸必须是 512x512")
 
-    check_frozen_files(freeze, rules)
+    check_frozen_files(contract, rules)
 
     print("[3/5] 加载固定标定 release，并用真实响应块生成 measurement")
     release_path = Path(experiment["calibration_release"]).resolve()
@@ -347,7 +406,7 @@ def main() -> None:
         "不要手动创建只有 manifest 的半成品目录。",
     )
     release = load_calibration_release(release_path)
-    require(release.release_hash == freeze["calibration_manifest_sha256"], "标定 release hash 与冻结清单不一致")
+    require(release.release_hash == contract["calibration_manifest_sha256"], "标定 release hash 与冻结合同不一致")
 
     # 使用 release 左上角的 16x16 真实响应块，避免用纯随机响应掩盖接口错误。
     response = torch.from_numpy(release.response[:, :16, :16].copy()).unsqueeze(0)
@@ -368,7 +427,7 @@ def main() -> None:
     require(measurement.shape == (1, 1, 16, 16), f"measurement 形状错误：{list(measurement.shape)}")
     require(bool(torch.isfinite(measurement).all()), "measurement 含 NaN 或 Inf")
 
-    check_models(freeze, measurement, response, metadata)
+    check_models(contract, measurement, response, metadata)
 
     print("\nV3 Clean 完整性检查全部通过。")
     print("输入合同：Y [B,1,H,W]，Phi_cal [B,121,H,W]")

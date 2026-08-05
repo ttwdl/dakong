@@ -81,19 +81,19 @@ $Y$ 与 $\Phi_{\mathrm{cal}}$ 是并列输入。只有在调用 `physical_initia
 
 ## 8. 整体流程图
 
-![Pixel-Calibrated-Full 整体流程](../../03_资源/十二模型_逐代码教材_当前版/10_Pixel-Calibrated-Full_1_整体流程.png)
+![[01_工作流/decoder_workflow_v3_clean/03_资源/十二模型_逐代码教材_当前版/10_Pixel-Calibrated-Full_1_整体流程.png]]
 
 实线是实际张量流，虚线是条件输入，点划线是跨阶段记忆。图中的“固定响应”从始至终指向同一 calibration release。
 
 ## 9. 核心模块展开图
 
-![Pixel-Calibrated-Full 核心模块](../../03_资源/十二模型_逐代码教材_当前版/10_Pixel-Calibrated-Full_2_核心模块.png)
+![[01_工作流/decoder_workflow_v3_clean/03_资源/十二模型_逐代码教材_当前版/10_Pixel-Calibrated-Full_2_核心模块.png]]
 
 这一张图只展开该模型最有辨识度的模块。它不会把每一个卷积都画成框，但所有保留的框都能映射到 `pixel_calibrated.py` 中的类、方法或明确张量操作。
 
 ## 10. 128×128 张量尺寸与阶段关系
 
-![Pixel-Calibrated-Full 张量尺寸](../../03_资源/十二模型_逐代码教材_当前版/10_Pixel-Calibrated-Full_3_张量尺寸.png)
+![[01_工作流/decoder_workflow_v3_clean/03_资源/十二模型_逐代码教材_当前版/10_Pixel-Calibrated-Full_3_张量尺寸.png]]
 
 尺寸图默认 $B$ 保持不变，训练块为 $H=W=128$。如果配置改变 patch size，通道数和模块数量不随之改变，空间尺寸按相同下采样比例变化。
 
@@ -126,11 +126,7 @@ $$
 
 九组 FiLM 是九个空间尺度位置的条件调制，不是九个物理数据更新阶段。
 
-## 12. 现有逐代码审校事实完整迁移
-
-下面内容来自上一版逐代码审校文档，并已统一改成多段模型直觉。保留它是为了让旧图勘误、尺寸事实和输出合同不因拆分文档而丢失。
-
-![Pixel-Calibrated 当前代码准确图](../../03_资源/十二模型_逐代码审校版_20260804/10_Pixel-Calibrated-Full.png)
+## 12. 当前代码关键事实
 
 ### 直觉与小例子
 
@@ -195,19 +191,15 @@ cube = initial + output(x)
 
 一般尺寸和 `128×128` 实例与上一节 Residual U-Net 完全对应：瓶颈明确位于 `[B,1024,H/16,W/16]`，也就是 `[B,1024,8,8]`；解码完整经过 512、256、128、64 四个尺度。
 
-### 输出和旧图直接错误
+### 输出和当前结构边界
 
 本模型没有 `stage_outputs`。`diagnostics["film_levels"]` 为 9，只是报告 FiLM 位置数量。训练和推理没有两套不同的主链。
 
-[打开旧冻结图](../../03_资源/十二模型_Full冻结版_20260804/10_Pixel-Calibrated-Full.png)
-
-旧图有三类直接错误：
-
 1. $Y$ 与 $\Phi_{\mathrm{cal}}$ 应共同进入 `physical_initial()`，不是串联地产生彼此。
-2. 瓶颈是 $H/16\times W/16$，不是 $H/8\times W/8$。
-3. 解码器不能省略 256 和 128 通道两个尺度。
+2. 瓶颈位于 $H/16\times W/16$。
+3. 解码器完整经过 512、256、128、64 通道四个尺度。
 
-此外，图里的九个 FiLM 绝不能解释成九个展开阶段。修改 FiLM 数量、顺序、`response_pyramid` 属性名或通道都会破坏 checkpoint。
+九个 FiLM 表示九个特征调制位置，不是九个展开阶段。修改 FiLM 数量、顺序、`response_pyramid` 属性名或通道都会破坏 checkpoint。
 
 ---
 
@@ -372,7 +364,7 @@ checkpoint 按参数键名和形状恢复。修改 `self` 属性名、把一个 
 
 ## 26. 第四张参数与条件流图怎样读
 
-![参数与条件流](../../03_资源/十二模型_逐代码教材_当前版/10_Pixel-Calibrated-Full_4_参数与条件流.png)
+![[01_工作流/decoder_workflow_v3_clean/03_资源/十二模型_逐代码教材_当前版/10_Pixel-Calibrated-Full_4_参数与条件流.png]]
 
 从左向右依次读：来源、约束、有效量、进入的计算、输出或损失。橙色框是参数或条件，蓝色框是物理计算，紫色框是学习模块，绿色框是重建结果，灰色框说明 checkpoint 身份。虚线表示条件输入，不表示额外的主张量流。
 

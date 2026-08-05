@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "contract": "model_source_and_checkpoint_interface",
+  "protocol_identity": "K16_4x4_1px_121bands_fixed_512x512",
+  "calibration_manifest_sha256": "7f606e2eab98a9ab0881bdf14fbc3448ea1ea010f961eede8d89ca004e97d9e4",
+  "model_source_sha256": {
+    "01_代码/decoder_v3/models/__init__.py": "8faa8a8acd876849d726da0e162d8ae2004572779cbaa647076aa21ef564dc01",
+    "01_代码/decoder_v3/models/common.py": "d46d42e4745664662a5875424dcb30d8b5adcf87d9d55381300f2a7492382417",
+    "01_代码/decoder_v3/models/cpg_rdluf.py": "f6133b6ccaa92fe429dcf3ac24f50e9b7cfb443a1361a7eca3910e8713a4f18d",
+    "01_代码/decoder_v3/models/dauhst.py": "200b66b0efb4557aa4ccaf3fe853c27008fdf6484b95e3baea0dcb7430a785f1",
+    "01_代码/decoder_v3/models/dauhst_sa_121.py": "e36aae9eab1a34a01c4515cb0c5647e02148d8c19bfb780b53db452047b5df24",
+    "01_代码/decoder_v3/models/dauhst_sa_latent.py": "6c0a4a3ebd5bc8b4082452c11ed5732a59c5e42f1d8a1cdd2c78ede3180d3de7",
+    "01_代码/decoder_v3/models/herosnet.py": "80b15888f96bf73c0cd46233525875f811bfdf07c5e84ee89a882f483ae99546",
+    "01_代码/decoder_v3/models/lade_dun.py": "c14ebd323b264efc6bfaab1f70af10f1bda512c7b820fe8b82819a9c718d0880",
+    "01_代码/decoder_v3/models/maun.py": "41ce4fdbb13e9dc351ac6f23673dccff117cf1d9c7685fa036aa0d4f31c80130",
+    "01_代码/decoder_v3/models/pixel_calibrated.py": "0fbffae3c7771d690ee82c188aacd1f4e37250140f8a474439593c8095edca0b",
+    "01_代码/decoder_v3/models/rdluf.py": "f66776613765f5346e599b990c9656ea804800ee80d8364aad67305926394b30",
+    "01_代码/decoder_v3/models/registry.py": "f025fa9ccad65a615e50e5977de82713d33d35df430b7bf5a27a026f7ca6320a",
+    "01_代码/decoder_v3/models/residual_unet.py": "9c2d959b6092e8498a0247673d7f89384b2c3ef2b26d628f32f4ed1ae0b2121b",
+    "01_代码/decoder_v3/models/specat.py": "da3b952c47d2bd360c87c0855f3b3b219036f783db80765fd0e748e99d16149a",
+    "01_代码/decoder_v3/models/srnet.py": "92d83b0ff33752e66442b9b6ca2ce0de4b0b5e78023ef414fb2a6df7cefc9f3a"
+  },
+  "model_order": [
+    "dauhst_cal_full",
+    "rdluf_cal_full",
+    "maun_cal_full",
+    "herosnet_cal_full",
+    "cpg_rdluf_cal_full",
+    "lade_dun_cal_full",
+    "srnet_cal_full",
+    "specat_cal_full",
+    "residual_unet_cal_full",
+    "pixel_calibrated_full",
+    "dauhst_sa_latent_full",
+    "dauhst_sa_121_full"
+  ],
+  "models": {
+    "dauhst_cal_full": {"parameters": 11990931, "state_items": 602, "state_schema_sha256": "36c3ebaa44084664ab587aec13db55c29c96e0be53a95acd6762f6142ff9f14b", "stages": 9},
+    "rdluf_cal_full": {"parameters": 16455393, "state_items": 1656, "state_schema_sha256": "b090755afccca1c9ce068c845fb12139c15c1fb38190d7396f588a9c2dd64e7d", "stages": 9},
+    "maun_cal_full": {"parameters": 11283367, "state_items": 1368, "state_schema_sha256": "791100e445cd375525404aa07c111a837628a9ec73f72228deb82639af9b30ac", "stages": 19},
+    "herosnet_cal_full": {"parameters": 11514477, "state_items": 232, "state_schema_sha256": "66ae41ea43d86c014ef5b5fc15c203a3e08454f5ed49ac6bf0b5920bcddfacbb", "stages": 8},
+    "cpg_rdluf_cal_full": {"parameters": 18680355, "state_items": 1746, "state_schema_sha256": "801b50ec0d14686e38e9151f9ede532d857db3eda7f6c845f2cd58d9769f09aa", "stages": 9},
+    "lade_dun_cal_full": {"parameters": 18613235, "state_items": 1507, "state_schema_sha256": "630d572214b3326add2eb28b4db89962f19ba47c5ac045edaa1314b2ba012b94", "stages": 9},
+    "srnet_cal_full": {"parameters": 1915311, "state_items": 139, "state_schema_sha256": "b2fd9434d2ab435e81e82372dab0f52b27f9e847b991173e2b1dfc2a4e3c3062", "stages": 0},
+    "specat_cal_full": {"parameters": 1026366, "state_items": 169, "state_schema_sha256": "4a652bfea326c6acf0f5424febe724f5d0c581a7024bf1b46ec864174235e128", "stages": 0},
+    "residual_unet_cal_full": {"parameters": 20130489, "state_items": 158, "state_schema_sha256": "ab9ec49417a058c6fb12cb695b1d4fee86ae84d9216d69be66cc5ce176b9baec", "stages": 0},
+    "pixel_calibrated_full": {"parameters": 20848825, "state_items": 176, "state_schema_sha256": "d74184c441ecc951a217edbdce7bada258bde72f3e11d0a0726c9c485d670fc5", "stages": 0},
+    "dauhst_sa_latent_full": {"parameters": 12323229, "state_items": 764, "state_schema_sha256": "ca9bae8a82dde22535556f5fcaa8b9a57375aa47d38ad5f3d51873782111eb14", "stages": 9},
+    "dauhst_sa_121_full": {"parameters": 12153192, "state_items": 647, "state_schema_sha256": "be0f8e5f56c8f0ee637037850990299534d63b044089ff7e0dd652035176df9d", "stages": 9}
+  },
+  "numerical_baseline": "02_配置/重构前模型数值基线_20260804.json",
+  "statement": "模型源码、参数量、state_dict 结构和 checkpoint 合同严格冻结；活动教学文档与图片可持续修订，不参与内容哈希冻结。"
+}
