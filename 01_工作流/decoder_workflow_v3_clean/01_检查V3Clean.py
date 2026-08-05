@@ -18,6 +18,7 @@ import re
 import struct
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -231,6 +232,25 @@ def check_source_anchor(anchor: str) -> None:
         require(f"def {method_name}(" in source_text, f"源码依据方法不存在：{anchor}")
 
 
+def check_drawio_structure(path: Path) -> None:
+    """确认技术图是可编辑的原生节点与绑定连接器，不是整页位图。"""
+
+    try:
+        root = ET.fromstring(path.read_text(encoding="utf-8-sig"))
+    except ET.ParseError as error:
+        raise RuntimeError(f"draw.io XML 无法解析：{path} -> {error}") from error
+    cells = root.findall(".//mxCell")
+    vertices = {cell.get("id") for cell in cells if cell.get("vertex") == "1"}
+    edges = [cell for cell in cells if cell.get("edge") == "1"]
+    require(len(vertices) >= 5, f"技术图主节点过少：{path}")
+    require(edges, f"技术图没有原生连接器：{path}")
+    for edge in edges:
+        require(edge.get("source") in vertices and edge.get("target") in vertices, f"技术图存在未绑定连接器：{path} -> {edge.get('id')}")
+    xml_text = path.read_text(encoding="utf-8-sig")
+    require("shape=image" not in xml_text, f"技术图不能用整页位图冒充可编辑结构：{path}")
+    require(not re.search(r"(?<!\$)\$(?!\$)", xml_text), f"draw.io 公式禁止使用单美元分隔符：{path}")
+
+
 def check_frozen_files(contract: dict, rules: dict) -> None:
     """严格检查模型源码合同，并对唯一的当前教材执行语义检查。"""
     print("[2/5] 检查冻结模型源码合同和当前活动教材")
@@ -244,7 +264,7 @@ def check_frozen_files(contract: dict, rules: dict) -> None:
     document_root = PROJECT_ROOT / rules["active_document_root"]
     resource_root = PROJECT_ROOT / rules["active_resource_root"]
     vault_root = find_obsidian_vault_root(PROJECT_ROOT, rules["obsidian_vault_root_marker"])
-    require(len(rules["documents"]) == 15, "活动教材必须恰好包含 15 份 Markdown")
+    require(len(rules["documents"]) == 16, "活动教材必须恰好包含 16 份 Markdown")
     active_paths = [document_root / name for name in rules["documents"]]
     require(all(path.is_file() for path in active_paths), "活动教材文件清单不完整")
 
@@ -282,11 +302,16 @@ def check_frozen_files(contract: dict, rules: dict) -> None:
         require(required in loss_text, f"00B 缺少三噪声档等权排名公式：{required}")
 
     require(set(rules["model_documents"]) == set(contract["model_order"]), "活动规则没有覆盖冻结的 12 个模型")
+    long_paragraph_documents: dict[str, set[str]] = {}
     for model_name, model_rule in rules["model_documents"].items():
         document = document_root / model_rule["file"]
         text = document.read_text(encoding="utf-8-sig")
         for heading in rules["required_model_sections"]:
             require(heading in text, f"{model_name} 教材缺少必讲章节：{heading}")
+        for module_name in model_rule["required_module_cards"]:
+            require(re.search(rf"^###\s+\d+\.\s+{re.escape(module_name)}(?:：|:)", text, flags=re.MULTILINE) is not None, f"{model_name} 缺少独立模块卡：{module_name}")
+        for field in rules["required_module_card_fields"]:
+            require(field in text, f"{model_name} 模块卡缺少固定字段：{field}")
         require("normalized_core_loss" in text, f"{model_name} 没有说明公共七项损失入口")
         category = model_rule["update_category"]
         if category == "HQS 更新":
@@ -304,30 +329,53 @@ def check_frozen_files(contract: dict, rules: dict) -> None:
 
         _, image_embeds = check_local_links(document, text, vault_root)
         expected_embeds = {
-            f"{rules['obsidian_resource_prefix']}{model_rule['asset_prefix']}_{layer}_{suffix}.png"
-            for layer, suffix in rules["figure_layers"].items()
+            f"{rules['obsidian_resource_prefix']}{model_rule['asset_prefix']}_{figure}.png"
+            for figure in model_rule["figure_inventory"]
         }
-        require(set(image_embeds) == expected_embeds, f"{model_name} 必须只嵌入本模型的 4 张当前图")
-        require(len(image_embeds) == 4, f"{model_name} 的图片嵌入数量必须为 4，实际为 {len(image_embeds)}")
+        require(set(image_embeds) == expected_embeds, f"{model_name} 图片嵌入清单与活动规则不一致")
+        require(len(image_embeds) == len(expected_embeds), f"{model_name} 图片嵌入数量不一致")
 
-        for layer, suffix in rules["figure_layers"].items():
-            stem = f"{model_rule['asset_prefix']}_{layer}_{suffix}"
+        for figure in model_rule["figure_inventory"]:
+            stem = f"{model_rule['asset_prefix']}_{figure}"
             png_path = resource_root / f"{stem}.png"
-            drawio_path = resource_root / f"{stem}.drawio"
             require(png_path.is_file(), f"缺少活动教材 PNG：{png_path}")
-            require(drawio_path.is_file(), f"缺少活动教材 drawio：{drawio_path}")
             width, height = png_size(png_path)
-            require(width >= 2000 and height >= 1000, f"活动教材 PNG 分辨率过低：{png_path} -> {width}x{height}")
+            if not figure.startswith("0_"):
+                drawio_path = resource_root / f"{stem}.drawio"
+                require(drawio_path.is_file(), f"缺少活动教材 drawio：{drawio_path}")
+                check_drawio_structure(drawio_path)
+                require(width >= 2000 and height >= 1000, f"技术图 PNG 分辨率过低：{png_path} -> {width}x{height}")
+            else:
+                require(width >= 512 and height >= 512, f"概念图 PNG 分辨率过低：{png_path} -> {width}x{height}")
+        for figure, anchors in model_rule.get("technical_figure_sources", {}).items():
+            for anchor in anchors:
+                require(anchor in text, f"{model_name} 技术图对应源码锚点未写入教材：{anchor}")
+                check_source_anchor(anchor)
+        for paragraph in re.split(r"\n\s*\n", markdown_without_code(text)):
+            normalized = re.sub(r"\s+", " ", paragraph).strip()
+            allowed = any(
+                marker in normalized
+                for marker in rules.get("duplicate_paragraph_allow_contains", [])
+            )
+            if len(normalized) >= rules["duplicate_paragraph_min_chars"] and not allowed:
+                long_paragraph_documents.setdefault(normalized, set()).add(model_name)
 
-    expected_stems = {
-        f"{model_rule['asset_prefix']}_{layer}_{suffix}"
-        for model_rule in rules["model_documents"].values()
-        for layer, suffix in rules["figure_layers"].items()
+    repeated = {
+        paragraph: names
+        for paragraph, names in long_paragraph_documents.items()
+        if len(names) > rules["duplicate_paragraph_max_documents"]
     }
-    require(len(expected_stems) == 48, "活动教材图必须是 12 个模型乘 4 层")
-    require({path.stem for path in resource_root.glob("*.png")} == expected_stems, "活动 PNG 清单不是准确的 48 张")
-    require({path.stem for path in resource_root.glob("*.drawio")} == expected_stems, "活动 drawio 清单不是准确的 48 份")
-    print(f"  活动教材：15 份 Markdown，{formula_count} 个公式，{link_count} 个本地链接，48 组图片源文件")
+    require(not repeated, f"模型教材仍含跨文档模板化长段落：{next(iter(repeated.values())) if repeated else ''}")
+
+    expected_png_stems = {
+        f"{model_rule['asset_prefix']}_{figure}"
+        for model_rule in rules["model_documents"].values()
+        for figure in model_rule["figure_inventory"]
+    }
+    expected_drawio_stems = {stem for stem in expected_png_stems if not stem.endswith("_0_小白直觉")}
+    require({path.stem for path in resource_root.glob("*.png")} == expected_png_stems, "活动 PNG 清单不是按模型图册规则生成")
+    require({path.stem for path in resource_root.glob("*.drawio")} == expected_drawio_stems, "活动 drawio 清单不是按技术图规则生成")
+    print(f"  活动教材：16 份 Markdown，{formula_count} 个公式，{link_count} 个本地链接，{len(expected_drawio_stems)} 组技术图和 {len(expected_png_stems) - len(expected_drawio_stems)} 张概念图")
 
 
 def check_models(

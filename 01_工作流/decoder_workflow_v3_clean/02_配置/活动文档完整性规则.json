@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "statement": "只维护一套当前教材；模型源码、固定标定和 checkpoint 合同继续冻结，教学文档与图片持续修订。",
   "obsidian_vault_root_marker": ".obsidian",
   "obsidian_resource_prefix": "01_工作流/decoder_workflow_v3_clean/03_资源/十二模型_逐代码教材_当前版/",
@@ -9,6 +9,7 @@
     "00_阅读顺序与公共基础.md",
     "00A_参数与符号总词典.md",
     "00B_损失与评估指标完整讲解.md",
+    "00C_十二模型模块名词索引.md",
     "01_DAUHST-Cal-Full.md",
     "02_RDLUF-Cal-Full.md",
     "03_MAUN-Cal-Full.md",
@@ -22,87 +23,555 @@
     "11_DAUHST-SA-Latent-Full.md",
     "12_DAUHST-SA-121-Full.md"
   ],
-  "figure_layers": {
-    "1": "整体流程",
-    "2": "核心模块",
-    "3": "张量尺寸",
-    "4": "参数与条件流"
-  },
   "model_documents": {
     "dauhst_cal_full": {
       "file": "01_DAUHST-Cal-Full.md",
       "asset_prefix": "01_DAUHST-Cal-Full",
       "update_category": "HQS 更新",
-      "required_anchors": ["dauhst.py::FullDAUHST.forward", "dauhst.py::HyPaNet.forward", "protocol.py::hqs_data_update"]
+      "required_anchors": [
+        "dauhst.py::FullDAUHST.forward",
+        "dauhst.py::HyPaNet.forward",
+        "protocol.py::hqs_data_update"
+      ],
+      "required_module_cards": [
+        "HyPaNet",
+        "HQS",
+        "HSTPrior",
+        "HalfShuffleTransformerBlock"
+      ],
+      "figure_inventory": [
+        "1_总流程",
+        "2_HyPaNet逐层",
+        "3_HST三尺度与跳连",
+        "4_Half-Shuffle局部与非局部注意力",
+        "5_九阶段尺寸与共享关系",
+        "6_梯度与checkpoint身份"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "dauhst.py::FullDAUHST.forward"
+        ],
+        "2_HyPaNet逐层": [
+          "dauhst.py::HyPaNet.forward"
+        ],
+        "3_HST三尺度与跳连": [
+          "dauhst.py::HSTPrior.forward"
+        ],
+        "4_Half-Shuffle局部与非局部注意力": [
+          "dauhst.py::HalfShuffleTransformerBlock.forward"
+        ],
+        "5_九阶段尺寸与共享关系": [
+          "dauhst.py::HyPaNet.forward"
+        ],
+        "6_梯度与checkpoint身份": [
+          "dauhst.py::HyPaNet.forward"
+        ]
+      }
     },
     "rdluf_cal_full": {
       "file": "02_RDLUF-Cal-Full.md",
       "asset_prefix": "02_RDLUF-Cal-Full",
       "update_category": "受限梯度步",
-      "required_anchors": ["rdluf.py::FullRDLUF.forward", "rdluf.py::RDLGD.forward", "protocol.py::bounded_step"]
+      "required_anchors": [
+        "rdluf.py::FullRDLUF.forward",
+        "rdluf.py::RDLGD.forward",
+        "protocol.py::bounded_step"
+      ],
+      "required_module_cards": [
+        "RDLGD",
+        "MixS2Block",
+        "MixS2StageInteraction"
+      ],
+      "figure_inventory": [
+        "0_小白直觉",
+        "1_总流程",
+        "2_RDLGD响应与受限步长",
+        "3_MixS2空间光谱块",
+        "4_五尺度历史交互",
+        "5_参数约束与名称辨析",
+        "6_输出损失与checkpoint"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "rdluf.py::FullRDLUF.forward"
+        ],
+        "2_RDLGD响应与受限步长": [
+          "rdluf.py::RDLGD.forward"
+        ],
+        "3_MixS2空间光谱块": [
+          "rdluf.py::MixS2Block.forward"
+        ],
+        "4_五尺度历史交互": [
+          "rdluf.py::MixS2StageInteraction.forward"
+        ],
+        "5_参数约束与名称辨析": [
+          "rdluf.py::RDLGD.forward"
+        ],
+        "6_输出损失与checkpoint": [
+          "rdluf.py::RDLGD.forward"
+        ]
+      }
     },
     "maun_cal_full": {
       "file": "03_MAUN-Cal-Full.md",
       "asset_prefix": "03_MAUN-Cal-Full",
       "update_category": "HQS 更新",
-      "required_anchors": ["maun.py::FullMAUN.forward", "maun.py::HyPaNet.forward", "maun.py::CSFormerPrior.forward", "protocol.py::hqs_data_update"]
+      "required_anchors": [
+        "maun.py::FullMAUN.forward",
+        "maun.py::HyPaNet.forward",
+        "maun.py::CSFormerPrior.forward",
+        "protocol.py::hqs_data_update"
+      ],
+      "required_module_cards": [
+        "HyPaNet",
+        "ChannelAttentionMomentum",
+        "CSFormerPrior"
+      ],
+      "figure_inventory": [
+        "0_小白直觉",
+        "1_总流程",
+        "2_HyPaNet与未使用第二组",
+        "3_学习式动量",
+        "4_CSFormer三尺度",
+        "5_十九阶段记忆与尺寸",
+        "6_梯度与checkpoint"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "maun.py::FullMAUN.forward"
+        ],
+        "2_HyPaNet与未使用第二组": [
+          "maun.py::HyPaNet.forward"
+        ],
+        "3_学习式动量": [
+          "maun.py::ChannelAttentionMomentum.forward"
+        ],
+        "4_CSFormer三尺度": [
+          "maun.py::CSFormerPrior.forward"
+        ],
+        "5_十九阶段记忆与尺寸": [
+          "maun.py::HyPaNet.forward"
+        ],
+        "6_梯度与checkpoint": [
+          "maun.py::HyPaNet.forward"
+        ]
+      }
     },
     "herosnet_cal_full": {
       "file": "04_HerosNet-Cal-Full.md",
       "asset_prefix": "04_HerosNet-Cal-Full",
       "update_category": "受限梯度步",
-      "required_anchors": ["herosnet.py::FullHerosNet.forward", "herosnet.py::DGDM.forward", "training.py::total_loss"]
+      "required_anchors": [
+        "herosnet.py::FullHerosNet.forward",
+        "herosnet.py::DGDM.forward",
+        "training.py::total_loss"
+      ],
+      "required_module_cards": [
+        "DGDM",
+        "RecoverySubnet",
+        "SupervisedAttentionModule"
+      ],
+      "figure_inventory": [
+        "0_小白直觉",
+        "1_总流程",
+        "2_DGDM静态动态步长",
+        "3_RecoverySubnet五尺度",
+        "4_SAM三分支与残差",
+        "5_八阶段尺寸和共享",
+        "6_第六第七阶段辅助损失"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "herosnet.py::FullHerosNet.forward"
+        ],
+        "2_DGDM静态动态步长": [
+          "herosnet.py::DGDM.forward"
+        ],
+        "3_RecoverySubnet五尺度": [
+          "herosnet.py::RecoverySubnet.forward"
+        ],
+        "4_SAM三分支与残差": [
+          "herosnet.py::SupervisedAttentionModule.forward"
+        ],
+        "5_八阶段尺寸和共享": [
+          "herosnet.py::DGDM.forward"
+        ],
+        "6_第六第七阶段辅助损失": [
+          "herosnet.py::DGDM.forward"
+        ]
+      }
     },
     "cpg_rdluf_cal_full": {
       "file": "05_CPG-RDLUF-Cal-Full.md",
       "asset_prefix": "05_CPG-RDLUF-Cal-Full",
       "update_category": "受限梯度步",
-      "required_anchors": ["cpg_rdluf.py::FullCPGRDLUF.forward", "cpg_rdluf.py::BoundedResponseCorrection.forward", "training.py::total_loss"]
+      "required_anchors": [
+        "cpg_rdluf.py::FullCPGRDLUF.forward",
+        "cpg_rdluf.py::BoundedResponseCorrection.forward",
+        "training.py::total_loss"
+      ],
+      "required_module_cards": [
+        "BoundedResponseCorrection",
+        "RDLGD",
+        "MixS2Block",
+        "MixS2StageInteraction",
+        "LocalPhaseGraph"
+      ],
+      "figure_inventory": [
+        "0_小白直觉",
+        "1_总流程",
+        "2_受限响应修正",
+        "3_三种响应身份",
+        "4_RDLGD内部算子",
+        "5_十六相位图与一次消息传递",
+        "6_MixS2五尺度历史",
+        "7_正则损失与checkpoint"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "cpg_rdluf.py::FullCPGRDLUF.forward"
+        ],
+        "2_受限响应修正": [
+          "cpg_rdluf.py::BoundedResponseCorrection.forward"
+        ],
+        "3_三种响应身份": [
+          "cpg_rdluf.py::BoundedResponseCorrection.forward"
+        ],
+        "4_RDLGD内部算子": [
+          "cpg_rdluf.py::RDLGD.forward"
+        ],
+        "5_十六相位图与一次消息传递": [
+          "cpg_rdluf.py::LocalPhaseGraph.forward"
+        ],
+        "6_MixS2五尺度历史": [
+          "cpg_rdluf.py::MixS2StageInteraction.forward"
+        ],
+        "7_正则损失与checkpoint": [
+          "cpg_rdluf.py::BoundedResponseCorrection.forward"
+        ]
+      }
     },
     "lade_dun_cal_full": {
       "file": "06_LADE-DUN-Cal-Full.md",
       "asset_prefix": "06_LADE-DUN-Cal-Full",
       "update_category": "模型专用更新",
-      "required_anchors": ["lade_dun.py::FullLADEDUN.forward", "lade_dun.py::LatentDiffusionPrior.forward", "training.py::total_loss"]
+      "required_anchors": [
+        "lade_dun.py::FullLADEDUN.forward",
+        "lade_dun.py::LatentDiffusionPrior.forward",
+        "training.py::total_loss"
+      ],
+      "required_module_cards": [
+        "LADETokenEncoder",
+        "LatentDiffusionPrior",
+        "LADEGCGAP",
+        "TridentUNetPrior"
+      ],
+      "figure_inventory": [
+        "0_小白直觉",
+        "1_总流程",
+        "2_TokenEncoder与16乘256",
+        "3_扩散schedule",
+        "4_反向后验均值采样",
+        "5_GCGAP二维数据更新",
+        "6_Trident五位置",
+        "7_阶段门控记忆",
+        "8_潜预训练与重建训练路径"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "lade_dun.py::FullLADEDUN.forward"
+        ],
+        "2_TokenEncoder与16乘256": [
+          "lade_dun.py::LADETokenEncoder.forward"
+        ],
+        "3_扩散schedule": [
+          "lade_dun.py::LatentDiffusionPrior.forward"
+        ],
+        "4_反向后验均值采样": [
+          "lade_dun.py::LatentDiffusionPrior.forward"
+        ],
+        "5_GCGAP二维数据更新": [
+          "lade_dun.py::LADEGCGAP.forward"
+        ],
+        "6_Trident五位置": [
+          "lade_dun.py::TridentUNetPrior.forward"
+        ],
+        "7_阶段门控记忆": [
+          "lade_dun.py::TridentUNetPrior.forward"
+        ],
+        "8_潜预训练与重建训练路径": [
+          "lade_dun.py::LADETokenEncoder.forward"
+        ]
+      }
     },
     "srnet_cal_full": {
       "file": "07_SRNet-Cal-Full.md",
       "asset_prefix": "07_SRNet-Cal-Full",
       "update_category": "非逐阶段物理更新",
-      "required_anchors": ["srnet.py::FullSRNet.forward", "srnet.py::SRNetSpectralAttention.forward"]
+      "required_anchors": [
+        "srnet.py::FullSRNet.forward",
+        "srnet.py::SRNetSpectralAttention.forward"
+      ],
+      "required_module_cards": [
+        "双输入编码器",
+        "SRNetSpectralAttention",
+        "物理残差基线"
+      ],
+      "figure_inventory": [
+        "0_小白直觉",
+        "1_总流程",
+        "2_测量响应双编码",
+        "3_活动光谱注意力",
+        "4_多尺度解码与物理残差",
+        "5_活动非活动类与checkpoint"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "srnet.py::FullSRNet.forward"
+        ],
+        "2_测量响应双编码": [
+          "srnet.py::FullSRNet.forward"
+        ],
+        "3_活动光谱注意力": [
+          "srnet.py::SRNetSpectralAttention.forward"
+        ],
+        "4_多尺度解码与物理残差": [
+          "srnet.py::FullSRNet.forward"
+        ],
+        "5_活动非活动类与checkpoint": [
+          "srnet.py::FullSRNet.forward"
+        ]
+      }
     },
     "specat_cal_full": {
       "file": "08_SPECAT-Cal-Full.md",
       "asset_prefix": "08_SPECAT-Cal-Full",
       "update_category": "非逐阶段物理更新",
-      "required_anchors": ["specat.py::FullSPECAT.forward", "specat.py::SPECATSpectralAttention.forward"]
+      "required_anchors": [
+        "specat.py::FullSPECAT.forward",
+        "specat.py::SPECATSpectralAttention.forward"
+      ],
+      "required_module_cards": [
+        "SPECATMaskAttention",
+        "WindowSpatialAttention",
+        "SPECATSpectralAttention",
+        "FullCAB"
+      ],
+      "figure_inventory": [
+        "1_总流程",
+        "2_响应mask",
+        "3_窗口空间注意力",
+        "4_光谱注意力与累计状态",
+        "5_二一二尺度与重置",
+        "6_训练输出与checkpoint"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "specat.py::FullSPECAT.forward"
+        ],
+        "2_响应mask": [
+          "specat.py::SPECATMaskAttention.forward"
+        ],
+        "3_窗口空间注意力": [
+          "specat.py::WindowSpatialAttention.forward"
+        ],
+        "4_光谱注意力与累计状态": [
+          "specat.py::FullCAB.forward"
+        ],
+        "5_二一二尺度与重置": [
+          "specat.py::FullCAB.forward"
+        ],
+        "6_训练输出与checkpoint": [
+          "specat.py::SPECATMaskAttention.forward"
+        ]
+      }
     },
     "residual_unet_cal_full": {
       "file": "09_Residual-U-Net-Cal-Full.md",
       "asset_prefix": "09_Residual-U-Net-Cal-Full",
       "update_category": "非逐阶段物理更新",
-      "required_anchors": ["residual_unet.py::FullResidualUNet.forward", "residual_unet.py::Up.forward"]
+      "required_anchors": [
+        "residual_unet.py::FullResidualUNet.forward",
+        "residual_unet.py::Up.forward"
+      ],
+      "required_module_cards": [
+        "243通道输入",
+        "Down",
+        "Up"
+      ],
+      "figure_inventory": [
+        "1_总流程",
+        "2_243通道输入",
+        "3_四次下采样编码器",
+        "4_四次Up解码器",
+        "5_最终残差与checkpoint"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "residual_unet.py::FullResidualUNet.forward"
+        ],
+        "2_243通道输入": [
+          "residual_unet.py::FullResidualUNet.forward"
+        ],
+        "3_四次下采样编码器": [
+          "residual_unet.py::Down.forward"
+        ],
+        "4_四次Up解码器": [
+          "residual_unet.py::Up.forward"
+        ],
+        "5_最终残差与checkpoint": [
+          "residual_unet.py::FullResidualUNet.forward"
+        ]
+      }
     },
     "pixel_calibrated_full": {
       "file": "10_Pixel-Calibrated-Full.md",
       "asset_prefix": "10_Pixel-Calibrated-Full",
       "update_category": "非逐阶段物理更新",
-      "required_anchors": ["pixel_calibrated.py::FullPixelCalibrated.forward", "pixel_calibrated.py::Up.forward"]
+      "required_anchors": [
+        "pixel_calibrated.py::FullPixelCalibrated.forward",
+        "pixel_calibrated.py::Up.forward"
+      ],
+      "required_module_cards": [
+        "ResponsePyramid",
+        "FiLM",
+        "Up"
+      ],
+      "figure_inventory": [
+        "1_总流程",
+        "2_响应金字塔",
+        "3_FiLM公式与范围",
+        "4_九个准确调制位置",
+        "5_H到H十六分之一尺寸",
+        "6_梯度与checkpoint"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "pixel_calibrated.py::FullPixelCalibrated.forward"
+        ],
+        "2_响应金字塔": [
+          "pixel_calibrated.py::FullPixelCalibrated.forward"
+        ],
+        "3_FiLM公式与范围": [
+          "pixel_calibrated.py::FullPixelCalibrated.forward"
+        ],
+        "4_九个准确调制位置": [
+          "pixel_calibrated.py::FullPixelCalibrated.forward"
+        ],
+        "5_H到H十六分之一尺寸": [
+          "pixel_calibrated.py::FullPixelCalibrated.forward"
+        ],
+        "6_梯度与checkpoint": [
+          "pixel_calibrated.py::FullPixelCalibrated.forward"
+        ]
+      }
     },
     "dauhst_sa_latent_full": {
       "file": "11_DAUHST-SA-Latent-Full.md",
       "asset_prefix": "11_DAUHST-SA-Latent-Full",
       "update_category": "HQS 更新",
-      "required_anchors": ["dauhst_sa_latent.py::FullDAUHSTSALatent.forward", "dauhst_sa_latent.py::LatentAttentionPrior.forward", "protocol.py::hqs_data_update"]
+      "required_anchors": [
+        "dauhst_sa_latent.py::FullDAUHSTSALatent.forward",
+        "dauhst_sa_latent.py::LatentAttentionPrior.forward",
+        "protocol.py::hqs_data_update"
+      ],
+      "required_module_cards": [
+        "HyPaNet",
+        "HSTPrior",
+        "HSTWithAttention",
+        "LatentAttentionPrior"
+      ],
+      "figure_inventory": [
+        "1_总流程",
+        "2_HyPaNet逐层",
+        "3_完整HST母体",
+        "4_121到64适配器",
+        "5_64通道关系注意力",
+        "6_九阶段尺寸与独立参数",
+        "7_梯度与checkpoint"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "dauhst_sa_latent.py::FullDAUHSTSALatent.forward"
+        ],
+        "2_HyPaNet逐层": [
+          "dauhst_sa_latent.py::HyPaNet.forward"
+        ],
+        "3_完整HST母体": [
+          "dauhst_sa_latent.py::HSTPrior.forward"
+        ],
+        "4_121到64适配器": [
+          "dauhst_sa_latent.py::HyPaNet.forward"
+        ],
+        "5_64通道关系注意力": [
+          "dauhst_sa_latent.py::LatentAttentionPrior.forward"
+        ],
+        "6_九阶段尺寸与独立参数": [
+          "dauhst_sa_latent.py::HyPaNet.forward"
+        ],
+        "7_梯度与checkpoint": [
+          "dauhst_sa_latent.py::HyPaNet.forward"
+        ]
+      }
     },
     "dauhst_sa_121_full": {
       "file": "12_DAUHST-SA-121-Full.md",
       "asset_prefix": "12_DAUHST-SA-121-Full",
       "update_category": "HQS 更新",
-      "required_anchors": ["dauhst_sa_121.py::FullDAUHSTSA121.forward", "dauhst_sa_121.py::Direct121AttentionPrior.forward", "protocol.py::hqs_data_update"]
+      "required_anchors": [
+        "dauhst_sa_121.py::FullDAUHSTSA121.forward",
+        "dauhst_sa_121.py::Direct121AttentionPrior.forward",
+        "protocol.py::hqs_data_update"
+      ],
+      "required_module_cards": [
+        "HyPaNet",
+        "HSTPrior",
+        "HSTWithAttention",
+        "Direct121AttentionPrior"
+      ],
+      "figure_inventory": [
+        "1_总流程",
+        "2_HyPaNet逐层",
+        "3_完整HST母体",
+        "4_Depthwise QKV",
+        "5_121乘121关系与softmax维度",
+        "6_九阶段尺寸与独立参数",
+        "7_梯度与checkpoint"
+      ],
+      "technical_figure_sources": {
+        "1_总流程": [
+          "dauhst_sa_121.py::FullDAUHSTSA121.forward"
+        ],
+        "2_HyPaNet逐层": [
+          "dauhst_sa_121.py::HyPaNet.forward"
+        ],
+        "3_完整HST母体": [
+          "dauhst_sa_121.py::HSTPrior.forward"
+        ],
+        "4_Depthwise QKV": [
+          "dauhst_sa_121.py::Direct121AttentionPrior.forward"
+        ],
+        "5_121乘121关系与softmax维度": [
+          "dauhst_sa_121.py::Direct121AttentionPrior.forward"
+        ],
+        "6_九阶段尺寸与独立参数": [
+          "dauhst_sa_121.py::HyPaNet.forward"
+        ],
+        "7_梯度与checkpoint": [
+          "dauhst_sa_121.py::HyPaNet.forward"
+        ]
+      }
     }
   },
-  "required_model_sections": ["身份证", "人工数值例子", "state_dict", "训练损失", "参数与条件流"],
+  "required_model_sections": [
+    "逐模块讲透",
+    "身份与来源",
+    "输入与逐步计算",
+    "人工数值例子",
+    "state_dict",
+    "训练损失",
+    "技术图"
+  ],
   "required_loss_anchors": [
     "objectives.py::charbonnier",
     "objectives.py::valid_spectral_mask",
@@ -114,7 +583,13 @@
     "objectives.py::normalized_core_loss",
     "objectives.py::freeze_loss_references"
   ],
-  "required_auxiliary_losses": ["HerosNet", "LADE-DUN", "CPG-RDLUF", "correction_regularizer", "lade_latent_alignment_gamma_1"],
+  "required_auxiliary_losses": [
+    "HerosNet",
+    "LADE-DUN",
+    "CPG-RDLUF",
+    "correction_regularizer",
+    "lade_latent_alignment_gamma_1"
+  ],
   "required_metric_fields": [
     "rmse",
     "sam",
@@ -154,5 +629,22 @@
     "Full 冻结版",
     "20260804",
     "20260805"
+  ],
+  "required_module_card_fields": [
+    "身份与来源",
+    "输入与逐步计算",
+    "输出、去向与数值约束",
+    "梯度、state_dict 与训练路径",
+    "初学者最容易误解",
+    "人工数值例子"
+  ],
+  "duplicate_paragraph_max_documents": 3,
+  "duplicate_paragraph_min_chars": 120,
+  "duplicate_paragraph_allow_contains": [
+    "$Y$ 与 $\\Phi_{\\mathrm{cal}}$ 是并列输入",
+    "固定标定响应是相机已知条件",
+    "能否不用模块名本身解释每个模块的职责",
+    "Conv 1x1, 2->64 + ReLU",
+    "损失可沿 HQS 路径回到"
   ]
 }
