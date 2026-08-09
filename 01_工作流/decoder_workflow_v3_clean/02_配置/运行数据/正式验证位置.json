@@ -1,0 +1,2228 @@
+{
+  "cases": [
+    {
+      "calibration_seed": 20280806,
+      "device_seed": 20260806,
+      "noise_n_reference": null,
+      "noise_seed": 20270810,
+      "phase": 4,
+      "position_index": 2,
+      "scene_index": 0,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280806,
+      "device_seed": 20260806,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270811,
+      "phase": 4,
+      "position_index": 2,
+      "scene_index": 0,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280806,
+      "device_seed": 20260806,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270812,
+      "phase": 4,
+      "position_index": 2,
+      "scene_index": 0,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280807,
+      "device_seed": 20260807,
+      "noise_n_reference": null,
+      "noise_seed": 20270813,
+      "phase": 14,
+      "position_index": 3,
+      "scene_index": 0,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280807,
+      "device_seed": 20260807,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270814,
+      "phase": 14,
+      "position_index": 3,
+      "scene_index": 0,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280807,
+      "device_seed": 20260807,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270815,
+      "phase": 14,
+      "position_index": 3,
+      "scene_index": 0,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280808,
+      "device_seed": 20260808,
+      "noise_n_reference": null,
+      "noise_seed": 20270816,
+      "phase": 8,
+      "position_index": 4,
+      "scene_index": 0,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280808,
+      "device_seed": 20260808,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270817,
+      "phase": 8,
+      "position_index": 4,
+      "scene_index": 0,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280808,
+      "device_seed": 20260808,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270818,
+      "phase": 8,
+      "position_index": 4,
+      "scene_index": 0,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280811,
+      "device_seed": 20260811,
+      "noise_n_reference": null,
+      "noise_seed": 20270825,
+      "phase": 7,
+      "position_index": 2,
+      "scene_index": 1,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280811,
+      "device_seed": 20260811,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270826,
+      "phase": 7,
+      "position_index": 2,
+      "scene_index": 1,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280811,
+      "device_seed": 20260811,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270827,
+      "phase": 7,
+      "position_index": 2,
+      "scene_index": 1,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280812,
+      "device_seed": 20260812,
+      "noise_n_reference": null,
+      "noise_seed": 20270828,
+      "phase": 4,
+      "position_index": 3,
+      "scene_index": 1,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280812,
+      "device_seed": 20260812,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270829,
+      "phase": 4,
+      "position_index": 3,
+      "scene_index": 1,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280812,
+      "device_seed": 20260812,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270830,
+      "phase": 4,
+      "position_index": 3,
+      "scene_index": 1,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280813,
+      "device_seed": 20260813,
+      "noise_n_reference": null,
+      "noise_seed": 20270831,
+      "phase": 0,
+      "position_index": 4,
+      "scene_index": 1,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280813,
+      "device_seed": 20260813,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270832,
+      "phase": 0,
+      "position_index": 4,
+      "scene_index": 1,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280813,
+      "device_seed": 20260813,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270833,
+      "phase": 0,
+      "position_index": 4,
+      "scene_index": 1,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280816,
+      "device_seed": 20260816,
+      "noise_n_reference": null,
+      "noise_seed": 20270840,
+      "phase": 14,
+      "position_index": 2,
+      "scene_index": 2,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280816,
+      "device_seed": 20260816,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270841,
+      "phase": 14,
+      "position_index": 2,
+      "scene_index": 2,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280816,
+      "device_seed": 20260816,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270842,
+      "phase": 14,
+      "position_index": 2,
+      "scene_index": 2,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280817,
+      "device_seed": 20260817,
+      "noise_n_reference": null,
+      "noise_seed": 20270843,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 2,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280817,
+      "device_seed": 20260817,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270844,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 2,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280817,
+      "device_seed": 20260817,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270845,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 2,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280818,
+      "device_seed": 20260818,
+      "noise_n_reference": null,
+      "noise_seed": 20270846,
+      "phase": 12,
+      "position_index": 4,
+      "scene_index": 2,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280818,
+      "device_seed": 20260818,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270847,
+      "phase": 12,
+      "position_index": 4,
+      "scene_index": 2,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280818,
+      "device_seed": 20260818,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270848,
+      "phase": 12,
+      "position_index": 4,
+      "scene_index": 2,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280821,
+      "device_seed": 20260821,
+      "noise_n_reference": null,
+      "noise_seed": 20270855,
+      "phase": 9,
+      "position_index": 2,
+      "scene_index": 3,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280821,
+      "device_seed": 20260821,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270856,
+      "phase": 9,
+      "position_index": 2,
+      "scene_index": 3,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280821,
+      "device_seed": 20260821,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270857,
+      "phase": 9,
+      "position_index": 2,
+      "scene_index": 3,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280822,
+      "device_seed": 20260822,
+      "noise_n_reference": null,
+      "noise_seed": 20270858,
+      "phase": 14,
+      "position_index": 3,
+      "scene_index": 3,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280822,
+      "device_seed": 20260822,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270859,
+      "phase": 14,
+      "position_index": 3,
+      "scene_index": 3,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280822,
+      "device_seed": 20260822,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270860,
+      "phase": 14,
+      "position_index": 3,
+      "scene_index": 3,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280823,
+      "device_seed": 20260823,
+      "noise_n_reference": null,
+      "noise_seed": 20270861,
+      "phase": 15,
+      "position_index": 4,
+      "scene_index": 3,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280823,
+      "device_seed": 20260823,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270862,
+      "phase": 15,
+      "position_index": 4,
+      "scene_index": 3,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280823,
+      "device_seed": 20260823,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270863,
+      "phase": 15,
+      "position_index": 4,
+      "scene_index": 3,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280826,
+      "device_seed": 20260826,
+      "noise_n_reference": null,
+      "noise_seed": 20270870,
+      "phase": 11,
+      "position_index": 2,
+      "scene_index": 4,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280826,
+      "device_seed": 20260826,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270871,
+      "phase": 11,
+      "position_index": 2,
+      "scene_index": 4,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280826,
+      "device_seed": 20260826,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270872,
+      "phase": 11,
+      "position_index": 2,
+      "scene_index": 4,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280827,
+      "device_seed": 20260827,
+      "noise_n_reference": null,
+      "noise_seed": 20270873,
+      "phase": 5,
+      "position_index": 3,
+      "scene_index": 4,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280827,
+      "device_seed": 20260827,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270874,
+      "phase": 5,
+      "position_index": 3,
+      "scene_index": 4,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280827,
+      "device_seed": 20260827,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270875,
+      "phase": 5,
+      "position_index": 3,
+      "scene_index": 4,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280828,
+      "device_seed": 20260828,
+      "noise_n_reference": null,
+      "noise_seed": 20270876,
+      "phase": 1,
+      "position_index": 4,
+      "scene_index": 4,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280828,
+      "device_seed": 20260828,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270877,
+      "phase": 1,
+      "position_index": 4,
+      "scene_index": 4,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280828,
+      "device_seed": 20260828,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270878,
+      "phase": 1,
+      "position_index": 4,
+      "scene_index": 4,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280831,
+      "device_seed": 20260831,
+      "noise_n_reference": null,
+      "noise_seed": 20270885,
+      "phase": 5,
+      "position_index": 2,
+      "scene_index": 5,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280831,
+      "device_seed": 20260831,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270886,
+      "phase": 5,
+      "position_index": 2,
+      "scene_index": 5,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280831,
+      "device_seed": 20260831,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270887,
+      "phase": 5,
+      "position_index": 2,
+      "scene_index": 5,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280832,
+      "device_seed": 20260832,
+      "noise_n_reference": null,
+      "noise_seed": 20270888,
+      "phase": 8,
+      "position_index": 3,
+      "scene_index": 5,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280832,
+      "device_seed": 20260832,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270889,
+      "phase": 8,
+      "position_index": 3,
+      "scene_index": 5,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280832,
+      "device_seed": 20260832,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270890,
+      "phase": 8,
+      "position_index": 3,
+      "scene_index": 5,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280833,
+      "device_seed": 20260833,
+      "noise_n_reference": null,
+      "noise_seed": 20270891,
+      "phase": 7,
+      "position_index": 4,
+      "scene_index": 5,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280833,
+      "device_seed": 20260833,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270892,
+      "phase": 7,
+      "position_index": 4,
+      "scene_index": 5,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280833,
+      "device_seed": 20260833,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270893,
+      "phase": 7,
+      "position_index": 4,
+      "scene_index": 5,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280836,
+      "device_seed": 20260836,
+      "noise_n_reference": null,
+      "noise_seed": 20270900,
+      "phase": 4,
+      "position_index": 2,
+      "scene_index": 6,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280836,
+      "device_seed": 20260836,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270901,
+      "phase": 4,
+      "position_index": 2,
+      "scene_index": 6,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280836,
+      "device_seed": 20260836,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270902,
+      "phase": 4,
+      "position_index": 2,
+      "scene_index": 6,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280837,
+      "device_seed": 20260837,
+      "noise_n_reference": null,
+      "noise_seed": 20270903,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 6,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280837,
+      "device_seed": 20260837,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270904,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 6,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280837,
+      "device_seed": 20260837,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270905,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 6,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280838,
+      "device_seed": 20260838,
+      "noise_n_reference": null,
+      "noise_seed": 20270906,
+      "phase": 9,
+      "position_index": 4,
+      "scene_index": 6,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280838,
+      "device_seed": 20260838,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270907,
+      "phase": 9,
+      "position_index": 4,
+      "scene_index": 6,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280838,
+      "device_seed": 20260838,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270908,
+      "phase": 9,
+      "position_index": 4,
+      "scene_index": 6,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280841,
+      "device_seed": 20260841,
+      "noise_n_reference": null,
+      "noise_seed": 20270915,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 7,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280841,
+      "device_seed": 20260841,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270916,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 7,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280841,
+      "device_seed": 20260841,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270917,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 7,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280842,
+      "device_seed": 20260842,
+      "noise_n_reference": null,
+      "noise_seed": 20270918,
+      "phase": 8,
+      "position_index": 3,
+      "scene_index": 7,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280842,
+      "device_seed": 20260842,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270919,
+      "phase": 8,
+      "position_index": 3,
+      "scene_index": 7,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280842,
+      "device_seed": 20260842,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270920,
+      "phase": 8,
+      "position_index": 3,
+      "scene_index": 7,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280843,
+      "device_seed": 20260843,
+      "noise_n_reference": null,
+      "noise_seed": 20270921,
+      "phase": 7,
+      "position_index": 4,
+      "scene_index": 7,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280843,
+      "device_seed": 20260843,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270922,
+      "phase": 7,
+      "position_index": 4,
+      "scene_index": 7,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280843,
+      "device_seed": 20260843,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270923,
+      "phase": 7,
+      "position_index": 4,
+      "scene_index": 7,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280846,
+      "device_seed": 20260846,
+      "noise_n_reference": null,
+      "noise_seed": 20270930,
+      "phase": 11,
+      "position_index": 2,
+      "scene_index": 8,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280846,
+      "device_seed": 20260846,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270931,
+      "phase": 11,
+      "position_index": 2,
+      "scene_index": 8,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280846,
+      "device_seed": 20260846,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270932,
+      "phase": 11,
+      "position_index": 2,
+      "scene_index": 8,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280847,
+      "device_seed": 20260847,
+      "noise_n_reference": null,
+      "noise_seed": 20270933,
+      "phase": 3,
+      "position_index": 3,
+      "scene_index": 8,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280847,
+      "device_seed": 20260847,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270934,
+      "phase": 3,
+      "position_index": 3,
+      "scene_index": 8,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280847,
+      "device_seed": 20260847,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270935,
+      "phase": 3,
+      "position_index": 3,
+      "scene_index": 8,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280848,
+      "device_seed": 20260848,
+      "noise_n_reference": null,
+      "noise_seed": 20270936,
+      "phase": 13,
+      "position_index": 4,
+      "scene_index": 8,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280848,
+      "device_seed": 20260848,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270937,
+      "phase": 13,
+      "position_index": 4,
+      "scene_index": 8,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280848,
+      "device_seed": 20260848,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270938,
+      "phase": 13,
+      "position_index": 4,
+      "scene_index": 8,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280851,
+      "device_seed": 20260851,
+      "noise_n_reference": null,
+      "noise_seed": 20270945,
+      "phase": 6,
+      "position_index": 2,
+      "scene_index": 9,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280851,
+      "device_seed": 20260851,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270946,
+      "phase": 6,
+      "position_index": 2,
+      "scene_index": 9,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280851,
+      "device_seed": 20260851,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270947,
+      "phase": 6,
+      "position_index": 2,
+      "scene_index": 9,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280852,
+      "device_seed": 20260852,
+      "noise_n_reference": null,
+      "noise_seed": 20270948,
+      "phase": 0,
+      "position_index": 3,
+      "scene_index": 9,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280852,
+      "device_seed": 20260852,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270949,
+      "phase": 0,
+      "position_index": 3,
+      "scene_index": 9,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280852,
+      "device_seed": 20260852,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270950,
+      "phase": 0,
+      "position_index": 3,
+      "scene_index": 9,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280853,
+      "device_seed": 20260853,
+      "noise_n_reference": null,
+      "noise_seed": 20270951,
+      "phase": 11,
+      "position_index": 4,
+      "scene_index": 9,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280853,
+      "device_seed": 20260853,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270952,
+      "phase": 11,
+      "position_index": 4,
+      "scene_index": 9,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280853,
+      "device_seed": 20260853,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270953,
+      "phase": 11,
+      "position_index": 4,
+      "scene_index": 9,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280856,
+      "device_seed": 20260856,
+      "noise_n_reference": null,
+      "noise_seed": 20270960,
+      "phase": 9,
+      "position_index": 2,
+      "scene_index": 10,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280856,
+      "device_seed": 20260856,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270961,
+      "phase": 9,
+      "position_index": 2,
+      "scene_index": 10,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280856,
+      "device_seed": 20260856,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270962,
+      "phase": 9,
+      "position_index": 2,
+      "scene_index": 10,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280857,
+      "device_seed": 20260857,
+      "noise_n_reference": null,
+      "noise_seed": 20270963,
+      "phase": 15,
+      "position_index": 3,
+      "scene_index": 10,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280857,
+      "device_seed": 20260857,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270964,
+      "phase": 15,
+      "position_index": 3,
+      "scene_index": 10,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280857,
+      "device_seed": 20260857,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270965,
+      "phase": 15,
+      "position_index": 3,
+      "scene_index": 10,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280858,
+      "device_seed": 20260858,
+      "noise_n_reference": null,
+      "noise_seed": 20270966,
+      "phase": 11,
+      "position_index": 4,
+      "scene_index": 10,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280858,
+      "device_seed": 20260858,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270967,
+      "phase": 11,
+      "position_index": 4,
+      "scene_index": 10,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280858,
+      "device_seed": 20260858,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270968,
+      "phase": 11,
+      "position_index": 4,
+      "scene_index": 10,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280861,
+      "device_seed": 20260861,
+      "noise_n_reference": null,
+      "noise_seed": 20270975,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 11,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280861,
+      "device_seed": 20260861,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270976,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 11,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280861,
+      "device_seed": 20260861,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270977,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 11,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280862,
+      "device_seed": 20260862,
+      "noise_n_reference": null,
+      "noise_seed": 20270978,
+      "phase": 0,
+      "position_index": 3,
+      "scene_index": 11,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280862,
+      "device_seed": 20260862,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270979,
+      "phase": 0,
+      "position_index": 3,
+      "scene_index": 11,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280862,
+      "device_seed": 20260862,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270980,
+      "phase": 0,
+      "position_index": 3,
+      "scene_index": 11,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280863,
+      "device_seed": 20260863,
+      "noise_n_reference": null,
+      "noise_seed": 20270981,
+      "phase": 15,
+      "position_index": 4,
+      "scene_index": 11,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280863,
+      "device_seed": 20260863,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270982,
+      "phase": 15,
+      "position_index": 4,
+      "scene_index": 11,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280863,
+      "device_seed": 20260863,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270983,
+      "phase": 15,
+      "position_index": 4,
+      "scene_index": 11,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280866,
+      "device_seed": 20260866,
+      "noise_n_reference": null,
+      "noise_seed": 20270990,
+      "phase": 10,
+      "position_index": 2,
+      "scene_index": 12,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280866,
+      "device_seed": 20260866,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270991,
+      "phase": 10,
+      "position_index": 2,
+      "scene_index": 12,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280866,
+      "device_seed": 20260866,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270992,
+      "phase": 10,
+      "position_index": 2,
+      "scene_index": 12,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280867,
+      "device_seed": 20260867,
+      "noise_n_reference": null,
+      "noise_seed": 20270993,
+      "phase": 10,
+      "position_index": 3,
+      "scene_index": 12,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280867,
+      "device_seed": 20260867,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270994,
+      "phase": 10,
+      "position_index": 3,
+      "scene_index": 12,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280867,
+      "device_seed": 20260867,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270995,
+      "phase": 10,
+      "position_index": 3,
+      "scene_index": 12,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280868,
+      "device_seed": 20260868,
+      "noise_n_reference": null,
+      "noise_seed": 20270996,
+      "phase": 5,
+      "position_index": 4,
+      "scene_index": 12,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280868,
+      "device_seed": 20260868,
+      "noise_n_reference": 40000,
+      "noise_seed": 20270997,
+      "phase": 5,
+      "position_index": 4,
+      "scene_index": 12,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280868,
+      "device_seed": 20260868,
+      "noise_n_reference": 10000,
+      "noise_seed": 20270998,
+      "phase": 5,
+      "position_index": 4,
+      "scene_index": 12,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280871,
+      "device_seed": 20260871,
+      "noise_n_reference": null,
+      "noise_seed": 20271005,
+      "phase": 8,
+      "position_index": 2,
+      "scene_index": 13,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280871,
+      "device_seed": 20260871,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271006,
+      "phase": 8,
+      "position_index": 2,
+      "scene_index": 13,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280871,
+      "device_seed": 20260871,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271007,
+      "phase": 8,
+      "position_index": 2,
+      "scene_index": 13,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280872,
+      "device_seed": 20260872,
+      "noise_n_reference": null,
+      "noise_seed": 20271008,
+      "phase": 13,
+      "position_index": 3,
+      "scene_index": 13,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280872,
+      "device_seed": 20260872,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271009,
+      "phase": 13,
+      "position_index": 3,
+      "scene_index": 13,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280872,
+      "device_seed": 20260872,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271010,
+      "phase": 13,
+      "position_index": 3,
+      "scene_index": 13,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280873,
+      "device_seed": 20260873,
+      "noise_n_reference": null,
+      "noise_seed": 20271011,
+      "phase": 3,
+      "position_index": 4,
+      "scene_index": 13,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280873,
+      "device_seed": 20260873,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271012,
+      "phase": 3,
+      "position_index": 4,
+      "scene_index": 13,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280873,
+      "device_seed": 20260873,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271013,
+      "phase": 3,
+      "position_index": 4,
+      "scene_index": 13,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280876,
+      "device_seed": 20260876,
+      "noise_n_reference": null,
+      "noise_seed": 20271020,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 14,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280876,
+      "device_seed": 20260876,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271021,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 14,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280876,
+      "device_seed": 20260876,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271022,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 14,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280877,
+      "device_seed": 20260877,
+      "noise_n_reference": null,
+      "noise_seed": 20271023,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 14,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280877,
+      "device_seed": 20260877,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271024,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 14,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280877,
+      "device_seed": 20260877,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271025,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 14,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280878,
+      "device_seed": 20260878,
+      "noise_n_reference": null,
+      "noise_seed": 20271026,
+      "phase": 12,
+      "position_index": 4,
+      "scene_index": 14,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280878,
+      "device_seed": 20260878,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271027,
+      "phase": 12,
+      "position_index": 4,
+      "scene_index": 14,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280878,
+      "device_seed": 20260878,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271028,
+      "phase": 12,
+      "position_index": 4,
+      "scene_index": 14,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280881,
+      "device_seed": 20260881,
+      "noise_n_reference": null,
+      "noise_seed": 20271035,
+      "phase": 2,
+      "position_index": 2,
+      "scene_index": 15,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280881,
+      "device_seed": 20260881,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271036,
+      "phase": 2,
+      "position_index": 2,
+      "scene_index": 15,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280881,
+      "device_seed": 20260881,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271037,
+      "phase": 2,
+      "position_index": 2,
+      "scene_index": 15,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280882,
+      "device_seed": 20260882,
+      "noise_n_reference": null,
+      "noise_seed": 20271038,
+      "phase": 3,
+      "position_index": 3,
+      "scene_index": 15,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280882,
+      "device_seed": 20260882,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271039,
+      "phase": 3,
+      "position_index": 3,
+      "scene_index": 15,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280882,
+      "device_seed": 20260882,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271040,
+      "phase": 3,
+      "position_index": 3,
+      "scene_index": 15,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280883,
+      "device_seed": 20260883,
+      "noise_n_reference": null,
+      "noise_seed": 20271041,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 15,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280883,
+      "device_seed": 20260883,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271042,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 15,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280883,
+      "device_seed": 20260883,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271043,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 15,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280886,
+      "device_seed": 20260886,
+      "noise_n_reference": null,
+      "noise_seed": 20271050,
+      "phase": 12,
+      "position_index": 2,
+      "scene_index": 16,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280886,
+      "device_seed": 20260886,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271051,
+      "phase": 12,
+      "position_index": 2,
+      "scene_index": 16,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280886,
+      "device_seed": 20260886,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271052,
+      "phase": 12,
+      "position_index": 2,
+      "scene_index": 16,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280887,
+      "device_seed": 20260887,
+      "noise_n_reference": null,
+      "noise_seed": 20271053,
+      "phase": 5,
+      "position_index": 3,
+      "scene_index": 16,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280887,
+      "device_seed": 20260887,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271054,
+      "phase": 5,
+      "position_index": 3,
+      "scene_index": 16,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280887,
+      "device_seed": 20260887,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271055,
+      "phase": 5,
+      "position_index": 3,
+      "scene_index": 16,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280888,
+      "device_seed": 20260888,
+      "noise_n_reference": null,
+      "noise_seed": 20271056,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 16,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280888,
+      "device_seed": 20260888,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271057,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 16,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280888,
+      "device_seed": 20260888,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271058,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 16,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280891,
+      "device_seed": 20260891,
+      "noise_n_reference": null,
+      "noise_seed": 20271065,
+      "phase": 0,
+      "position_index": 2,
+      "scene_index": 17,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280891,
+      "device_seed": 20260891,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271066,
+      "phase": 0,
+      "position_index": 2,
+      "scene_index": 17,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280891,
+      "device_seed": 20260891,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271067,
+      "phase": 0,
+      "position_index": 2,
+      "scene_index": 17,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280892,
+      "device_seed": 20260892,
+      "noise_n_reference": null,
+      "noise_seed": 20271068,
+      "phase": 9,
+      "position_index": 3,
+      "scene_index": 17,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280892,
+      "device_seed": 20260892,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271069,
+      "phase": 9,
+      "position_index": 3,
+      "scene_index": 17,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280892,
+      "device_seed": 20260892,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271070,
+      "phase": 9,
+      "position_index": 3,
+      "scene_index": 17,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280893,
+      "device_seed": 20260893,
+      "noise_n_reference": null,
+      "noise_seed": 20271071,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 17,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280893,
+      "device_seed": 20260893,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271072,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 17,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280893,
+      "device_seed": 20260893,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271073,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 17,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280896,
+      "device_seed": 20260896,
+      "noise_n_reference": null,
+      "noise_seed": 20271080,
+      "phase": 3,
+      "position_index": 2,
+      "scene_index": 18,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280896,
+      "device_seed": 20260896,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271081,
+      "phase": 3,
+      "position_index": 2,
+      "scene_index": 18,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280896,
+      "device_seed": 20260896,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271082,
+      "phase": 3,
+      "position_index": 2,
+      "scene_index": 18,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280897,
+      "device_seed": 20260897,
+      "noise_n_reference": null,
+      "noise_seed": 20271083,
+      "phase": 10,
+      "position_index": 3,
+      "scene_index": 18,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280897,
+      "device_seed": 20260897,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271084,
+      "phase": 10,
+      "position_index": 3,
+      "scene_index": 18,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280897,
+      "device_seed": 20260897,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271085,
+      "phase": 10,
+      "position_index": 3,
+      "scene_index": 18,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280898,
+      "device_seed": 20260898,
+      "noise_n_reference": null,
+      "noise_seed": 20271086,
+      "phase": 10,
+      "position_index": 4,
+      "scene_index": 18,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280898,
+      "device_seed": 20260898,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271087,
+      "phase": 10,
+      "position_index": 4,
+      "scene_index": 18,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280898,
+      "device_seed": 20260898,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271088,
+      "phase": 10,
+      "position_index": 4,
+      "scene_index": 18,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280901,
+      "device_seed": 20260901,
+      "noise_n_reference": null,
+      "noise_seed": 20271095,
+      "phase": 7,
+      "position_index": 2,
+      "scene_index": 19,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280901,
+      "device_seed": 20260901,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271096,
+      "phase": 7,
+      "position_index": 2,
+      "scene_index": 19,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280901,
+      "device_seed": 20260901,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271097,
+      "phase": 7,
+      "position_index": 2,
+      "scene_index": 19,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280902,
+      "device_seed": 20260902,
+      "noise_n_reference": null,
+      "noise_seed": 20271098,
+      "phase": 4,
+      "position_index": 3,
+      "scene_index": 19,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280902,
+      "device_seed": 20260902,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271099,
+      "phase": 4,
+      "position_index": 3,
+      "scene_index": 19,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280902,
+      "device_seed": 20260902,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271100,
+      "phase": 4,
+      "position_index": 3,
+      "scene_index": 19,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280903,
+      "device_seed": 20260903,
+      "noise_n_reference": null,
+      "noise_seed": 20271101,
+      "phase": 13,
+      "position_index": 4,
+      "scene_index": 19,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280903,
+      "device_seed": 20260903,
+      "noise_n_reference": 40000,
+      "noise_seed": 20271102,
+      "phase": 13,
+      "position_index": 4,
+      "scene_index": 19,
+      "selection_split": "formal_selection_60"
+    },
+    {
+      "calibration_seed": 20280903,
+      "device_seed": 20260903,
+      "noise_n_reference": 10000,
+      "noise_seed": 20271103,
+      "phase": 13,
+      "position_index": 4,
+      "scene_index": 19,
+      "selection_split": "formal_selection_60"
+    }
+  ],
+  "positions": [
+    {
+      "left": 876,
+      "phase": 4,
+      "position_index": 2,
+      "scene_index": 0,
+      "top": 749
+    },
+    {
+      "left": 398,
+      "phase": 14,
+      "position_index": 3,
+      "scene_index": 0,
+      "top": 1051
+    },
+    {
+      "left": 352,
+      "phase": 8,
+      "position_index": 4,
+      "scene_index": 0,
+      "top": 610
+    },
+    {
+      "left": 971,
+      "phase": 7,
+      "position_index": 2,
+      "scene_index": 1,
+      "top": 249
+    },
+    {
+      "left": 668,
+      "phase": 4,
+      "position_index": 3,
+      "scene_index": 1,
+      "top": 969
+    },
+    {
+      "left": 176,
+      "phase": 0,
+      "position_index": 4,
+      "scene_index": 1,
+      "top": 68
+    },
+    {
+      "left": 826,
+      "phase": 14,
+      "position_index": 2,
+      "scene_index": 2,
+      "top": 767
+    },
+    {
+      "left": 422,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 2,
+      "top": 1056
+    },
+    {
+      "left": 144,
+      "phase": 12,
+      "position_index": 4,
+      "scene_index": 2,
+      "top": 459
+    },
+    {
+      "left": 1105,
+      "phase": 9,
+      "position_index": 2,
+      "scene_index": 3,
+      "top": 1038
+    },
+    {
+      "left": 954,
+      "phase": 14,
+      "position_index": 3,
+      "scene_index": 3,
+      "top": 1155
+    },
+    {
+      "left": 203,
+      "phase": 15,
+      "position_index": 4,
+      "scene_index": 3,
+      "top": 999
+    },
+    {
+      "left": 831,
+      "phase": 11,
+      "position_index": 2,
+      "scene_index": 4,
+      "top": 1110
+    },
+    {
+      "left": 205,
+      "phase": 5,
+      "position_index": 3,
+      "scene_index": 4,
+      "top": 265
+    },
+    {
+      "left": 205,
+      "phase": 1,
+      "position_index": 4,
+      "scene_index": 4,
+      "top": 408
+    },
+    {
+      "left": 281,
+      "phase": 5,
+      "position_index": 2,
+      "scene_index": 5,
+      "top": 57
+    },
+    {
+      "left": 836,
+      "phase": 8,
+      "position_index": 3,
+      "scene_index": 5,
+      "top": 634
+    },
+    {
+      "left": 1195,
+      "phase": 7,
+      "position_index": 4,
+      "scene_index": 5,
+      "top": 813
+    },
+    {
+      "left": 444,
+      "phase": 4,
+      "position_index": 2,
+      "scene_index": 6,
+      "top": 49
+    },
+    {
+      "left": 1122,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 6,
+      "top": 572
+    },
+    {
+      "left": 157,
+      "phase": 9,
+      "position_index": 4,
+      "scene_index": 6,
+      "top": 1118
+    },
+    {
+      "left": 1037,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 7,
+      "top": 1052
+    },
+    {
+      "left": 232,
+      "phase": 8,
+      "position_index": 3,
+      "scene_index": 7,
+      "top": 426
+    },
+    {
+      "left": 963,
+      "phase": 7,
+      "position_index": 4,
+      "scene_index": 7,
+      "top": 765
+    },
+    {
+      "left": 515,
+      "phase": 11,
+      "position_index": 2,
+      "scene_index": 8,
+      "top": 950
+    },
+    {
+      "left": 259,
+      "phase": 3,
+      "position_index": 3,
+      "scene_index": 8,
+      "top": 588
+    },
+    {
+      "left": 109,
+      "phase": 13,
+      "position_index": 4,
+      "scene_index": 8,
+      "top": 59
+    },
+    {
+      "left": 74,
+      "phase": 6,
+      "position_index": 2,
+      "scene_index": 9,
+      "top": 677
+    },
+    {
+      "left": 700,
+      "phase": 0,
+      "position_index": 3,
+      "scene_index": 9,
+      "top": 132
+    },
+    {
+      "left": 555,
+      "phase": 11,
+      "position_index": 4,
+      "scene_index": 9,
+      "top": 10
+    },
+    {
+      "left": 825,
+      "phase": 9,
+      "position_index": 2,
+      "scene_index": 10,
+      "top": 1126
+    },
+    {
+      "left": 395,
+      "phase": 15,
+      "position_index": 3,
+      "scene_index": 10,
+      "top": 855
+    },
+    {
+      "left": 471,
+      "phase": 11,
+      "position_index": 4,
+      "scene_index": 10,
+      "top": 970
+    },
+    {
+      "left": 1133,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 11,
+      "top": 480
+    },
+    {
+      "left": 636,
+      "phase": 0,
+      "position_index": 3,
+      "scene_index": 11,
+      "top": 784
+    },
+    {
+      "left": 923,
+      "phase": 15,
+      "position_index": 4,
+      "scene_index": 11,
+      "top": 427
+    },
+    {
+      "left": 1130,
+      "phase": 10,
+      "position_index": 2,
+      "scene_index": 12,
+      "top": 1058
+    },
+    {
+      "left": 126,
+      "phase": 10,
+      "position_index": 3,
+      "scene_index": 12,
+      "top": 358
+    },
+    {
+      "left": 93,
+      "phase": 5,
+      "position_index": 4,
+      "scene_index": 12,
+      "top": 553
+    },
+    {
+      "left": 804,
+      "phase": 8,
+      "position_index": 2,
+      "scene_index": 13,
+      "top": 398
+    },
+    {
+      "left": 85,
+      "phase": 13,
+      "position_index": 3,
+      "scene_index": 13,
+      "top": 907
+    },
+    {
+      "left": 783,
+      "phase": 3,
+      "position_index": 4,
+      "scene_index": 13,
+      "top": 692
+    },
+    {
+      "left": 1069,
+      "phase": 1,
+      "position_index": 2,
+      "scene_index": 14,
+      "top": 56
+    },
+    {
+      "left": 1106,
+      "phase": 2,
+      "position_index": 3,
+      "scene_index": 14,
+      "top": 28
+    },
+    {
+      "left": 756,
+      "phase": 12,
+      "position_index": 4,
+      "scene_index": 14,
+      "top": 623
+    },
+    {
+      "left": 434,
+      "phase": 2,
+      "position_index": 2,
+      "scene_index": 15,
+      "top": 184
+    },
+    {
+      "left": 867,
+      "phase": 3,
+      "position_index": 3,
+      "scene_index": 15,
+      "top": 68
+    },
+    {
+      "left": 774,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 15,
+      "top": 1057
+    },
+    {
+      "left": 436,
+      "phase": 12,
+      "position_index": 2,
+      "scene_index": 16,
+      "top": 967
+    },
+    {
+      "left": 1001,
+      "phase": 5,
+      "position_index": 3,
+      "scene_index": 16,
+      "top": 893
+    },
+    {
+      "left": 538,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 16,
+      "top": 1033
+    },
+    {
+      "left": 380,
+      "phase": 0,
+      "position_index": 2,
+      "scene_index": 17,
+      "top": 600
+    },
+    {
+      "left": 381,
+      "phase": 9,
+      "position_index": 3,
+      "scene_index": 17,
+      "top": 874
+    },
+    {
+      "left": 578,
+      "phase": 6,
+      "position_index": 4,
+      "scene_index": 17,
+      "top": 101
+    },
+    {
+      "left": 647,
+      "phase": 3,
+      "position_index": 2,
+      "scene_index": 18,
+      "top": 996
+    },
+    {
+      "left": 234,
+      "phase": 10,
+      "position_index": 3,
+      "scene_index": 18,
+      "top": 506
+    },
+    {
+      "left": 802,
+      "phase": 10,
+      "position_index": 4,
+      "scene_index": 18,
+      "top": 926
+    },
+    {
+      "left": 1083,
+      "phase": 7,
+      "position_index": 2,
+      "scene_index": 19,
+      "top": 837
+    },
+    {
+      "left": 564,
+      "phase": 4,
+      "position_index": 3,
+      "scene_index": 19,
+      "top": 913
+    },
+    {
+      "left": 1029,
+      "phase": 13,
+      "position_index": 4,
+      "scene_index": 19,
+      "top": 719
+    }
+  ],
+  "selection_split": "formal_selection_60",
+  "untouched_until_training_complete": true
+}

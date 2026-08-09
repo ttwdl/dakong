@@ -1,0 +1,266 @@
+{
+  "gradient_gate_indices": [
+    0,
+    8,
+    16,
+    24,
+    32
+  ],
+  "latent_reference": 1.0,
+  "latent_reference_definition": "RMS-normalized dimensionless latent variables",
+  "patch_size": 64,
+  "positions": [
+    {
+      "left": 659,
+      "scene_index": 0,
+      "seed": 20260806,
+      "top": 564
+    },
+    {
+      "left": 354,
+      "scene_index": 1,
+      "seed": 20260807,
+      "top": 999
+    },
+    {
+      "left": 323,
+      "scene_index": 2,
+      "seed": 20260808,
+      "top": 1217
+    },
+    {
+      "left": 919,
+      "scene_index": 3,
+      "seed": 20260809,
+      "top": 790
+    },
+    {
+      "left": 416,
+      "scene_index": 4,
+      "seed": 20260810,
+      "top": 1106
+    },
+    {
+      "left": 369,
+      "scene_index": 5,
+      "seed": 20260811,
+      "top": 640
+    },
+    {
+      "left": 64,
+      "scene_index": 6,
+      "seed": 20260812,
+      "top": 545
+    },
+    {
+      "left": 1278,
+      "scene_index": 7,
+      "seed": 20260813,
+      "top": 732
+    },
+    {
+      "left": 1021,
+      "scene_index": 8,
+      "seed": 20260814,
+      "top": 260
+    },
+    {
+      "left": 700,
+      "scene_index": 9,
+      "seed": 20260815,
+      "top": 1023
+    },
+    {
+      "left": 182,
+      "scene_index": 10,
+      "seed": 20260816,
+      "top": 71
+    },
+    {
+      "left": 268,
+      "scene_index": 11,
+      "seed": 20260817,
+      "top": 232
+    },
+    {
+      "left": 531,
+      "scene_index": 12,
+      "seed": 20260818,
+      "top": 385
+    },
+    {
+      "left": 866,
+      "scene_index": 13,
+      "seed": 20260819,
+      "top": 806
+    },
+    {
+      "left": 442,
+      "scene_index": 14,
+      "seed": 20260820,
+      "top": 912
+    },
+    {
+      "left": 149,
+      "scene_index": 15,
+      "seed": 20260821,
+      "top": 373
+    },
+    {
+      "left": 751,
+      "scene_index": 16,
+      "seed": 20260822,
+      "top": 189
+    },
+    {
+      "left": 54,
+      "scene_index": 17,
+      "seed": 20260823,
+      "top": 1073
+    },
+    {
+      "left": 1161,
+      "scene_index": 18,
+      "seed": 20260824,
+      "top": 1095
+    },
+    {
+      "left": 999,
+      "scene_index": 19,
+      "seed": 20260825,
+      "top": 1216
+    },
+    {
+      "left": 212,
+      "scene_index": 20,
+      "seed": 20260826,
+      "top": 1050
+    },
+    {
+      "left": 493,
+      "scene_index": 21,
+      "seed": 20260827,
+      "top": 709
+    },
+    {
+      "left": 1120,
+      "scene_index": 22,
+      "seed": 20260828,
+      "top": 883
+    },
+    {
+      "left": 870,
+      "scene_index": 23,
+      "seed": 20260829,
+      "top": 1171
+    },
+    {
+      "left": 216,
+      "scene_index": 24,
+      "seed": 20260830,
+      "top": 278
+    },
+    {
+      "left": 215,
+      "scene_index": 25,
+      "seed": 20260831,
+      "top": 427
+    },
+    {
+      "left": 688,
+      "scene_index": 26,
+      "seed": 20260832,
+      "top": 772
+    },
+    {
+      "left": 455,
+      "scene_index": 27,
+      "seed": 20260833,
+      "top": 571
+    },
+    {
+      "left": 295,
+      "scene_index": 28,
+      "seed": 20260834,
+      "top": 80
+    },
+    {
+      "left": 877,
+      "scene_index": 29,
+      "seed": 20260835,
+      "top": 884
+    },
+    {
+      "left": 1255,
+      "scene_index": 30,
+      "seed": 20260836,
+      "top": 1134
+    },
+    {
+      "left": 1314,
+      "scene_index": 31,
+      "seed": 20260837,
+      "top": 618
+    },
+    {
+      "left": 595,
+      "scene_index": 32,
+      "seed": 20260838,
+      "top": 621
+    },
+    {
+      "left": 467,
+      "scene_index": 33,
+      "seed": 20260839,
+      "top": 39
+    },
+    {
+      "left": 1179,
+      "scene_index": 34,
+      "seed": 20260840,
+      "top": 574
+    },
+    {
+      "left": 163,
+      "scene_index": 35,
+      "seed": 20260841,
+      "top": 1130
+    },
+    {
+      "left": 943,
+      "scene_index": 36,
+      "seed": 20260842,
+      "top": 119
+    },
+    {
+      "left": 821,
+      "scene_index": 37,
+      "seed": 20260843,
+      "top": 330
+    },
+    {
+      "left": 1089,
+      "scene_index": 38,
+      "seed": 20260844,
+      "top": 1113
+    },
+    {
+      "left": 241,
+      "scene_index": 39,
+      "seed": 20260845,
+      "top": 449
+    }
+  ],
+  "sample_count": 40,
+  "scene_count": 162,
+  "scene_role": "SGD 场景中的固定参考块，不参与梯度采样",
+  "values": {
+    "amplitude": 0.06064079701900482,
+    "dark": 0.0565611869096756,
+    "measurement": 0.00374032324180007,
+    "phase": 0.02631046250462532,
+    "shape": 0.08999280631542206,
+    "spatial_gradient": 0.0422370508313179,
+    "spectral_gradient": 0.01804599165916443
+  }
+}
