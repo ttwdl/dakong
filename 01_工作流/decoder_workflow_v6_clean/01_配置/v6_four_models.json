@@ -1,0 +1,43 @@
+{
+  "project_version": "1.0.0",
+  "seed": 20260729,
+  "input": {"bands": 121, "height": 256, "width": 256},
+  "architecture": {
+    "spatial_channels": [24, 48, 96],
+    "fine_attention": "4x4_local_self_memory",
+    "middle_attention": "slot16_shuffle_self_memory_only",
+    "coarse_attention": "8x8_local_self_memory",
+    "spectral_attention": "4x4_full_resolution_rank24_linear_self_memory",
+    "spectral_rank": 24,
+    "momentum": false,
+    "scalar_gates": false,
+    "physical_residual_gate": false,
+    "stage_parameter_sharing": false,
+    "phi_in_qk": true,
+    "phi_in_value": false,
+    "phi_global_normalization": false,
+    "phi_condition_reorder": "position_major_middle_2x_coarse_two_level_2x",
+    "spectral_hidden_state": "current_descriptor_plus_attention_update"
+  },
+  "experiments": {
+    "v6_5stage_clean": {"stages": 5, "noise_identity": "clean"},
+    "v6_7stage_clean": {"stages": 7, "noise_identity": "clean"},
+    "v6_5stage_mixed": {"stages": 5, "noise_identity": "mixed"},
+    "v6_7stage_mixed": {"stages": 7, "noise_identity": "mixed"}
+  },
+  "local_training_protocol": {
+    "implemented_independently": true,
+    "micro_batch_size": 4,
+    "effective_batch_size": 4,
+    "fixed_validation_interval_epochs": 5,
+    "checkpoint_identity_strict": true,
+    "tensorboard_enabled": true,
+    "start_training_default": false
+  },
+  "execution_boundary": {
+    "training": false,
+    "remote_upload": false,
+    "slurm_submit": false,
+    "formal_accuracy_claim": false
+  }
+}

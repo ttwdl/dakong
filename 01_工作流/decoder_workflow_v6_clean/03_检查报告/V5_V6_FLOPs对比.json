@@ -1,0 +1,98 @@
+{
+  "records": [
+    {
+      "family": "v5",
+      "stages": 5,
+      "device": "NVIDIA GeForce RTX 4090",
+      "parameters": 6200392,
+      "warmup": 10,
+      "repeats": 30,
+      "mean_inference_ms": 46.477913333364995,
+      "peak_forward_memory_bytes": 710538752,
+      "peak_forward_backward_memory_bytes": 5476438016,
+      "optimizer_step": false,
+      "profiler_reported_flops": 419339316751,
+      "mac_flop_convention": "1 MAC = 2 FLOPs",
+      "analytical_attention_core": {
+        "self_memory_sources": 9,
+        "spatial_relation_macs": 9059696640,
+        "spectral_relation_macs": 12953419776,
+        "attention_relation_macs": 22013116416
+      }
+    },
+    {
+      "family": "v6",
+      "stages": 5,
+      "device": "NVIDIA GeForce RTX 4090",
+      "parameters": 3471108,
+      "warmup": 10,
+      "repeats": 30,
+      "mean_inference_ms": 45.88686666659972,
+      "peak_forward_memory_bytes": 702675456,
+      "peak_forward_backward_memory_bytes": 4695868928,
+      "optimizer_step": false,
+      "profiler_reported_flops": 248149001482,
+      "mac_flop_convention": "1 MAC = 2 FLOPs",
+      "analytical_attention_core": {
+        "self_memory_sources": 9,
+        "spatial_relation_macs": 1811939328,
+        "spectral_relation_macs": 3425697792,
+        "attention_relation_macs": 5237637120
+      }
+    },
+    {
+      "family": "v5",
+      "stages": 7,
+      "device": "NVIDIA GeForce RTX 4090",
+      "parameters": 8704252,
+      "warmup": 10,
+      "repeats": 30,
+      "mean_inference_ms": 65.87897666662077,
+      "peak_forward_memory_bytes": 785093120,
+      "peak_forward_backward_memory_bytes": 7652800000,
+      "optimizer_step": false,
+      "profiler_reported_flops": 589502235157,
+      "mac_flop_convention": "1 MAC = 2 FLOPs",
+      "analytical_attention_core": {
+        "self_memory_sources": 13,
+        "spatial_relation_macs": 13086228480,
+        "spectral_relation_macs": 18710495232,
+        "attention_relation_macs": 31796723712
+      }
+    },
+    {
+      "family": "v6",
+      "stages": 7,
+      "device": "NVIDIA GeForce RTX 4090",
+      "parameters": 4860850,
+      "warmup": 10,
+      "repeats": 30,
+      "mean_inference_ms": 66.04914999988978,
+      "peak_forward_memory_bytes": 772222976,
+      "peak_forward_backward_memory_bytes": 6551263232,
+      "optimizer_step": false,
+      "profiler_reported_flops": 347432896270,
+      "mac_flop_convention": "1 MAC = 2 FLOPs",
+      "analytical_attention_core": {
+        "self_memory_sources": 13,
+        "spatial_relation_macs": 2617245696,
+        "spectral_relation_macs": 4948230144,
+        "attention_relation_macs": 7565475840
+      }
+    }
+  ],
+  "comparisons": {
+    "5": {
+      "parameter_reduction": 0.44017926608511204,
+      "profiler_flops_reduction": 0.4082381699750117,
+      "attention_core_macs_reduction": 0.7620674410192516,
+      "latency_reduction": 0.012716721220377591
+    },
+    "7": {
+      "parameter_reduction": 0.44155454138965644,
+      "profiler_flops_reduction": 0.41063345387067196,
+      "attention_core_macs_reduction": 0.7620674410192516,
+      "latency_reduction": -0.002583120471499889
+    }
+  }
+}

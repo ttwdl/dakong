@@ -1,0 +1,97 @@
+{
+  "alignment": {
+    "spectral_partition_roundtrip": true,
+    "single_pixel_phi_no_spatial_spread": true,
+    "phi_condition_position_major_order": true,
+    "phi_coarse_matches_two_level_feature_order": true,
+    "spectral_window_shape_at_256": [
+      4096,
+      121,
+      16
+    ],
+    "query_key_shape_at_256": [
+      4096,
+      121,
+      24
+    ]
+  },
+  "workers": [
+    {
+      "experiment": "v6_5stage_clean",
+      "device": "cuda",
+      "dtype": "torch.bfloat16",
+      "forward": true,
+      "backward": true,
+      "output_shape": [
+        1,
+        121,
+        256,
+        256
+      ],
+      "stage_outputs": 5,
+      "peak_memory_bytes": 4794172928,
+      "spectral_debug_shapes": {
+        "window_descriptor": [
+          4096,
+          121,
+          16
+        ],
+        "query_key": [
+          4096,
+          121,
+          24
+        ],
+        "compressed_relation": [
+          4096,
+          24,
+          16
+        ]
+      },
+      "gradient_l1": {
+        "hypanet": 3.7585109282645135e-06,
+        "condition_encoder": 0.013406637590378523,
+        "denoisers.0.fine": 1.7603853472974151,
+        "denoisers.0.middle": 8.19703244511038,
+        "denoisers.0.coarse": 10.741533940657973,
+        "denoisers.0.spectral.query_image": 1.905706925597883e-09,
+        "denoisers.1.spectral.memory_key_hidden": 9.714284487927216e-09,
+        "denoisers.1.domain_fusion": 5.395187854766846
+      }
+    },
+    {
+      "experiment": "v6_7stage_clean",
+      "device": "cuda",
+      "dtype": "torch.bfloat16",
+      "forward": true,
+      "backward": false,
+      "output_shape": [
+        1,
+        121,
+        256,
+        256
+      ],
+      "stage_outputs": 7,
+      "peak_memory_bytes": 6653499392,
+      "spectral_debug_shapes": {
+        "window_descriptor": [
+          4096,
+          121,
+          16
+        ],
+        "query_key": [
+          4096,
+          121,
+          24
+        ],
+        "compressed_relation": [
+          4096,
+          24,
+          16
+        ]
+      },
+      "gradient_l1": {}
+    }
+  ],
+  "optimizer_step": false,
+  "training": false
+}

@@ -1,0 +1,26 @@
+{
+  "v6_5stage_clean": {
+    "stages": 5,
+    "noise_identity": "clean",
+    "parameters": 3471108,
+    "state_sha256": "D2951AAF1711BA520D61C26E077B25E60CC720F4BB75610E6118FA90B0222118"
+  },
+  "v6_7stage_clean": {
+    "stages": 7,
+    "noise_identity": "clean",
+    "parameters": 4860850,
+    "state_sha256": "3C9EEEF3F55E20F36BEA9AE63CC61728A03A8A7AFA4579ECA93ACC8E41EA843A"
+  },
+  "v6_5stage_mixed": {
+    "stages": 5,
+    "noise_identity": "mixed",
+    "parameters": 3471108,
+    "state_sha256": "D2951AAF1711BA520D61C26E077B25E60CC720F4BB75610E6118FA90B0222118"
+  },
+  "v6_7stage_mixed": {
+    "stages": 7,
+    "noise_identity": "mixed",
+    "parameters": 4860850,
+    "state_sha256": "3C9EEEF3F55E20F36BEA9AE63CC61728A03A8A7AFA4579ECA93ACC8E41EA843A"
+  }
+}

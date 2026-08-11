@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "training_started": false,
+  "optimizer_created": false,
+  "independent_test_read": false,
+  "micro_batch_size": 4,
+  "effective_batch_size": 4,
+  "real_training_batch_shape": [
+    4,
+    121,
+    256,
+    256
+  ],
+  "fixed_validation_batch_shape": [
+    1,
+    121,
+    256,
+    256
+  ],
+  "calibration_shape": [
+    121,
+    256,
+    256
+  ],
+  "loss_b_reference_count": 7,
+  "one_case_validation_protocol_j": 1.0,
+  "one_case_validation_protocol_j_note": "physical_initial_vs_itself_protocol_probe_not_model_score",
+  "one_case_validation_noise_keys": [
+    "no_noise"
+  ],
+  "checkpoint_roundtrip": true,
+  "wrong_checkpoint_identity_rejected": true,
+  "tensorboard_event_write": true,
+  "result_directory_written": false
+}

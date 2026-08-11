@@ -1,0 +1,20 @@
+{
+  "family": "v6",
+  "stages": 7,
+  "device": "NVIDIA GeForce RTX 4090",
+  "parameters": 4860850,
+  "warmup": 10,
+  "repeats": 30,
+  "mean_inference_ms": 66.04914999988978,
+  "peak_forward_memory_bytes": 772222976,
+  "peak_forward_backward_memory_bytes": 6551263232,
+  "optimizer_step": false,
+  "profiler_reported_flops": 347432896270,
+  "mac_flop_convention": "1 MAC = 2 FLOPs",
+  "analytical_attention_core": {
+    "self_memory_sources": 13,
+    "spatial_relation_macs": 2617245696,
+    "spectral_relation_macs": 4948230144,
+    "attention_relation_macs": 7565475840
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "experiment": "v6_7stage_clean",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "forward": true,
+  "backward": false,
+  "output_shape": [
+    1,
+    121,
+    256,
+    256
+  ],
+  "stage_outputs": 7,
+  "peak_memory_bytes": 6653499392,
+  "spectral_debug_shapes": {
+    "window_descriptor": [
+      4096,
+      121,
+      16
+    ],
+    "query_key": [
+      4096,
+      121,
+      24
+    ],
+    "compressed_relation": [
+      4096,
+      24,
+      16
+    ]
+  },
+  "gradient_l1": {}
+}

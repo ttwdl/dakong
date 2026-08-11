@@ -1,0 +1,243 @@
+{
+  "data": "real_icvl_121_cache",
+  "calibration": "G:\\dadian\\01_工作流\\decoder_workflow_v6_clean\\03_资源\\标定\\release_256x256_simulation_v1",
+  "loss": "Loss B",
+  "batch_size": 4,
+  "optimizer_created": false,
+  "optimizer_step": false,
+  "loss_total": 6.383707523345947,
+  "loss_components": {
+    "amplitude": 0.16980579495429993,
+    "shape": 0.3933892846107483,
+    "measurement": 0.01728636585175991,
+    "spectral_gradient": 0.23815549910068512,
+    "spatial_gradient": 0.10606715083122253,
+    "dark": 0.1521114557981491,
+    "phase": 0.052475765347480774,
+    "normalized_amplitude": 2.9903016090393066,
+    "normalized_shape": 4.700242042541504,
+    "normalized_measurement": 17.286191940307617,
+    "normalized_spectral_gradient": 12.258296966552734,
+    "normalized_spatial_gradient": 2.4077541828155518,
+    "normalized_dark": 4.235563278198242,
+    "normalized_phase": 1.9322848320007324,
+    "total": 6.383707523345947
+  },
+  "peak_memory_bytes": 19668640256,
+  "hidden_statistics": [
+    {
+      "stage": 0,
+      "physical_std": 0.1034005880355835,
+      "hidden_std": 0.13673648238182068,
+      "hidden_to_physical_std_ratio": 1.3223955631256104
+    },
+    {
+      "stage": 1,
+      "physical_std": 0.14175090193748474,
+      "hidden_std": 0.17382636666297913,
+      "hidden_to_physical_std_ratio": 1.2262804508209229
+    },
+    {
+      "stage": 2,
+      "physical_std": 0.17561183869838715,
+      "hidden_std": 0.20442795753479004,
+      "hidden_to_physical_std_ratio": 1.1640897989273071
+    },
+    {
+      "stage": 3,
+      "physical_std": 0.20040397346019745,
+      "hidden_std": 0.2211751788854599,
+      "hidden_to_physical_std_ratio": 1.1036466360092163
+    },
+    {
+      "stage": 4,
+      "physical_std": 0.2263423204421997,
+      "hidden_std": 0.24364881217479706,
+      "hidden_to_physical_std_ratio": 1.0764615535736084
+    }
+  ],
+  "spectral_gradient_statistics": {
+    "0": {
+      "query_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.017167147248983383,
+        "rms": 5.542702638194896e-05
+      },
+      "query_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.020501241087913513,
+        "rms": 6.625698006246239e-05
+      },
+      "self_key_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.05265679955482483,
+        "rms": 0.00015454954700544477
+      },
+      "self_key_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.0614752396941185,
+        "rms": 0.00018262867524754256
+      }
+    },
+    "1": {
+      "query_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.006125542800873518,
+        "rms": 2.0282499463064596e-05
+      },
+      "query_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.013497143983840942,
+        "rms": 4.592582263285294e-05
+      },
+      "self_key_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.07776641845703125,
+        "rms": 0.00020848572603426874
+      },
+      "self_key_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.06746530532836914,
+        "rms": 0.00018498081772122532
+      },
+      "memory_key_hidden": {
+        "present": true,
+        "finite": true,
+        "l1": 0.034421443939208984,
+        "rms": 9.266160486731678e-05
+      },
+      "memory_key_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.03532898426055908,
+        "rms": 0.00010111859592143446
+      },
+      "memory_to_self_key_l1_ratio": 0.48026991887002457
+    },
+    "2": {
+      "query_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.00877469778060913,
+        "rms": 2.843892616510857e-05
+      },
+      "query_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.014765743166208267,
+        "rms": 4.973465547664091e-05
+      },
+      "self_key_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.0995030403137207,
+        "rms": 0.00026917000650428236
+      },
+      "self_key_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.027276694774627686,
+        "rms": 8.358116610907018e-05
+      },
+      "memory_key_hidden": {
+        "present": true,
+        "finite": true,
+        "l1": 0.12115859985351562,
+        "rms": 0.0003236725169699639
+      },
+      "memory_key_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.04075437784194946,
+        "rms": 0.00011825803812826052
+      },
+      "memory_to_self_key_l1_ratio": 1.2771203345915936
+    },
+    "3": {
+      "query_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.02447892725467682,
+        "rms": 8.197112038033083e-05
+      },
+      "query_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.0416954830288887,
+        "rms": 0.00013816577848047018
+      },
+      "self_key_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.181793212890625,
+        "rms": 0.0004920270293951035
+      },
+      "self_key_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.08796337246894836,
+        "rms": 0.0002554201928433031
+      },
+      "memory_key_hidden": {
+        "present": true,
+        "finite": true,
+        "l1": 0.07491445541381836,
+        "rms": 0.00020220746228005737
+      },
+      "memory_key_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.02309756726026535,
+        "rms": 6.968343222979456e-05
+      },
+      "memory_to_self_key_l1_ratio": 0.3633350509068689
+    },
+    "4": {
+      "query_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.03560367971658707,
+        "rms": 0.00011317714961478487
+      },
+      "query_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.03276523947715759,
+        "rms": 0.00010540190851315856
+      },
+      "self_key_image": {
+        "present": true,
+        "finite": true,
+        "l1": 0.08086252212524414,
+        "rms": 0.00024225363449659199
+      },
+      "self_key_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.024047862738370895,
+        "rms": 8.341738430317491e-05
+      },
+      "memory_key_hidden": {
+        "present": true,
+        "finite": true,
+        "l1": 0.07154083251953125,
+        "rms": 0.0001960283552762121
+      },
+      "memory_key_phi": {
+        "present": true,
+        "finite": true,
+        "l1": 0.02020566165447235,
+        "rms": 6.218801718205214e-05
+      },
+      "memory_to_self_key_l1_ratio": 0.874522520275522
+    }
+  }
+}
