@@ -1,0 +1,17 @@
+{
+  "model_identity": "v10_adaptive_basis_coefficient_and_measurement_null_residual_k16",
+  "source": "162_train_center_patches_physical_initial",
+  "validation_or_test_used": false,
+  "scene_count": 162,
+  "measurement_reference_kind": "training_measurement_signal_charbonnier_scale",
+  "residual_reference_kind": "training_physical_initial_error_in_anchor_orthogonal_complement",
+  "loss_references": {
+    "cube": 0.0584601726796892,
+    "shape": 0.08747324027856927,
+    "measurement": 0.23247813778343024,
+    "residual": 0.0202611701241062,
+    "basis": 0.0012619648619919992,
+    "phase": 0.030626723192126296
+  },
+  "wavelengths": 121
+}

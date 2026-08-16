@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "dtype": "float32",
+  "complete_chain": "measurement->physical_initial->5xHQS->basis/A/Psi->DeltaA+orthogonal_measurement_null_DeltaR->Z",
+  "seed_bitwise_equal": true,
+  "different_seed_differs": true,
+  "caller_rng_unchanged": true,
+  "missing_anchor_rejected": true,
+  "double_projection_matches_independent_formula": true,
+  "projection_error_max": 1.3826193026034161e-06,
+  "measurement_relative_error": 3.5388836749916663e-08,
+  "zero_content_nonzero_phi_output_is_zero": true,
+  "attention_relation_shape": [
+    4,
+    16,
+    16
+  ],
+  "six_loss_components_finite": true,
+  "first_step_residual_output_head_gradient_nonzero": true,
+  "second_step_residual_gradient_reachability": {
+    "content_projection": true,
+    "condition_projection": true,
+    "query": true,
+    "key": true,
+    "value": true,
+    "ffn": true,
+    "output_projection": true
+  },
+  "coefficient_gradient_reachability": {
+    "coarse": true,
+    "middle": true,
+    "fine": true,
+    "basis_refiner": true,
+    "psi_encoder": true
+  },
+  "checkpoint_schema6_roundtrip": true,
+  "checkpoint_schema5_rejected": true,
+  "other_model_identity_rejected": true,
+  "old_loss_reference_rejected": true,
+  "old_loss_reference_json_rejected": true,
+  "accepted_stage1_alpha_is_inactive": true,
+  "final_stage_has_no_post_hqs": true,
+  "forbidden_runtime_dependencies": [],
+  "training_started": false
+}

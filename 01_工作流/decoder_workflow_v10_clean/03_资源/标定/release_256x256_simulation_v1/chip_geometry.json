@@ -1,0 +1,13 @@
+{
+  "height": 256,
+  "width": 256,
+  "origin": "top_left",
+  "row_direction": "down",
+  "column_direction": "right",
+  "filter_period": 4,
+  "phase_origin_rc": [
+    0,
+    0
+  ],
+  "single_calibration_origin_only": true
+}

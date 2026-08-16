@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "dtype": "float32",
+  "complete_chain": "measurement->physical_initial->5xHQS->basis/A/Psi->coarse-middle-fine->DeltaA->Z",
+  "seed_bitwise_equal": true,
+  "different_seed_differs": true,
+  "caller_rng_unchanged": true,
+  "missing_anchor_rejected": true,
+  "zero_initialized_delta_a_identity": true,
+  "gradient_reachability": {
+    "coarse": true,
+    "middle": true,
+    "fine": true,
+    "basis_refiner": true,
+    "psi_encoder": true
+  },
+  "maximum_orthogonality_error": 3.5762786865234375e-07,
+  "checkpoint_old_schema_rejected": true,
+  "forbidden_runtime_dependencies": [],
+  "training_started": false
+}

@@ -1,0 +1,2718 @@
+{
+  "calibration_origin": [
+    0,
+    0
+  ],
+  "calibration_shape": [
+    121,
+    256,
+    256
+  ],
+  "cases": [
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270000,
+      "position_index": 0,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270001,
+      "position_index": 0,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270002,
+      "position_index": 0,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270003,
+      "position_index": 1,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270004,
+      "position_index": 1,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270005,
+      "position_index": 1,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270006,
+      "position_index": 2,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270007,
+      "position_index": 2,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270008,
+      "position_index": 2,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270009,
+      "position_index": 3,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270010,
+      "position_index": 3,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270011,
+      "position_index": 3,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270012,
+      "position_index": 4,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270013,
+      "position_index": 4,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270014,
+      "position_index": 4,
+      "scene_index": 0,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270015,
+      "position_index": 0,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270016,
+      "position_index": 0,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270017,
+      "position_index": 0,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270018,
+      "position_index": 1,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270019,
+      "position_index": 1,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270020,
+      "position_index": 1,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270021,
+      "position_index": 2,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270022,
+      "position_index": 2,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270023,
+      "position_index": 2,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270024,
+      "position_index": 3,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270025,
+      "position_index": 3,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270026,
+      "position_index": 3,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270027,
+      "position_index": 4,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270028,
+      "position_index": 4,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270029,
+      "position_index": 4,
+      "scene_index": 1,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270030,
+      "position_index": 0,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270031,
+      "position_index": 0,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270032,
+      "position_index": 0,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270033,
+      "position_index": 1,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270034,
+      "position_index": 1,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270035,
+      "position_index": 1,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270036,
+      "position_index": 2,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270037,
+      "position_index": 2,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270038,
+      "position_index": 2,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270039,
+      "position_index": 3,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270040,
+      "position_index": 3,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270041,
+      "position_index": 3,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270042,
+      "position_index": 4,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270043,
+      "position_index": 4,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270044,
+      "position_index": 4,
+      "scene_index": 2,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270045,
+      "position_index": 0,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270046,
+      "position_index": 0,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270047,
+      "position_index": 0,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270048,
+      "position_index": 1,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270049,
+      "position_index": 1,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270050,
+      "position_index": 1,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270051,
+      "position_index": 2,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270052,
+      "position_index": 2,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270053,
+      "position_index": 2,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270054,
+      "position_index": 3,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270055,
+      "position_index": 3,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270056,
+      "position_index": 3,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270057,
+      "position_index": 4,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270058,
+      "position_index": 4,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270059,
+      "position_index": 4,
+      "scene_index": 3,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270060,
+      "position_index": 0,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270061,
+      "position_index": 0,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270062,
+      "position_index": 0,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270063,
+      "position_index": 1,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270064,
+      "position_index": 1,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270065,
+      "position_index": 1,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270066,
+      "position_index": 2,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270067,
+      "position_index": 2,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270068,
+      "position_index": 2,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270069,
+      "position_index": 3,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270070,
+      "position_index": 3,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270071,
+      "position_index": 3,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270072,
+      "position_index": 4,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270073,
+      "position_index": 4,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270074,
+      "position_index": 4,
+      "scene_index": 4,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270075,
+      "position_index": 0,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270076,
+      "position_index": 0,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270077,
+      "position_index": 0,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270078,
+      "position_index": 1,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270079,
+      "position_index": 1,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270080,
+      "position_index": 1,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270081,
+      "position_index": 2,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270082,
+      "position_index": 2,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270083,
+      "position_index": 2,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270084,
+      "position_index": 3,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270085,
+      "position_index": 3,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270086,
+      "position_index": 3,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270087,
+      "position_index": 4,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270088,
+      "position_index": 4,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270089,
+      "position_index": 4,
+      "scene_index": 5,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270090,
+      "position_index": 0,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270091,
+      "position_index": 0,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270092,
+      "position_index": 0,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270093,
+      "position_index": 1,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270094,
+      "position_index": 1,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270095,
+      "position_index": 1,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270096,
+      "position_index": 2,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270097,
+      "position_index": 2,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270098,
+      "position_index": 2,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270099,
+      "position_index": 3,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270100,
+      "position_index": 3,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270101,
+      "position_index": 3,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270102,
+      "position_index": 4,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270103,
+      "position_index": 4,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270104,
+      "position_index": 4,
+      "scene_index": 6,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270105,
+      "position_index": 0,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270106,
+      "position_index": 0,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270107,
+      "position_index": 0,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270108,
+      "position_index": 1,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270109,
+      "position_index": 1,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270110,
+      "position_index": 1,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270111,
+      "position_index": 2,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270112,
+      "position_index": 2,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270113,
+      "position_index": 2,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270114,
+      "position_index": 3,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270115,
+      "position_index": 3,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270116,
+      "position_index": 3,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270117,
+      "position_index": 4,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270118,
+      "position_index": 4,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270119,
+      "position_index": 4,
+      "scene_index": 7,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270120,
+      "position_index": 0,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270121,
+      "position_index": 0,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270122,
+      "position_index": 0,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270123,
+      "position_index": 1,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270124,
+      "position_index": 1,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270125,
+      "position_index": 1,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270126,
+      "position_index": 2,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270127,
+      "position_index": 2,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270128,
+      "position_index": 2,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270129,
+      "position_index": 3,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270130,
+      "position_index": 3,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270131,
+      "position_index": 3,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270132,
+      "position_index": 4,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270133,
+      "position_index": 4,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270134,
+      "position_index": 4,
+      "scene_index": 8,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270135,
+      "position_index": 0,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270136,
+      "position_index": 0,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270137,
+      "position_index": 0,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270138,
+      "position_index": 1,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270139,
+      "position_index": 1,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270140,
+      "position_index": 1,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270141,
+      "position_index": 2,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270142,
+      "position_index": 2,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270143,
+      "position_index": 2,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270144,
+      "position_index": 3,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270145,
+      "position_index": 3,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270146,
+      "position_index": 3,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270147,
+      "position_index": 4,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270148,
+      "position_index": 4,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270149,
+      "position_index": 4,
+      "scene_index": 9,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270150,
+      "position_index": 0,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270151,
+      "position_index": 0,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270152,
+      "position_index": 0,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270153,
+      "position_index": 1,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270154,
+      "position_index": 1,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270155,
+      "position_index": 1,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270156,
+      "position_index": 2,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270157,
+      "position_index": 2,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270158,
+      "position_index": 2,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270159,
+      "position_index": 3,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270160,
+      "position_index": 3,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270161,
+      "position_index": 3,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270162,
+      "position_index": 4,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270163,
+      "position_index": 4,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270164,
+      "position_index": 4,
+      "scene_index": 10,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270165,
+      "position_index": 0,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270166,
+      "position_index": 0,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270167,
+      "position_index": 0,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270168,
+      "position_index": 1,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270169,
+      "position_index": 1,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270170,
+      "position_index": 1,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270171,
+      "position_index": 2,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270172,
+      "position_index": 2,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270173,
+      "position_index": 2,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270174,
+      "position_index": 3,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270175,
+      "position_index": 3,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270176,
+      "position_index": 3,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270177,
+      "position_index": 4,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270178,
+      "position_index": 4,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270179,
+      "position_index": 4,
+      "scene_index": 11,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270180,
+      "position_index": 0,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270181,
+      "position_index": 0,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270182,
+      "position_index": 0,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270183,
+      "position_index": 1,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270184,
+      "position_index": 1,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270185,
+      "position_index": 1,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270186,
+      "position_index": 2,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270187,
+      "position_index": 2,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270188,
+      "position_index": 2,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270189,
+      "position_index": 3,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270190,
+      "position_index": 3,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270191,
+      "position_index": 3,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270192,
+      "position_index": 4,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270193,
+      "position_index": 4,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270194,
+      "position_index": 4,
+      "scene_index": 12,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270195,
+      "position_index": 0,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270196,
+      "position_index": 0,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270197,
+      "position_index": 0,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270198,
+      "position_index": 1,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270199,
+      "position_index": 1,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270200,
+      "position_index": 1,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270201,
+      "position_index": 2,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270202,
+      "position_index": 2,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270203,
+      "position_index": 2,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270204,
+      "position_index": 3,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270205,
+      "position_index": 3,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270206,
+      "position_index": 3,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270207,
+      "position_index": 4,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270208,
+      "position_index": 4,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270209,
+      "position_index": 4,
+      "scene_index": 13,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270210,
+      "position_index": 0,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270211,
+      "position_index": 0,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270212,
+      "position_index": 0,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270213,
+      "position_index": 1,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270214,
+      "position_index": 1,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270215,
+      "position_index": 1,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270216,
+      "position_index": 2,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270217,
+      "position_index": 2,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270218,
+      "position_index": 2,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270219,
+      "position_index": 3,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270220,
+      "position_index": 3,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270221,
+      "position_index": 3,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270222,
+      "position_index": 4,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270223,
+      "position_index": 4,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270224,
+      "position_index": 4,
+      "scene_index": 14,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270225,
+      "position_index": 0,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270226,
+      "position_index": 0,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270227,
+      "position_index": 0,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270228,
+      "position_index": 1,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270229,
+      "position_index": 1,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270230,
+      "position_index": 1,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270231,
+      "position_index": 2,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270232,
+      "position_index": 2,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270233,
+      "position_index": 2,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270234,
+      "position_index": 3,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270235,
+      "position_index": 3,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270236,
+      "position_index": 3,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270237,
+      "position_index": 4,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270238,
+      "position_index": 4,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270239,
+      "position_index": 4,
+      "scene_index": 15,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270240,
+      "position_index": 0,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270241,
+      "position_index": 0,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270242,
+      "position_index": 0,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270243,
+      "position_index": 1,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270244,
+      "position_index": 1,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270245,
+      "position_index": 1,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270246,
+      "position_index": 2,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270247,
+      "position_index": 2,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270248,
+      "position_index": 2,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270249,
+      "position_index": 3,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270250,
+      "position_index": 3,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270251,
+      "position_index": 3,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270252,
+      "position_index": 4,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270253,
+      "position_index": 4,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270254,
+      "position_index": 4,
+      "scene_index": 16,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270255,
+      "position_index": 0,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270256,
+      "position_index": 0,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270257,
+      "position_index": 0,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270258,
+      "position_index": 1,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270259,
+      "position_index": 1,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270260,
+      "position_index": 1,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270261,
+      "position_index": 2,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270262,
+      "position_index": 2,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270263,
+      "position_index": 2,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270264,
+      "position_index": 3,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270265,
+      "position_index": 3,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270266,
+      "position_index": 3,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270267,
+      "position_index": 4,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270268,
+      "position_index": 4,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270269,
+      "position_index": 4,
+      "scene_index": 17,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270270,
+      "position_index": 0,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270271,
+      "position_index": 0,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270272,
+      "position_index": 0,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270273,
+      "position_index": 1,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270274,
+      "position_index": 1,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270275,
+      "position_index": 1,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270276,
+      "position_index": 2,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270277,
+      "position_index": 2,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270278,
+      "position_index": 2,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270279,
+      "position_index": 3,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270280,
+      "position_index": 3,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270281,
+      "position_index": 3,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270282,
+      "position_index": 4,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270283,
+      "position_index": 4,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270284,
+      "position_index": 4,
+      "scene_index": 18,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270285,
+      "position_index": 0,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270286,
+      "position_index": 0,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270287,
+      "position_index": 0,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270288,
+      "position_index": 1,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270289,
+      "position_index": 1,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270290,
+      "position_index": 1,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270291,
+      "position_index": 2,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270292,
+      "position_index": 2,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270293,
+      "position_index": 2,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270294,
+      "position_index": 3,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270295,
+      "position_index": 3,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270296,
+      "position_index": 3,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": null,
+      "noise_seed": 20270297,
+      "position_index": 4,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 40000,
+      "noise_seed": 20270298,
+      "position_index": 4,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    },
+    {
+      "noise_n_reference": 10000,
+      "noise_seed": 20270299,
+      "position_index": 4,
+      "scene_index": 19,
+      "selection_split": "validation_best_100"
+    }
+  ],
+  "patch_size": 256,
+  "positions": [
+    {
+      "left": 642,
+      "position_index": 0,
+      "scene_index": 0,
+      "top": 207
+    },
+    {
+      "left": 223,
+      "position_index": 1,
+      "scene_index": 0,
+      "top": 808
+    },
+    {
+      "left": 857,
+      "position_index": 2,
+      "scene_index": 0,
+      "top": 5
+    },
+    {
+      "left": 279,
+      "position_index": 3,
+      "scene_index": 0,
+      "top": 693
+    },
+    {
+      "left": 292,
+      "position_index": 4,
+      "scene_index": 0,
+      "top": 175
+    },
+    {
+      "left": 46,
+      "position_index": 0,
+      "scene_index": 1,
+      "top": 908
+    },
+    {
+      "left": 199,
+      "position_index": 1,
+      "scene_index": 1,
+      "top": 18
+    },
+    {
+      "left": 275,
+      "position_index": 2,
+      "scene_index": 1,
+      "top": 550
+    },
+    {
+      "left": 531,
+      "position_index": 3,
+      "scene_index": 1,
+      "top": 65
+    },
+    {
+      "left": 1096,
+      "position_index": 4,
+      "scene_index": 1,
+      "top": 982
+    },
+    {
+      "left": 993,
+      "position_index": 0,
+      "scene_index": 2,
+      "top": 925
+    },
+    {
+      "left": 346,
+      "position_index": 1,
+      "scene_index": 2,
+      "top": 882
+    },
+    {
+      "left": 638,
+      "position_index": 2,
+      "scene_index": 2,
+      "top": 1004
+    },
+    {
+      "left": 276,
+      "position_index": 3,
+      "scene_index": 2,
+      "top": 160
+    },
+    {
+      "left": 16,
+      "position_index": 4,
+      "scene_index": 2,
+      "top": 648
+    },
+    {
+      "left": 855,
+      "position_index": 0,
+      "scene_index": 3,
+      "top": 1027
+    },
+    {
+      "left": 568,
+      "position_index": 1,
+      "scene_index": 3,
+      "top": 321
+    },
+    {
+      "left": 488,
+      "position_index": 2,
+      "scene_index": 3,
+      "top": 568
+    },
+    {
+      "left": 510,
+      "position_index": 3,
+      "scene_index": 3,
+      "top": 831
+    },
+    {
+      "left": 41,
+      "position_index": 4,
+      "scene_index": 3,
+      "top": 335
+    },
+    {
+      "left": 181,
+      "position_index": 0,
+      "scene_index": 4,
+      "top": 892
+    },
+    {
+      "left": 443,
+      "position_index": 1,
+      "scene_index": 4,
+      "top": 185
+    },
+    {
+      "left": 953,
+      "position_index": 2,
+      "scene_index": 4,
+      "top": 763
+    },
+    {
+      "left": 651,
+      "position_index": 3,
+      "scene_index": 4,
+      "top": 48
+    },
+    {
+      "left": 205,
+      "position_index": 4,
+      "scene_index": 4,
+      "top": 462
+    },
+    {
+      "left": 422,
+      "position_index": 0,
+      "scene_index": 5,
+      "top": 436
+    },
+    {
+      "left": 757,
+      "position_index": 1,
+      "scene_index": 5,
+      "top": 218
+    },
+    {
+      "left": 605,
+      "position_index": 2,
+      "scene_index": 5,
+      "top": 722
+    },
+    {
+      "left": 762,
+      "position_index": 3,
+      "scene_index": 5,
+      "top": 419
+    },
+    {
+      "left": 809,
+      "position_index": 4,
+      "scene_index": 5,
+      "top": 241
+    },
+    {
+      "left": 958,
+      "position_index": 0,
+      "scene_index": 6,
+      "top": 783
+    },
+    {
+      "left": 442,
+      "position_index": 1,
+      "scene_index": 6,
+      "top": 634
+    },
+    {
+      "left": 536,
+      "position_index": 2,
+      "scene_index": 6,
+      "top": 501
+    },
+    {
+      "left": 154,
+      "position_index": 3,
+      "scene_index": 6,
+      "top": 968
+    },
+    {
+      "left": 1010,
+      "position_index": 4,
+      "scene_index": 6,
+      "top": 201
+    },
+    {
+      "left": 745,
+      "position_index": 0,
+      "scene_index": 7,
+      "top": 987
+    },
+    {
+      "left": 537,
+      "position_index": 1,
+      "scene_index": 7,
+      "top": 185
+    },
+    {
+      "left": 495,
+      "position_index": 2,
+      "scene_index": 7,
+      "top": 872
+    },
+    {
+      "left": 869,
+      "position_index": 3,
+      "scene_index": 7,
+      "top": 706
+    },
+    {
+      "left": 788,
+      "position_index": 4,
+      "scene_index": 7,
+      "top": 660
+    },
+    {
+      "left": 185,
+      "position_index": 0,
+      "scene_index": 8,
+      "top": 235
+    },
+    {
+      "left": 537,
+      "position_index": 1,
+      "scene_index": 8,
+      "top": 669
+    },
+    {
+      "left": 395,
+      "position_index": 2,
+      "scene_index": 8,
+      "top": 351
+    },
+    {
+      "left": 854,
+      "position_index": 3,
+      "scene_index": 8,
+      "top": 707
+    },
+    {
+      "left": 181,
+      "position_index": 4,
+      "scene_index": 8,
+      "top": 167
+    },
+    {
+      "left": 184,
+      "position_index": 0,
+      "scene_index": 9,
+      "top": 361
+    },
+    {
+      "left": 731,
+      "position_index": 1,
+      "scene_index": 9,
+      "top": 605
+    },
+    {
+      "left": 1031,
+      "position_index": 2,
+      "scene_index": 9,
+      "top": 255
+    },
+    {
+      "left": 965,
+      "position_index": 3,
+      "scene_index": 9,
+      "top": 538
+    },
+    {
+      "left": 567,
+      "position_index": 4,
+      "scene_index": 9,
+      "top": 381
+    },
+    {
+      "left": 588,
+      "position_index": 0,
+      "scene_index": 10,
+      "top": 653
+    },
+    {
+      "left": 625,
+      "position_index": 1,
+      "scene_index": 10,
+      "top": 1027
+    },
+    {
+      "left": 271,
+      "position_index": 2,
+      "scene_index": 10,
+      "top": 993
+    },
+    {
+      "left": 242,
+      "position_index": 3,
+      "scene_index": 10,
+      "top": 600
+    },
+    {
+      "left": 631,
+      "position_index": 4,
+      "scene_index": 10,
+      "top": 1042
+    },
+    {
+      "left": 389,
+      "position_index": 0,
+      "scene_index": 11,
+      "top": 589
+    },
+    {
+      "left": 1063,
+      "position_index": 1,
+      "scene_index": 11,
+      "top": 775
+    },
+    {
+      "left": 393,
+      "position_index": 2,
+      "scene_index": 11,
+      "top": 111
+    },
+    {
+      "left": 475,
+      "position_index": 3,
+      "scene_index": 11,
+      "top": 40
+    },
+    {
+      "left": 546,
+      "position_index": 4,
+      "scene_index": 11,
+      "top": 307
+    },
+    {
+      "left": 252,
+      "position_index": 0,
+      "scene_index": 12,
+      "top": 67
+    },
+    {
+      "left": 274,
+      "position_index": 1,
+      "scene_index": 12,
+      "top": 25
+    },
+    {
+      "left": 389,
+      "position_index": 2,
+      "scene_index": 12,
+      "top": 171
+    },
+    {
+      "left": 33,
+      "position_index": 3,
+      "scene_index": 12,
+      "top": 760
+    },
+    {
+      "left": 195,
+      "position_index": 4,
+      "scene_index": 12,
+      "top": 538
+    },
+    {
+      "left": 750,
+      "position_index": 0,
+      "scene_index": 13,
+      "top": 668
+    },
+    {
+      "left": 612,
+      "position_index": 1,
+      "scene_index": 13,
+      "top": 677
+    },
+    {
+      "left": 904,
+      "position_index": 2,
+      "scene_index": 13,
+      "top": 591
+    },
+    {
+      "left": 553,
+      "position_index": 3,
+      "scene_index": 13,
+      "top": 743
+    },
+    {
+      "left": 75,
+      "position_index": 4,
+      "scene_index": 13,
+      "top": 403
+    },
+    {
+      "left": 1074,
+      "position_index": 0,
+      "scene_index": 14,
+      "top": 955
+    },
+    {
+      "left": 968,
+      "position_index": 1,
+      "scene_index": 14,
+      "top": 1002
+    },
+    {
+      "left": 162,
+      "position_index": 2,
+      "scene_index": 14,
+      "top": 226
+    },
+    {
+      "left": 1081,
+      "position_index": 3,
+      "scene_index": 14,
+      "top": 2
+    },
+    {
+      "left": 830,
+      "position_index": 4,
+      "scene_index": 14,
+      "top": 417
+    },
+    {
+      "left": 1124,
+      "position_index": 0,
+      "scene_index": 15,
+      "top": 679
+    },
+    {
+      "left": 679,
+      "position_index": 1,
+      "scene_index": 15,
+      "top": 826
+    },
+    {
+      "left": 395,
+      "position_index": 2,
+      "scene_index": 15,
+      "top": 832
+    },
+    {
+      "left": 1109,
+      "position_index": 3,
+      "scene_index": 15,
+      "top": 557
+    },
+    {
+      "left": 467,
+      "position_index": 4,
+      "scene_index": 15,
+      "top": 409
+    },
+    {
+      "left": 509,
+      "position_index": 0,
+      "scene_index": 16,
+      "top": 525
+    },
+    {
+      "left": 769,
+      "position_index": 1,
+      "scene_index": 16,
+      "top": 475
+    },
+    {
+      "left": 311,
+      "position_index": 2,
+      "scene_index": 16,
+      "top": 1017
+    },
+    {
+      "left": 981,
+      "position_index": 3,
+      "scene_index": 16,
+      "top": 273
+    },
+    {
+      "left": 792,
+      "position_index": 4,
+      "scene_index": 16,
+      "top": 326
+    },
+    {
+      "left": 399,
+      "position_index": 0,
+      "scene_index": 17,
+      "top": 41
+    },
+    {
+      "left": 59,
+      "position_index": 1,
+      "scene_index": 17,
+      "top": 970
+    },
+    {
+      "left": 1043,
+      "position_index": 2,
+      "scene_index": 17,
+      "top": 382
+    },
+    {
+      "left": 450,
+      "position_index": 3,
+      "scene_index": 17,
+      "top": 1
+    },
+    {
+      "left": 663,
+      "position_index": 4,
+      "scene_index": 17,
+      "top": 725
+    },
+    {
+      "left": 1009,
+      "position_index": 0,
+      "scene_index": 18,
+      "top": 485
+    },
+    {
+      "left": 269,
+      "position_index": 1,
+      "scene_index": 18,
+      "top": 309
+    },
+    {
+      "left": 634,
+      "position_index": 2,
+      "scene_index": 18,
+      "top": 719
+    },
+    {
+      "left": 138,
+      "position_index": 3,
+      "scene_index": 18,
+      "top": 592
+    },
+    {
+      "left": 512,
+      "position_index": 4,
+      "scene_index": 18,
+      "top": 236
+    },
+    {
+      "left": 139,
+      "position_index": 0,
+      "scene_index": 19,
+      "top": 955
+    },
+    {
+      "left": 1002,
+      "position_index": 1,
+      "scene_index": 19,
+      "top": 586
+    },
+    {
+      "left": 1113,
+      "position_index": 2,
+      "scene_index": 19,
+      "top": 1046
+    },
+    {
+      "left": 401,
+      "position_index": 3,
+      "scene_index": 19,
+      "top": 372
+    },
+    {
+      "left": 338,
+      "position_index": 4,
+      "scene_index": 19,
+      "top": 283
+    }
+  ],
+  "protocol": "v9_single_phi_256_two_level_evaluation",
+  "scene_crop_phase_balancing": false
+}

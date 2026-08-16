@@ -1,0 +1,291 @@
+{
+  "status": "passed",
+  "device": "NVIDIA GeForce RTX 4090",
+  "dtype": "bfloat16",
+  "micro_batch_size": 4,
+  "real_icvl": true,
+  "real_calibrated_response": true,
+  "measurement_generated_by_raw_forward": true,
+  "optimizer_created": false,
+  "training_started": false,
+  "forward_backward_seconds": 2.165897099999711,
+  "peak_memory_gb": 8.61662244796753,
+  "target_shape": [
+    4,
+    121,
+    256,
+    256
+  ],
+  "measurement_shape": [
+    4,
+    1,
+    256,
+    256
+  ],
+  "response_shape": [
+    4,
+    121,
+    256,
+    256
+  ],
+  "gradient_tensor_count": 293,
+  "all_gradients_finite": true,
+  "stage_records": [
+    {
+      "stage": 1,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "basis_projection_residual": 0.012320411391556263,
+      "basis_orthogonality_error": 3.5762786865234375e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.6632503271102905,
+      "psi_rms_middle": 1.2957452535629272,
+      "psi_rms_coarse": 0.7572888135910034,
+      "memory_effect": 0.0,
+      "stage_output_rms": 0.2376595288515091,
+      "coarse_attention_update_rms": 0.5593069791793823,
+      "middle_attention_update_rms": 0.4882490038871765,
+      "fine_attention_update_rms": 0.6316157579421997
+    },
+    {
+      "stage": 2,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "basis_projection_residual": 0.012320412322878838,
+      "basis_orthogonality_error": 3.5762786865234375e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.2285208702087402,
+      "psi_rms_middle": 0.8690369129180908,
+      "psi_rms_coarse": 0.44332829117774963,
+      "memory_effect": 0.5480136871337891,
+      "stage_output_rms": 0.2376595288515091,
+      "coarse_attention_update_rms": 0.35854223370552063,
+      "middle_attention_update_rms": 0.23662492632865906,
+      "fine_attention_update_rms": 0.2800169289112091
+    },
+    {
+      "stage": 3,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "basis_projection_residual": 0.012320411391556263,
+      "basis_orthogonality_error": 3.5762786865234375e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.3726112842559814,
+      "psi_rms_middle": 0.9791452884674072,
+      "psi_rms_coarse": 0.24009981751441956,
+      "memory_effect": 0.6061196327209473,
+      "stage_output_rms": 0.2376595288515091,
+      "coarse_attention_update_rms": 0.328303724527359,
+      "middle_attention_update_rms": 0.36639174818992615,
+      "fine_attention_update_rms": 0.2945988178253174
+    },
+    {
+      "stage": 4,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "basis_projection_residual": 0.012320411391556263,
+      "basis_orthogonality_error": 3.5762786865234375e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.2679080963134766,
+      "psi_rms_middle": 0.5526101589202881,
+      "psi_rms_coarse": 0.2739315927028656,
+      "memory_effect": 0.5670183897018433,
+      "stage_output_rms": 0.2376595288515091,
+      "coarse_attention_update_rms": 0.30912095308303833,
+      "middle_attention_update_rms": 0.29076331853866577,
+      "fine_attention_update_rms": 0.3427954316139221
+    },
+    {
+      "stage": 5,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "basis_projection_residual": 0.012320411391556263,
+      "basis_orthogonality_error": 4.172325134277344e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.5795364379882812,
+      "psi_rms_middle": 1.097732424736023,
+      "psi_rms_coarse": 0.6494632363319397,
+      "memory_effect": 0.5107507109642029,
+      "stage_output_rms": 0.2376595288515091,
+      "coarse_attention_update_rms": 0.3098854422569275,
+      "middle_attention_update_rms": 0.37300896644592285,
+      "fine_attention_update_rms": 0.281216025352478
+    }
+  ],
+  "scene_paths": [
+    "G:\\dadian\\01_工作流\\decoder_workflow\\03_运行数据\\icvl_121_float32_cache\\nachal_0823-1121_121bands.npy",
+    "G:\\dadian\\01_工作流\\decoder_workflow\\03_运行数据\\icvl_121_float32_cache\\eve_0331-1656_121bands.npy",
+    "G:\\dadian\\01_工作流\\decoder_workflow\\03_运行数据\\icvl_121_float32_cache\\gavyam_0823-0933_121bands.npy",
+    "G:\\dadian\\01_工作流\\decoder_workflow\\03_运行数据\\icvl_121_float32_cache\\eve_0331-1601_121bands.npy"
+  ]
+}

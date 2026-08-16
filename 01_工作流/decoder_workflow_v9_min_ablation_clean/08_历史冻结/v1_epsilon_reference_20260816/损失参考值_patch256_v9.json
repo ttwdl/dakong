@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "identity": "v9_loss_reference_patch256_clean40_fixed_phi_shared",
+  "patch_size": 256,
+  "sample_count": 40,
+  "position_seed": 20260821,
+  "noise_mode": "none",
+  "augmentation": "disabled",
+  "prediction_source": "physical_initial",
+  "freeze_rule": "max(q50, 0.1*q90, 1e-8)",
+  "values": {
+    "amplitude": 0.056785497814416885,
+    "shape": 0.08369552344083786,
+    "measurement": 0.0010000000474974513,
+    "spectral_gradient": 0.019428095780313015,
+    "spatial_gradient": 0.044052308425307274,
+    "dark": 0.03591291420161724,
+    "phase": 0.027157356962561607
+  },
+  "latent_reference": 1.0,
+  "statistics": {
+    "amplitude": {
+      "q50": 0.056785497814416885,
+      "q90": 0.07373833283782005,
+      "minimum": 0.026859689503908157,
+      "maximum": 0.1429404467344284
+    },
+    "shape": {
+      "q50": 0.08369552344083786,
+      "q90": 0.12282970100641251,
+      "minimum": 0.05304544419050217,
+      "maximum": 0.17814627289772034
+    },
+    "measurement": {
+      "q50": 0.0010000000474974513,
+      "q90": 0.0010000000474974513,
+      "minimum": 0.0010000000474974513,
+      "maximum": 0.0010000000474974513
+    },
+    "spectral_gradient": {
+      "q50": 0.019428095780313015,
+      "q90": 0.03087409511208534,
+      "minimum": 0.007678100373595953,
+      "maximum": 0.03994070738554001
+    },
+    "spatial_gradient": {
+      "q50": 0.044052308425307274,
+      "q90": 0.06642573177814484,
+      "minimum": 0.018723558634519577,
+      "maximum": 0.08222100883722305
+    },
+    "dark": {
+      "q50": 0.03591291420161724,
+      "q90": 0.06344876885414123,
+      "minimum": 0.025488708168268204,
+      "maximum": 0.1212381049990654
+    },
+    "phase": {
+      "q50": 0.027157356962561607,
+      "q90": 0.040702343359589575,
+      "minimum": 0.011559215374290943,
+      "maximum": 0.04990606755018234
+    }
+  },
+  "positions": [
+    {
+      "sample_index": 0,
+      "scene_index": 0,
+      "scene_file": "BGU_0522-1203_121bands.npy",
+      "top": 407,
+      "left": 128
+    },
+    {
+      "sample_index": 1,
+      "scene_index": 1,
+      "scene_file": "prk_0328-1045_121bands.npy",
+      "top": 207,
+      "left": 642
+    },
+    {
+      "sample_index": 2,
+      "scene_index": 2,
+      "scene_file": "nachal_0823-1210-4_121bands.npy",
+      "top": 909,
+      "left": 46
+    },
+    {
+      "sample_index": 3,
+      "scene_index": 3,
+      "scene_file": "objects_0924-1645_121bands.npy",
+      "top": 926,
+      "left": 993
+    },
+    {
+      "sample_index": 4,
+      "scene_index": 4,
+      "scene_file": "BGU_0522-1127_121bands.npy",
+      "top": 1028,
+      "left": 855
+    },
+    {
+      "sample_index": 5,
+      "scene_index": 5,
+      "scene_file": "eve_0331-1702_121bands.npy",
+      "top": 889,
+      "left": 181
+    },
+    {
+      "sample_index": 6,
+      "scene_index": 6,
+      "scene_file": "rsh_0406-1343_121bands.npy",
+      "top": 598,
+      "left": 422
+    },
+    {
+      "sample_index": 7,
+      "scene_index": 7,
+      "scene_file": "plt_0411-1037_121bands.npy",
+      "top": 746,
+      "left": 958
+    },
+    {
+      "sample_index": 8,
+      "scene_index": 8,
+      "scene_file": "Lehavim_0910-1640_121bands.npy",
+      "top": 987,
+      "left": 745
+    },
+    {
+      "sample_index": 9,
+      "scene_index": 9,
+      "scene_file": "objects_0924-1627_121bands.npy",
+      "top": 235,
+      "left": 185
+    },
+    {
+      "sample_index": 10,
+      "scene_index": 10,
+      "scene_file": "bguCAMP_0514-1718_121bands.npy",
+      "top": 361,
+      "left": 184
+    },
+    {
+      "sample_index": 11,
+      "scene_index": 11,
+      "scene_file": "Ramot0325-1364_121bands.npy",
+      "top": 654,
+      "left": 588
+    },
+    {
+      "sample_index": 12,
+      "scene_index": 12,
+      "scene_file": "Lehavim_0910-1718_121bands.npy",
+      "top": 589,
+      "left": 389
+    },
+    {
+      "sample_index": 13,
+      "scene_index": 13,
+      "scene_file": "4cam_0411-1648_121bands.npy",
+      "top": 67,
+      "left": 252
+    },
+    {
+      "sample_index": 14,
+      "scene_index": 14,
+      "scene_file": "CC_40D_2_1103-0917_121bands.npy",
+      "top": 587,
+      "left": 750
+    },
+    {
+      "sample_index": 15,
+      "scene_index": 15,
+      "scene_file": "mor_0328-1209-2_121bands.npy",
+      "top": 704,
+      "left": 1074
+    },
+    {
+      "sample_index": 16,
+      "scene_index": 16,
+      "scene_file": "rmt_0328-1241-1_121bands.npy",
+      "top": 495,
+      "left": 1124
+    },
+    {
+      "sample_index": 17,
+      "scene_index": 17,
+      "scene_file": "sat_0406-1107_121bands.npy",
+      "top": 525,
+      "left": 509
+    },
+    {
+      "sample_index": 18,
+      "scene_index": 18,
+      "scene_file": "objects_0924-1610_121bands.npy",
+      "top": 41,
+      "left": 399
+    },
+    {
+      "sample_index": 19,
+      "scene_index": 19,
+      "scene_file": "eve_0331-1549_121bands.npy",
+      "top": 486,
+      "left": 1009
+    },
+    {
+      "sample_index": 20,
+      "scene_index": 20,
+      "scene_file": "sat_0406-1130_121bands.npy",
+      "top": 952,
+      "left": 139
+    },
+    {
+      "sample_index": 21,
+      "scene_index": 21,
+      "scene_file": "plt_0411-1155_121bands.npy",
+      "top": 100,
+      "left": 807
+    },
+    {
+      "sample_index": 22,
+      "scene_index": 22,
+      "scene_file": "bulb_0822-0909_121bands.npy",
+      "top": 279,
+      "left": 702
+    },
+    {
+      "sample_index": 23,
+      "scene_index": 23,
+      "scene_file": "objects_0924-1608_121bands.npy",
+      "top": 941,
+      "left": 931
+    },
+    {
+      "sample_index": 24,
+      "scene_index": 24,
+      "scene_file": "selfie_0822-0906_121bands.npy",
+      "top": 380,
+      "left": 206
+    },
+    {
+      "sample_index": 25,
+      "scene_index": 25,
+      "scene_file": "objects_0924-1557_121bands.npy",
+      "top": 680,
+      "left": 863
+    },
+    {
+      "sample_index": 26,
+      "scene_index": 26,
+      "scene_file": "nachal_0823-1040_121bands.npy",
+      "top": 459,
+      "left": 4
+    },
+    {
+      "sample_index": 27,
+      "scene_index": 27,
+      "scene_file": "Master5000K_121bands.npy",
+      "top": 461,
+      "left": 810
+    },
+    {
+      "sample_index": 28,
+      "scene_index": 28,
+      "scene_file": "eve_0331-1632_121bands.npy",
+      "top": 843,
+      "left": 463
+    },
+    {
+      "sample_index": 29,
+      "scene_index": 29,
+      "scene_file": "objects_0924-1625_121bands.npy",
+      "top": 524,
+      "left": 230
+    },
+    {
+      "sample_index": 30,
+      "scene_index": 30,
+      "scene_file": "objects_0924-1628_121bands.npy",
+      "top": 50,
+      "left": 96
+    },
+    {
+      "sample_index": 31,
+      "scene_index": 31,
+      "scene_file": "ulm_0328-1118_121bands.npy",
+      "top": 22,
+      "left": 341
+    },
+    {
+      "sample_index": 32,
+      "scene_index": 32,
+      "scene_file": "Labtest_0910-1506_121bands.npy",
+      "top": 32,
+      "left": 1109
+    },
+    {
+      "sample_index": 33,
+      "scene_index": 33,
+      "scene_file": "bulb_0822-0903_121bands.npy",
+      "top": 476,
+      "left": 65
+    },
+    {
+      "sample_index": 34,
+      "scene_index": 34,
+      "scene_file": "eve_0331-1633_121bands.npy",
+      "top": 116,
+      "left": 626
+    },
+    {
+      "sample_index": 35,
+      "scene_index": 35,
+      "scene_file": "peppers_0503-1308_121bands.npy",
+      "top": 6,
+      "left": 498
+    },
+    {
+      "sample_index": 36,
+      "scene_index": 36,
+      "scene_file": "objects_0924-1624_121bands.npy",
+      "top": 871,
+      "left": 53
+    },
+    {
+      "sample_index": 37,
+      "scene_index": 37,
+      "scene_file": "objects_0924-1648_121bands.npy",
+      "top": 831,
+      "left": 99
+    },
+    {
+      "sample_index": 38,
+      "scene_index": 38,
+      "scene_file": "objects_0924-1633_121bands.npy",
+      "top": 1006,
+      "left": 741
+    },
+    {
+      "sample_index": 39,
+      "scene_index": 39,
+      "scene_file": "nachal_0823-1132_121bands.npy",
+      "top": 759,
+      "left": 353
+    }
+  ],
+  "dataset_manifest_sha256": "9CBFC61B24070CFBF002C571F3BDFD829FF7D9730A07C79BF0F264C5965E61EA",
+  "calibration_manifest_sha256": "C3275203016E4725098044153ABB5F089CD18176D5CC8ACEEFB9A0371F8BD0E6"
+}

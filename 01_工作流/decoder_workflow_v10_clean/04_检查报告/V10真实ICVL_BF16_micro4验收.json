@@ -1,0 +1,465 @@
+{
+  "status": "passed",
+  "device": "NVIDIA GeForce RTX 4090",
+  "dtype": "bfloat16",
+  "micro_batch_size": 4,
+  "real_icvl": true,
+  "real_calibrated_response": true,
+  "measurement_generated_by_raw_forward": true,
+  "optimizer_created": false,
+  "training_started": false,
+  "forward_backward_seconds": 3.6061088999849744,
+  "peak_memory_gb": 17.65854835510254,
+  "target_shape": [
+    4,
+    121,
+    256,
+    256
+  ],
+  "measurement_shape": [
+    4,
+    1,
+    256,
+    256
+  ],
+  "response_shape": [
+    4,
+    121,
+    256,
+    256
+  ],
+  "gradient_tensor_count": 338,
+  "all_gradients_finite": true,
+  "nonzero_real_batch_projection_counterexample": {
+    "candidate_rms": 0.0004312821838539094,
+    "projected_update_rms": 0.0003845711180474609,
+    "basis_projection_error_max": 1.009584593703039e-08,
+    "measurement_relative_error": 1.0917156032519415e-06
+  },
+  "six_loss_raw": {
+    "cube": 0.06870849430561066,
+    "shape": 0.0709356963634491,
+    "measurement": 0.0,
+    "residual": 0.02679368667304516,
+    "basis": 0.0017227486241608858,
+    "phase": 0.03984576463699341
+  },
+  "residual_gradient_status_at_zero_initialized_step": {
+    "content_projection": {
+      "tensor_count": 5,
+      "all_present": true,
+      "all_finite_when_present": true,
+      "any_nonzero": false
+    },
+    "condition_projection": {
+      "tensor_count": 5,
+      "all_present": true,
+      "all_finite_when_present": true,
+      "any_nonzero": false
+    },
+    "query": {
+      "tensor_count": 5,
+      "all_present": true,
+      "all_finite_when_present": true,
+      "any_nonzero": false
+    },
+    "key": {
+      "tensor_count": 5,
+      "all_present": true,
+      "all_finite_when_present": true,
+      "any_nonzero": false
+    },
+    "value": {
+      "tensor_count": 5,
+      "all_present": true,
+      "all_finite_when_present": true,
+      "any_nonzero": false
+    },
+    "ffn": {
+      "tensor_count": 15,
+      "all_present": true,
+      "all_finite_when_present": true,
+      "any_nonzero": false
+    },
+    "output_projection": {
+      "tensor_count": 5,
+      "all_present": true,
+      "all_finite_when_present": true,
+      "any_nonzero": true
+    }
+  },
+  "zero_initialized_gradient_note": "step 0 只要求 residual output head 非零；上游残差模块在输出头更新后才获得梯度",
+  "stage_records": [
+    {
+      "stage": 1,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "orthogonal_residual_state_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "orthogonal_residual_update_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "phi_perp_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "basis_projection_residual": 0.012320411391556263,
+      "basis_orthogonality_error": 3.5762786865234375e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.6632503271102905,
+      "psi_rms_middle": 1.2957452535629272,
+      "psi_rms_coarse": 0.7572888135910034,
+      "memory_effect": 0.0,
+      "stage_output_rms": 0.2376595288515091,
+      "residual_state_rms": 0.04312821850180626,
+      "residual_update_rms": 0.0,
+      "residual_projection_error": 0.0,
+      "residual_measurement_effect": 0.0,
+      "stage_basis_outside_error": 1.8014106899499893e-06,
+      "coarse_attention_update_rms": 0.5593069791793823,
+      "middle_attention_update_rms": 0.4882490038871765,
+      "fine_attention_update_rms": 0.6316157579421997
+    },
+    {
+      "stage": 2,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "orthogonal_residual_state_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "orthogonal_residual_update_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "phi_perp_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "basis_projection_residual": 0.012320412322878838,
+      "basis_orthogonality_error": 3.5762786865234375e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.6824487447738647,
+      "psi_rms_middle": 0.9492048621177673,
+      "psi_rms_coarse": 0.5284320712089539,
+      "memory_effect": 0.5938060283660889,
+      "stage_output_rms": 0.2376595288515091,
+      "residual_state_rms": 0.04312821850180626,
+      "residual_update_rms": 0.0,
+      "residual_projection_error": 0.0,
+      "residual_measurement_effect": 0.0,
+      "stage_basis_outside_error": 2.440116077195853e-06,
+      "coarse_attention_update_rms": 0.33238041400909424,
+      "middle_attention_update_rms": 0.27685609459877014,
+      "fine_attention_update_rms": 0.3091686964035034
+    },
+    {
+      "stage": 3,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "orthogonal_residual_state_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "orthogonal_residual_update_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "phi_perp_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "basis_projection_residual": 0.012320411391556263,
+      "basis_orthogonality_error": 3.5762786865234375e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.646109700202942,
+      "psi_rms_middle": 0.8653171062469482,
+      "psi_rms_coarse": 0.49909791350364685,
+      "memory_effect": 0.6249744892120361,
+      "stage_output_rms": 0.2376595288515091,
+      "residual_state_rms": 0.04312821477651596,
+      "residual_update_rms": 0.0,
+      "residual_projection_error": 0.0,
+      "residual_measurement_effect": 0.0,
+      "stage_basis_outside_error": 2.323169610463083e-06,
+      "coarse_attention_update_rms": 0.37714728713035583,
+      "middle_attention_update_rms": 0.4087778329849243,
+      "fine_attention_update_rms": 0.2849530279636383
+    },
+    {
+      "stage": 4,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "orthogonal_residual_state_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "orthogonal_residual_update_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "phi_perp_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "basis_projection_residual": 0.012320411391556263,
+      "basis_orthogonality_error": 3.5762786865234375e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.3076027631759644,
+      "psi_rms_middle": 0.5942692756652832,
+      "psi_rms_coarse": 0.22115184366703033,
+      "memory_effect": 0.4852895140647888,
+      "stage_output_rms": 0.2376595288515091,
+      "residual_state_rms": 0.04312821477651596,
+      "residual_update_rms": 0.0,
+      "residual_projection_error": 0.0,
+      "residual_measurement_effect": 0.0,
+      "stage_basis_outside_error": 1.926578988786787e-06,
+      "coarse_attention_update_rms": 0.28658491373062134,
+      "middle_attention_update_rms": 0.21771034598350525,
+      "fine_attention_update_rms": 0.22162283957004547
+    },
+    {
+      "stage": 5,
+      "E_shape": [
+        4,
+        121,
+        16
+      ],
+      "A_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "Psi_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "fine_shape": [
+        4,
+        16,
+        256,
+        256
+      ],
+      "middle_shape": [
+        4,
+        32,
+        128,
+        128
+      ],
+      "coarse_shape": [
+        4,
+        64,
+        64,
+        64
+      ],
+      "orthogonal_residual_state_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "orthogonal_residual_update_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "phi_perp_shape": [
+        4,
+        121,
+        256,
+        256
+      ],
+      "basis_projection_residual": 0.012320411391556263,
+      "basis_orthogonality_error": 4.172325134277344e-07,
+      "basis_delta_frobenius": 0.0,
+      "coefficient_update_rms": 0.0,
+      "psi_rms_fine": 1.6657977104187012,
+      "psi_rms_middle": 1.264427900314331,
+      "psi_rms_coarse": 0.6835564970970154,
+      "memory_effect": 0.6014832258224487,
+      "stage_output_rms": 0.2376595288515091,
+      "residual_state_rms": 0.04312821477651596,
+      "residual_update_rms": 0.0,
+      "residual_projection_error": 0.0,
+      "residual_measurement_effect": 0.0,
+      "stage_basis_outside_error": 1.805368810892105e-06,
+      "coarse_attention_update_rms": 0.3581574857234955,
+      "middle_attention_update_rms": 0.29854556918144226,
+      "fine_attention_update_rms": 0.30806031823158264
+    }
+  ],
+  "scene_paths": [
+    "G:\\dadian\\01_工作流\\decoder_workflow\\03_运行数据\\icvl_121_float32_cache\\nachal_0823-1121_121bands.npy",
+    "G:\\dadian\\01_工作流\\decoder_workflow\\03_运行数据\\icvl_121_float32_cache\\eve_0331-1656_121bands.npy",
+    "G:\\dadian\\01_工作流\\decoder_workflow\\03_运行数据\\icvl_121_float32_cache\\gavyam_0823-0933_121bands.npy",
+    "G:\\dadian\\01_工作流\\decoder_workflow\\03_运行数据\\icvl_121_float32_cache\\eve_0331-1601_121bands.npy"
+  ]
+}

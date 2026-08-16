@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "rank": 16,
+  "rank16_training_energy_fraction": 0.999842622026409,
+  "orthogonality_max_error": 3.2899919233386754e-08,
+  "train_scene_count": 162,
+  "validation_scene_count": 20,
+  "test_scene_count": 20,
+  "sampling_contract": {
+    "mean_centered": false,
+    "samples_per_scene": 512,
+    "sampling_seed": 20260729,
+    "train_scene_count": 162,
+    "validation_or_test_used": false,
+    "x_reference": 2768.0400390625
+  },
+  "validation_scene_manifest": [
+    "nachal_0823-1121_121bands.npy",
+    "eve_0331-1656_121bands.npy",
+    "gavyam_0823-0933_121bands.npy",
+    "eve_0331-1601_121bands.npy",
+    "objects_0924-1556_121bands.npy",
+    "rmt_0328-1249-1_121bands.npy",
+    "peppers_0503-1332_121bands.npy",
+    "rsh_0406-1427_121bands.npy",
+    "objects_0924-1611_121bands.npy",
+    "gavyam_0823-0944_121bands.npy",
+    "peppers_0503-1315_121bands.npy",
+    "peppers_0503-1330_121bands.npy",
+    "Lehavim_0910-1630_121bands.npy",
+    "hill_0325-1228_121bands.npy",
+    "bgu_0403-1444_121bands.npy",
+    "objects_0924-1600_121bands.npy",
+    "omer_0331-1102_121bands.npy",
+    "nachal_0823-1213_121bands.npy",
+    "eve_0331-1705_121bands.npy",
+    "nachal_0823-1144_121bands.npy"
+  ],
+  "thresholds": {
+    "projection_median": 0.03,
+    "projection_p95": 0.05,
+    "raw_phi_measurement_p95": 0.01
+  },
+  "summary": {
+    "projection_median": 0.01260984959748358,
+    "projection_p95": 0.01740860726320938,
+    "projection_max": 0.019063628360717066,
+    "raw_phi_measurement_median": 0.00033428298047667986,
+    "raw_phi_measurement_p95": 0.0007007579786928615,
+    "raw_phi_measurement_max": 0.0008767107540620947
+  },
+  "per_scene": [
+    {
+      "scene": "nachal_0823-1121_121bands.npy",
+      "projection_residual": 0.013086262878768504,
+      "raw_phi_measurement_residual": 0.0003757512688120917
+    },
+    {
+      "scene": "eve_0331-1656_121bands.npy",
+      "projection_residual": 0.015033912347450114,
+      "raw_phi_measurement_residual": 0.0004072658696970355
+    },
+    {
+      "scene": "gavyam_0823-0933_121bands.npy",
+      "projection_residual": 0.012839709166659578,
+      "raw_phi_measurement_residual": 0.00033780257682311515
+    },
+    {
+      "scene": "eve_0331-1601_121bands.npy",
+      "projection_residual": 0.01057886631553672,
+      "raw_phi_measurement_residual": 0.0002382738994385622
+    },
+    {
+      "scene": "objects_0924-1556_121bands.npy",
+      "projection_residual": 0.012297561095604214,
+      "raw_phi_measurement_residual": 0.0003244246609375838
+    },
+    {
+      "scene": "rmt_0328-1249-1_121bands.npy",
+      "projection_residual": 0.014391081573039349,
+      "raw_phi_measurement_residual": 0.00037424379521743635
+    },
+    {
+      "scene": "peppers_0503-1332_121bands.npy",
+      "projection_residual": 0.011568868285455945,
+      "raw_phi_measurement_residual": 0.00031673588559696914
+    },
+    {
+      "scene": "rsh_0406-1427_121bands.npy",
+      "projection_residual": 0.011688941832847974,
+      "raw_phi_measurement_residual": 0.00025705621779118263
+    },
+    {
+      "scene": "objects_0924-1611_121bands.npy",
+      "projection_residual": 0.011949133714184986,
+      "raw_phi_measurement_residual": 0.0002975821122953607
+    },
+    {
+      "scene": "gavyam_0823-0944_121bands.npy",
+      "projection_residual": 0.01066861368979803,
+      "raw_phi_measurement_residual": 0.0003307633841302445
+    },
+    {
+      "scene": "peppers_0503-1315_121bands.npy",
+      "projection_residual": 0.017321500889656342,
+      "raw_phi_measurement_residual": 0.0006914973063050071
+    },
+    {
+      "scene": "peppers_0503-1330_121bands.npy",
+      "projection_residual": 0.019063628360717066,
+      "raw_phi_measurement_residual": 0.0008767107540620947
+    },
+    {
+      "scene": "Lehavim_0910-1630_121bands.npy",
+      "projection_residual": 0.015715743680580256,
+      "raw_phi_measurement_residual": 0.0004397163424098299
+    },
+    {
+      "scene": "hill_0325-1228_121bands.npy",
+      "projection_residual": 0.012379990028307579,
+      "raw_phi_measurement_residual": 0.0003458415174121469
+    },
+    {
+      "scene": "bgu_0403-1444_121bands.npy",
+      "projection_residual": 0.013011016374703161,
+      "raw_phi_measurement_residual": 0.00029419197078560193
+    },
+    {
+      "scene": "objects_0924-1600_121bands.npy",
+      "projection_residual": 0.012154065548023556,
+      "raw_phi_measurement_residual": 0.0003202520277886789
+    },
+    {
+      "scene": "omer_0331-1102_121bands.npy",
+      "projection_residual": 0.013924361487989083,
+      "raw_phi_measurement_residual": 0.00040762630690801627
+    },
+    {
+      "scene": "nachal_0823-1213_121bands.npy",
+      "projection_residual": 0.013170864786012834,
+      "raw_phi_measurement_residual": 0.00035052451653947917
+    },
+    {
+      "scene": "eve_0331-1705_121bands.npy",
+      "projection_residual": 0.01089905629538812,
+      "raw_phi_measurement_residual": 0.0002876919104222778
+    },
+    {
+      "scene": "nachal_0823-1144_121bands.npy",
+      "projection_residual": 0.01152011699853222,
+      "raw_phi_measurement_residual": 0.00028518609628134405
+    }
+  ],
+  "training_started": false
+}
